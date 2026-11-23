@@ -315,7 +315,7 @@ python scripts/space_analyzer.py \
 | 环境变量 | `set` / `$env:` | `export` |
 | Skill 路径 | `E:\...\space-feature-extractor` | `~/.catpaw/skills/space-feature-extractor` |
 
-> ⚠️ **注意**：README 里的 `~/.catpaw/skills/`（macOS 路径）与当前实际目录 `E:\毕业论文\2.案例调研与数据集\.codex\skills\`（Windows）不同。在 Windows 上请使用实际路径的绝对路径。
+> **路径约定**：以包含`SKILL.md`的仓库目录为根目录，按本机实际位置运行；在当前毕业论文项目中，该目录为`代码与工具/space-feature-extractor/`。无需放入阶段一的`.codex`目录，下文Windows示例中的环境与缓存路径按本机配置。
 
 ---
 

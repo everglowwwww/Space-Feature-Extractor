@@ -1,0 +1,765 @@
+{
+  "schema_version": "1.0-draft",
+  "prototype_id": "shell-00",
+  "name": "shell 聚类 0 候选原型",
+  "status": "draft",
+  "ready_for_stage2": false,
+  "source": {
+    "repository": "https://github.com/everglowwwww/Space-Feature-Extractor",
+    "commit": "8aa12e4d1e5b6d7e9590fff99aa961f26448a117",
+    "tracked_worktree_dirty": true,
+    "note": "Commit is context only; artifact hashes identify actual local inputs.",
+    "mode": "shell",
+    "cluster_id": 0,
+    "sample_count": 17,
+    "member_ids": [
+      "1-北京盈科中心 北京盈科中心-02",
+      "1-北京盈科中心 北京盈科中心-03",
+      "1-北京盈科中心 北京盈科中心-05",
+      "1-北京盈科中心 北京盈科中心-06",
+      "1-北京盈科中心 北京盈科中心-09",
+      "2-北京国航世纪 北京国航世纪-01",
+      "2-北京国航世纪 北京国航世纪-02",
+      "3-北京望京国际中心 北京望京国际中心-01",
+      "3-北京望京国际中心 北京望京国际中心-02",
+      "4-北京慈云寺 北京慈云寺-01",
+      "4-北京慈云寺 北京慈云寺-02",
+      "4-北京慈云寺 北京慈云寺-03",
+      "5-北京互联网金融中心 北京互联网金融中心-01",
+      "5-北京互联网金融中心 北京互联网金融中心-02",
+      "5-北京互联网金融中心 北京互联网金融中心-04",
+      "6-北京三里屯11号 北京三里屯11号-01",
+      "6-北京三里屯11号 北京三里屯11号-04"
+    ],
+    "cluster_centroid": {
+      "net_area_m2": 16.141,
+      "ceiling_height_m": 2.835,
+      "length_width_ratio": 1.427,
+      "height_width_ratio": 0.774,
+      "enclosure_ratio": 0.926
+    },
+    "member_statistics": {
+      "net_area_m2": {
+        "mean": 16.141176470588235,
+        "min": 6.89,
+        "max": 40.92,
+        "std_population": 7.085820042503231
+      },
+      "ceiling_height_m": {
+        "mean": 2.8352941176470585,
+        "min": 2.8,
+        "max": 3.2,
+        "std_population": 0.10256232808331006
+      },
+      "length_width_ratio": {
+        "mean": 1.427058823529412,
+        "min": 1.07,
+        "max": 2.06,
+        "std_population": 0.3343081478460598
+      },
+      "height_width_ratio": {
+        "mean": 0.7735294117647059,
+        "min": 0.61,
+        "max": 1.04,
+        "std_population": 0.11406608902018102
+      },
+      "enclosure_ratio": {
+        "mean": 0.9258823529411765,
+        "min": 0.78,
+        "max": 0.96,
+        "std_population": 0.0451219033194473
+      }
+    },
+    "analysis_summary": {
+      "mode": "shell",
+      "k": 3,
+      "silhouette": 0.46698852924266726,
+      "n_samples": 30
+    },
+    "cluster_artifacts": [
+      {
+        "path": "output/cluster/shell/prototypes.csv",
+        "sha256": "0545e40b82c7b1681d015dee9bd33594aa67a2356dbd14444e7045a38ac460f3"
+      },
+      {
+        "path": "output/cluster/shell/cluster_assignments.csv",
+        "sha256": "09092dc0b2a802ea52771238d4592c683651e191b655ea2bfaf0ae6702b84246"
+      },
+      {
+        "path": "output/cluster/shell/cluster_summary.json",
+        "sha256": "6fa72232c1efbf9e921453e0589703f085af1a1551cf71ba0e8abd351dc4d806"
+      }
+    ],
+    "exporter": {
+      "path": "scripts/export_prototypes.py",
+      "sha256": "f7f73187133c101b6c007cccae5ce637cef30662f3b3fc612cff2db259da6358"
+    }
+  },
+  "geometry": {
+    "unit": "m",
+    "coordinate_frame": "right-handed; origin SW inner corner; +X east, +Y north, +Z up; floor Z=0",
+    "shape": "rectangle",
+    "outline_xy_m": [
+      [
+        0,
+        0
+      ],
+      [
+        4.799292343669012,
+        0
+      ],
+      [
+        4.799292343669012,
+        3.3632041651499733
+      ],
+      [
+        0,
+        3.3632041651499733
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "length_m": 4.799292343669012,
+    "width_m": 3.3632041651499733,
+    "clear_height_m": 2.835,
+    "target_area_m2": 16.141,
+    "target_enclosure": 0.926,
+    "open_boundary_total_length_m": 1.2080494833052091,
+    "wall_thickness_m": null,
+    "openings": null,
+    "fixed_structures": null
+  },
+  "style": {
+    "materials": null,
+    "lighting": null,
+    "status": "pending_design",
+    "note": "Read member features as evidence; image indicators are not physical settings."
+  },
+  "references": {
+    "path_base": "skill_repository_root",
+    "representative_candidate": "5-北京互联网金融中心 北京互联网金融中心-01",
+    "selection": "nearest to unrounded member mean in 5-field Euclidean space; population scaling over all input units; ties by case_name",
+    "standardization_scale": {
+      "net_area_m2": 77.38039345697045,
+      "ceiling_height_m": 0.3422799374131584,
+      "length_width_ratio": 0.42370901965067176,
+      "height_width_ratio": 0.23885467455244738,
+      "enclosure_ratio": 0.10008940447864044
+    },
+    "standardized_distance": 0.17635461421227286,
+    "representative_status": "candidate_not_human_confirmed",
+    "members": [
+      {
+        "case_name": "1-北京盈科中心 北京盈科中心-02",
+        "features": {
+          "path": "output/1-北京盈科中心/北京盈科中心-02/features.json",
+          "sha256": "6871c8d6b107354fac54cb28a1457fe479eea7daa7c25ee202d92f609a7d3fc0"
+        },
+        "materials": [
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-02/photo_01.jpg",
+            "sha256": "181d0b1154c668f7fcb9825544e211b68967f78bf965915c061d7e76a6b110f7"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-02/photo_02.jpg",
+            "sha256": "90382b5a256ca4d13da86b850f377470a8fe1627c0f9e4bee99abc3bb1cb0858"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-02/plan.png",
+            "sha256": "66f86133dadb97085a7aeb92d0baf42c083569128dcdf3c295aca02409763732"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-02/unit.dxf",
+            "sha256": "facad5d7f35dbc71426469704e7f94327c58c4eca440818e2bde9a7f951072a9"
+          }
+        ]
+      },
+      {
+        "case_name": "1-北京盈科中心 北京盈科中心-03",
+        "features": {
+          "path": "output/1-北京盈科中心/北京盈科中心-03/features.json",
+          "sha256": "640406d5c2b531aed967f42732b3955eebe7c558b65e2fdd9befac5bcead4cf9"
+        },
+        "materials": [
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-03/photo_01.jpg",
+            "sha256": "c07de0311beb08d5f2c0f2f0825ba512f1753e9bb22be02d068226806b5f0be8"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-03/photo_02.jpg",
+            "sha256": "e411a0721e2b26902eba284df2cc3ed3e0fa3ea36a4bf089502f24f8efcd4f0d"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-03/plan.png",
+            "sha256": "389706b5369f68b9ea0653b2e29a41c6f499979314eff2ad663beca54749120b"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-03/unit.dxf",
+            "sha256": "1b8781f07ff6266dd05b6545d23290ad9b587f6f52746f978bf87e9453f198fa"
+          }
+        ]
+      },
+      {
+        "case_name": "1-北京盈科中心 北京盈科中心-05",
+        "features": {
+          "path": "output/1-北京盈科中心/北京盈科中心-05/features.json",
+          "sha256": "b0c654a158ceb25ab9c540a75dbe6e090dfca4fb3dbda4bf1e697d6b90338791"
+        },
+        "materials": [
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-05/photo_01.jpg",
+            "sha256": "459b13d07c75e42269ba050b1e8a1042fe460a978ae29b25fe9f4db33872028c"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-05/photo_02.jpg",
+            "sha256": "0ab34f229d0ae0fb5b5516594f3757fad7e157615f887fdcaead1274c9c2d29f"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-05/plan.png",
+            "sha256": "b9cb4396564dfb5cb70357440e9ec17869d52f05aa28970294c5a2d1c1259c2a"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-05/unit.dxf",
+            "sha256": "47bc1a2f0376b7457d3a58fe1b5a9b5b6489b827ca0361de74b1b3f66a3192cf"
+          }
+        ]
+      },
+      {
+        "case_name": "1-北京盈科中心 北京盈科中心-06",
+        "features": {
+          "path": "output/1-北京盈科中心/北京盈科中心-06/features.json",
+          "sha256": "31dbda76427bafc0a35479833d0a9e868c7e0a27d36700822a6b38bbffa54cd6"
+        },
+        "materials": [
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-06/photo_01.jpg",
+            "sha256": "99123d3d5034dd78d8d8af05d02d7b3f97338e55e7e1e10f90a8782678b27b4a"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-06/photo_02.jpg",
+            "sha256": "7abe95c5ea7a86d31bca2183d55708ddf104ac43a3b1864cecc35c0f125af1ff"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-06/plan.png",
+            "sha256": "43cb9eadb8398ca0dce39fd8ddf230b791fafa6ab36f47eca34a47caca967c45"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-06/unit.dxf",
+            "sha256": "08be6a2b242e65f45cb7457d373ed72aadf08b8dcfcc0f056c4cc141a4674cc4"
+          }
+        ]
+      },
+      {
+        "case_name": "1-北京盈科中心 北京盈科中心-09",
+        "features": {
+          "path": "output/1-北京盈科中心/北京盈科中心-09/features.json",
+          "sha256": "d084e681c755435b3f97fba11d5f4632ea6b0354f0d639c43fe16aa82d93a2c8"
+        },
+        "materials": [
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-09/photo_01.jpg",
+            "sha256": "a05d65d16d575541abec8cac105d3cd249e0cdb410f73d8182e8f54a0b2d41ca"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-09/photo_02.jpg",
+            "sha256": "f7b5f6d935cd74c481026b7e8c64587463523c3eb40134fa15624ceadcef4ad3"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-09/plan.png",
+            "sha256": "9a389a28283074fc19108635cfd2f15d12f18b69f887dff81d3f586b9c216524"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-09/unit.dxf",
+            "sha256": "623db22d54c5449a1713cb77ce1582f08e70dd55ffab935e385b3d2ffc43fc33"
+          }
+        ]
+      },
+      {
+        "case_name": "2-北京国航世纪 北京国航世纪-01",
+        "features": {
+          "path": "output/2-北京国航世纪/北京国航世纪-01/features.json",
+          "sha256": "41f38ed80311236669cee967b066286d311675dc3c2d80175aecd2dcea25d749"
+        },
+        "materials": [
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-01/photo_01.jpg",
+            "sha256": "1fdade8605282ad650e351e12bf58ae520bffcc7fd4d8d9efc5fc2cb4103b888"
+          },
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-01/photo_02.jpg",
+            "sha256": "c3fbc19e624277195c85a161df3f1e8dbdf42f6a68b7a6494bcf5ba3f1fed79c"
+          },
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-01/plan.png",
+            "sha256": "33306c0bc045e95ec7b31e832684ca7577126ca7e101ba33a81a95226fa14700"
+          },
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-01/unit.dxf",
+            "sha256": "d9aa6f9412a8bb8f3d9d29481fdfbf30588ecfde9ed8830b3fe1296d1c15cb22"
+          }
+        ]
+      },
+      {
+        "case_name": "2-北京国航世纪 北京国航世纪-02",
+        "features": {
+          "path": "output/2-北京国航世纪/北京国航世纪-02/features.json",
+          "sha256": "87ca4bcc88bcdbcb53580d2d3b581907cc880c22a911d982af439fbdfc947741"
+        },
+        "materials": [
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-02/photo_01.jpg",
+            "sha256": "d206d74bac4da30fe921d28293033cc5b3e6776dabb76f06f49b26f7b53c7cba"
+          },
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-02/photo_02.jpg",
+            "sha256": "d41e984fa5863355e98115e6ae02fb737eedc8bc9aeebfce773d1aeaccf47021"
+          },
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-02/plan.png",
+            "sha256": "916b9bbcc99593a3013253abb1d6ffb64adc7fe301f64cea1d3c8d7586e7471c"
+          },
+          {
+            "path": "input/2-北京国航世纪/北京国航世纪-02/unit.dxf",
+            "sha256": "dc9329ae1f176b7920317c50ff1b7ff90849066a2ed1fb56f20324dd6f820b05"
+          }
+        ]
+      },
+      {
+        "case_name": "3-北京望京国际中心 北京望京国际中心-01",
+        "features": {
+          "path": "output/3-北京望京国际中心/北京望京国际中心-01/features.json",
+          "sha256": "fda9ec572a5b96a53534b28cefa9e7b48222f1450ea5df272eb0c07527cde3b1"
+        },
+        "materials": [
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-01/photo_01.jpg",
+            "sha256": "5560c7d100af3ef73a26ad3fca9943d0e01e4ac1a64a9c07011ee094e0ff8064"
+          },
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-01/photo_02.jpg",
+            "sha256": "b9e841d266103af84d2308efe78e402f85657ed7067165985f0020bf16299fa2"
+          },
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-01/plan.png",
+            "sha256": "1fcd5343a9b9339bafa2c9672f9dcb5790e0d3302a0edd452581a821bc2c1b06"
+          },
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-01/unit.dxf",
+            "sha256": "76fb46ea404896d8ec5bd6f39b80a76f9b1c35193f4c6f89daec2226d4c08a8a"
+          }
+        ]
+      },
+      {
+        "case_name": "3-北京望京国际中心 北京望京国际中心-02",
+        "features": {
+          "path": "output/3-北京望京国际中心/北京望京国际中心-02/features.json",
+          "sha256": "bc79bd47f8d02e2606b6b5aa8c510d93faf78021063fcab274c0f730fc31b6f4"
+        },
+        "materials": [
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-02/photo_01.jpg",
+            "sha256": "798c9539b29eb59e9a56af4c20ddaac3141585f97e819b67bc327b9acfcb2e9e"
+          },
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-02/photo_02.jpg",
+            "sha256": "8461103acba42839b1c047061a280629db3b7c20af19225e31ed713a6952eeed"
+          },
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-02/plan.png",
+            "sha256": "8fdb9731c8a09ba1ad17134ebfb312753f00cd78c38ff58a03bf30090b61f50b"
+          },
+          {
+            "path": "input/3-北京望京国际中心/北京望京国际中心-02/unit.dxf",
+            "sha256": "15a59294069730cab88d5155774f328f577ff308817940cf9637ff953f2ae4f2"
+          }
+        ]
+      },
+      {
+        "case_name": "4-北京慈云寺 北京慈云寺-01",
+        "features": {
+          "path": "output/4-北京慈云寺/北京慈云寺-01/features.json",
+          "sha256": "108bc62d5006a5ed7992161b609cbf545ef7bade45e719a97079fce595a525fd"
+        },
+        "materials": [
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-01/photo_01.jpg",
+            "sha256": "c38f4ec42bc518274e746fbd3f9c8c2a99097417b45a0f728c62be8377c39c54"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-01/photo_02.jpg",
+            "sha256": "6eba9da1c87abca0f4672cb330047e5a7bb55a0b4d5aefc715b82c7a4d25f026"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-01/plan.png",
+            "sha256": "68e92c5d91f184a159e5aa0abdbc6af72c7cbf95f5a2126a540c8ae10780ae5f"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-01/unit.dxf",
+            "sha256": "cd1ccc6749146692ae81ca21ac08d9620fc6f032168527d6971aed4e04e0c2e4"
+          }
+        ]
+      },
+      {
+        "case_name": "4-北京慈云寺 北京慈云寺-02",
+        "features": {
+          "path": "output/4-北京慈云寺/北京慈云寺-02/features.json",
+          "sha256": "48bc9b2ab547f7b551beef3e74ecc608175430c3771604a433a6ada7a1fe6ffc"
+        },
+        "materials": [
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-02/photo_01.jpg",
+            "sha256": "d3d2596692fedd77302a42a51da7f183394bf632c8f9d069950a06afab288cd3"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-02/photo_02.jpg",
+            "sha256": "f33fb80e754f028a266c7add380a3b5139e93b1893d5d2538c55df3bedf16f0c"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-02/plan.png",
+            "sha256": "df93c929c9f9cd75865e7a83e6f078ba4560ac249894b936140eb6b59bb6153b"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-02/unit.dxf",
+            "sha256": "7aa2d952a20023a46d71ad193a97e68ce899995ca11541d6a103016ddab16e71"
+          }
+        ]
+      },
+      {
+        "case_name": "4-北京慈云寺 北京慈云寺-03",
+        "features": {
+          "path": "output/4-北京慈云寺/北京慈云寺-03/features.json",
+          "sha256": "155c15b75e94b0f523a8b57996cc2aa5549439f03fed3a57dd71b85e0dba7940"
+        },
+        "materials": [
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-03/photo_01.jpg",
+            "sha256": "15bb4aad894789cd9ac91c63ba4e3ebff9092433f234f769934f13bd6a452622"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-03/photo_02.jpg",
+            "sha256": "1fdd32c179df863f5d443218ae39094e7bcca0311a8bd64db7b25b1508bcf783"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-03/plan.png",
+            "sha256": "259dbf6ce28a0098f7190ad5d1f5e259e4b5d3915fc82bdf379eea5cb7e5e3cc"
+          },
+          {
+            "path": "input/4-北京慈云寺/北京慈云寺-03/unit.dxf",
+            "sha256": "3b86d9c9a2f281d2ba09a897ccf59fbb3d863bff012ba573001c5b996e6a3970"
+          }
+        ]
+      },
+      {
+        "case_name": "5-北京互联网金融中心 北京互联网金融中心-01",
+        "features": {
+          "path": "output/5-北京互联网金融中心/北京互联网金融中心-01/features.json",
+          "sha256": "6b30c28a076356bcccdb1949555e2e369c14d4c64aed0f9758d0d4dfbea37bfe"
+        },
+        "materials": [
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-01/photo_01.jpg",
+            "sha256": "252b20ad3d68f34e3d69d713291ef6aa3fb38ad6169c4119649e7a0175420724"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-01/photo_02.jpg",
+            "sha256": "8a0d6f5b727a2c4c835876529431445fdea22338cbe31939c5673c9759c84216"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-01/plan.png",
+            "sha256": "585d776135748062ec0a2899d98d6c6cc27a0b3dc1b766a6fec09f917dcac48d"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-01/unit.dxf",
+            "sha256": "3ec713372d601508e612a0ec47bf82299c7ebbdcffa287231babfa6e49b63a51"
+          }
+        ]
+      },
+      {
+        "case_name": "5-北京互联网金融中心 北京互联网金融中心-02",
+        "features": {
+          "path": "output/5-北京互联网金融中心/北京互联网金融中心-02/features.json",
+          "sha256": "4607094fca7c07153414f52d2ef65dd058dafba8142b9f6a3e4692eeb83e7f75"
+        },
+        "materials": [
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-02/photo_01.jpg",
+            "sha256": "8b71f19add424e6c1ea9fbb7a18a17ed7215742815603eb7383cf892f5599a64"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-02/photo_02.jpg",
+            "sha256": "ce23fccaed510b9ff31c09b4fd37700e365514cd408d566807711ff825bfaf82"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-02/plan.png",
+            "sha256": "286ebc73c21927a95be524d28eb7d36720bb20c03a94edc5b4885780657d74bb"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-02/unit.dxf",
+            "sha256": "4e0ed62fa7069e37ec7b392da6919759490716cbc0e9543cf5469369db1176ae"
+          }
+        ]
+      },
+      {
+        "case_name": "5-北京互联网金融中心 北京互联网金融中心-04",
+        "features": {
+          "path": "output/5-北京互联网金融中心/北京互联网金融中心-04/features.json",
+          "sha256": "30fd61a8d7e3fcb8e7eaa8828571934300dd17e22d1f013dddd3f155de8049ca"
+        },
+        "materials": [
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-04/photo_01.jpg",
+            "sha256": "ca1a2847ad4f4b7a0885a99f2625b40d011c47d69c553fb4eef7bd0fb7d32ca3"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-04/photo_02.jpg",
+            "sha256": "778738f321d09a356f8292feb050c8ac25ea127611a8bb9f8487d70139a75f6c"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-04/plan.png",
+            "sha256": "278cc2d34eb50c4980e715be5ec6ebae53a93992f2315fac4d4bec485d2ee864"
+          },
+          {
+            "path": "input/5-北京互联网金融中心/北京互联网金融中心-04/unit.dxf",
+            "sha256": "1d0896de46f3561bb69eb535b16e92926a855c25992d1215477cc8d345f2f563"
+          }
+        ]
+      },
+      {
+        "case_name": "6-北京三里屯11号 北京三里屯11号-01",
+        "features": {
+          "path": "output/6-北京三里屯11号/北京三里屯11号-01/features.json",
+          "sha256": "ce38958f3dd60fc06f0480be132468e2b07ae43a52d107378574cba071cd82a5"
+        },
+        "materials": [
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-01/photo_01.jpg",
+            "sha256": "92de2211aeb3a1878fcf0afd26bc27addfe35cdc3faf2c0f77b7b5856b8a576b"
+          },
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-01/photo_02.jpg",
+            "sha256": "d30b6ae56ae3ecf9ad2e8f2f20b9f83cba75d4ece5208a7a79c4842e3a22ce1a"
+          },
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-01/plan.png",
+            "sha256": "f86527a2253116f478407229201f1c600a2605b9785addf89b599fff2e95374f"
+          },
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-01/unit.dxf",
+            "sha256": "87bf640a7ee1050e75a69b2f0426beef1eac53c87497e02899c347a06dc2defa"
+          }
+        ]
+      },
+      {
+        "case_name": "6-北京三里屯11号 北京三里屯11号-04",
+        "features": {
+          "path": "output/6-北京三里屯11号/北京三里屯11号-04/features.json",
+          "sha256": "e3fdd92d1aa879f25be3e08e16a983c1540697965e807107336c0380baee9cd1"
+        },
+        "materials": [
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-04/photo_01.jpg",
+            "sha256": "cd8a1fa32a9d821b7b1cf5c352ebfd95985f31af42929216b67debc40c8b1c8d"
+          },
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-04/photo_02.jpg",
+            "sha256": "e3591798568028fc0863f43064300d5eff91bff0bd7e2e2fcccd04fe43d44d3d"
+          },
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-04/plan.png",
+            "sha256": "eed86c0ee4dc1f5de3f2532e91dbe4ed312b0d128f3ae9c06ed5ca36742eee56"
+          },
+          {
+            "path": "input/6-北京三里屯11号/北京三里屯11号-04/unit.dxf",
+            "sha256": "31c5eeb82d17259b731a3adb79a3bb13cc22da73aac92fe814009fb551ba2f81"
+          }
+        ]
+      }
+    ]
+  },
+  "parameter_records": [
+    {
+      "parameter_path": "geometry.unit",
+      "target_value": null,
+      "adopted_value": "m",
+      "unit": null,
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.coordinate_frame",
+      "target_value": null,
+      "adopted_value": "right-handed; origin SW inner corner; +X east, +Y north, +Z up; floor Z=0",
+      "unit": null,
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.shape",
+      "target_value": null,
+      "adopted_value": "rectangle",
+      "unit": null,
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.outline_xy_m",
+      "target_value": null,
+      "adopted_value": [
+        [
+          0,
+          0
+        ],
+        [
+          4.799292343669012,
+          0
+        ],
+        [
+          4.799292343669012,
+          3.3632041651499733
+        ],
+        [
+          0,
+          3.3632041651499733
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.length_m",
+      "target_value": null,
+      "adopted_value": 4.799292343669012,
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.width_m",
+      "target_value": null,
+      "adopted_value": 3.3632041651499733,
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.clear_height_m",
+      "target_value": 2.835,
+      "adopted_value": 2.835,
+      "unit": "m",
+      "basis": "cluster_target_candidate",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.target_area_m2",
+      "target_value": 16.141,
+      "adopted_value": 16.141,
+      "unit": "m2",
+      "basis": "cluster_target_candidate",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.target_enclosure",
+      "target_value": 0.926,
+      "adopted_value": 0.926,
+      "unit": "ratio",
+      "basis": "cluster_target_candidate",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.open_boundary_total_length_m",
+      "target_value": null,
+      "adopted_value": 1.2080494833052091,
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.wall_thickness_m",
+      "target_value": null,
+      "adopted_value": null,
+      "unit": "m",
+      "basis": "pending_design",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "pending",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.openings",
+      "target_value": null,
+      "adopted_value": null,
+      "unit": null,
+      "basis": "pending_design",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "pending",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.fixed_structures",
+      "target_value": null,
+      "adopted_value": null,
+      "unit": null,
+      "basis": "pending_design",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "pending",
+      "tolerance": null
+    }
+  ],
+  "assumptions": [
+    "Rectangle explicitly requested via --shape rectangle.",
+    "width=sqrt(area/aspect); length=area/width; clear height=centroid height.",
+    "open boundary total=2*(length+width)*(1-enclosure); positions remain unassigned.",
+    "Glass remains enclosed; the open boundary is not the window area.",
+    "No furniture, material, lighting or fixed-structure design has been adopted."
+  ],
+  "validation": {
+    "input_consistency": "passed",
+    "rounding_tolerance": 0.0011,
+    "area_m2": 16.141,
+    "length_width_ratio": 1.427,
+    "derived_height_width_ratio": 0.8429461492039929,
+    "height_width_ratio_delta": 0.06894614920399289,
+    "model_ready": false,
+    "warnings": [
+      "Rectangle is a design simplification, not recovery of a real plan.",
+      "Member feature accuracy/scale has not been independently remeasured.",
+      "A mean height/width ratio need not equal ratio of adopted mean-based dimensions."
+    ],
+    "pending_decisions": [
+      "typology_and_members",
+      "representative_case",
+      "shape_and_dimensions",
+      "opening_positions_and_sizes",
+      "wall_thickness",
+      "fixed_structures",
+      "materials_and_lighting",
+      "tolerances"
+    ]
+  }
+}

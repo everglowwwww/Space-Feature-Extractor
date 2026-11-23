@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0-draft",
+  "prototype_id": "shell-02",
+  "name": "shell 聚类 2 候选原型",
+  "status": "draft",
+  "ready_for_stage2": false,
+  "source": {
+    "repository": "https://github.com/everglowwwww/Space-Feature-Extractor",
+    "commit": "8aa12e4d1e5b6d7e9590fff99aa961f26448a117",
+    "tracked_worktree_dirty": true,
+    "note": "Commit is context only; artifact hashes identify actual local inputs.",
+    "mode": "shell",
+    "cluster_id": 2,
+    "sample_count": 1,
+    "member_ids": [
+      "1-北京盈科中心 北京盈科中心-08"
+    ],
+    "cluster_centroid": {
+      "net_area_m2": 54.83,
+      "ceiling_height_m": 3.2,
+      "length_width_ratio": 3.1,
+      "height_width_ratio": 0.71,
+      "enclosure_ratio": 0.62
+    },
+    "member_statistics": {
+      "net_area_m2": {
+        "mean": 54.83,
+        "min": 54.83,
+        "max": 54.83,
+        "std_population": 0.0
+      },
+      "ceiling_height_m": {
+        "mean": 3.2,
+        "min": 3.2,
+        "max": 3.2,
+        "std_population": 0.0
+      },
+      "length_width_ratio": {
+        "mean": 3.1,
+        "min": 3.1,
+        "max": 3.1,
+        "std_population": 0.0
+      },
+      "height_width_ratio": {
+        "mean": 0.71,
+        "min": 0.71,
+        "max": 0.71,
+        "std_population": 0.0
+      },
+      "enclosure_ratio": {
+        "mean": 0.62,
+        "min": 0.62,
+        "max": 0.62,
+        "std_population": 0.0
+      }
+    },
+    "analysis_summary": {
+      "mode": "shell",
+      "k": 3,
+      "silhouette": 0.46698852924266726,
+      "n_samples": 30
+    },
+    "cluster_artifacts": [
+      {
+        "path": "output/cluster/shell/prototypes.csv",
+        "sha256": "0545e40b82c7b1681d015dee9bd33594aa67a2356dbd14444e7045a38ac460f3"
+      },
+      {
+        "path": "output/cluster/shell/cluster_assignments.csv",
+        "sha256": "09092dc0b2a802ea52771238d4592c683651e191b655ea2bfaf0ae6702b84246"
+      },
+      {
+        "path": "output/cluster/shell/cluster_summary.json",
+        "sha256": "6fa72232c1efbf9e921453e0589703f085af1a1551cf71ba0e8abd351dc4d806"
+      }
+    ],
+    "exporter": {
+      "path": "scripts/export_prototypes.py",
+      "sha256": "f7f73187133c101b6c007cccae5ce637cef30662f3b3fc612cff2db259da6358"
+    }
+  },
+  "geometry": {
+    "unit": "m",
+    "coordinate_frame": "right-handed; origin SW inner corner; +X east, +Y north, +Z up; floor Z=0",
+    "shape": "rectangle",
+    "outline_xy_m": [
+      [
+        0,
+        0
+      ],
+      [
+        13.037369366555508,
+        0
+      ],
+      [
+        13.037369366555508,
+        4.2056030214695195
+      ],
+      [
+        0,
+        4.2056030214695195
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "length_m": 13.037369366555508,
+    "width_m": 4.2056030214695195,
+    "clear_height_m": 3.2,
+    "target_area_m2": 54.83,
+    "target_enclosure": 0.62,
+    "open_boundary_total_length_m": 13.10465901489902,
+    "wall_thickness_m": null,
+    "openings": null,
+    "fixed_structures": null
+  },
+  "style": {
+    "materials": null,
+    "lighting": null,
+    "status": "pending_design",
+    "note": "Read member features as evidence; image indicators are not physical settings."
+  },
+  "references": {
+    "path_base": "skill_repository_root",
+    "representative_candidate": "1-北京盈科中心 北京盈科中心-08",
+    "selection": "nearest to unrounded member mean in 5-field Euclidean space; population scaling over all input units; ties by case_name",
+    "standardization_scale": {
+      "net_area_m2": 77.38039345697045,
+      "ceiling_height_m": 0.3422799374131584,
+      "length_width_ratio": 0.42370901965067176,
+      "height_width_ratio": 0.23885467455244738,
+      "enclosure_ratio": 0.10008940447864044
+    },
+    "standardized_distance": 0.0,
+    "representative_status": "candidate_not_human_confirmed",
+    "members": [
+      {
+        "case_name": "1-北京盈科中心 北京盈科中心-08",
+        "features": {
+          "path": "output/1-北京盈科中心/北京盈科中心-08/features.json",
+          "sha256": "497fece1c7e2996720eb0f6aa7412b00dc3f12f209e41eb380cd113e8a98f1a2"
+        },
+        "materials": [
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-08/photo_01.jpg",
+            "sha256": "9d7c8a0918ca686136b12941585459be05ef87a0115393a1f09053d93f68d4fe"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-08/photo_02.jpg",
+            "sha256": "749d884292add37697fef1342d32a7770c5f18d1d81e66d651c35037801d1168"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-08/plan.png",
+            "sha256": "6783c705227414908f08005b9a06959de4cbf458386af925364ac36bf6c8d56a"
+          },
+          {
+            "path": "input/1-北京盈科中心/北京盈科中心-08/unit.dxf",
+            "sha256": "ddf8a1a682b19fc83cf5d405edce1511b414f44413d3e6429d71c35e65c2f25d"
+          }
+        ]
+      }
+    ]
+  },
+  "parameter_records": [
+    {
+      "parameter_path": "geometry.unit",
+      "target_value": null,
+      "adopted_value": "m",
+      "unit": null,
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.coordinate_frame",
+      "target_value": null,
+      "adopted_value": "right-handed; origin SW inner corner; +X east, +Y north, +Z up; floor Z=0",
+      "unit": null,
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.shape",
+      "target_value": null,
+      "adopted_value": "rectangle",
+      "unit": null,
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.outline_xy_m",
+      "target_value": null,
+      "adopted_value": [
+        [
+          0,
+          0
+        ],
+        [
+          13.037369366555508,
+          0
+        ],
+        [
+          13.037369366555508,
+          4.2056030214695195
+        ],
+        [
+          0,
+          4.2056030214695195
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.length_m",
+      "target_value": null,
+      "adopted_value": 13.037369366555508,
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.width_m",
+      "target_value": null,
+      "adopted_value": 4.2056030214695195,
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.clear_height_m",
+      "target_value": 3.2,
+      "adopted_value": 3.2,
+      "unit": "m",
+      "basis": "cluster_target_candidate",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.target_area_m2",
+      "target_value": 54.83,
+      "adopted_value": 54.83,
+      "unit": "m2",
+      "basis": "cluster_target_candidate",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.target_enclosure",
+      "target_value": 0.62,
+      "adopted_value": 0.62,
+      "unit": "ratio",
+      "basis": "cluster_target_candidate",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.open_boundary_total_length_m",
+      "target_value": null,
+      "adopted_value": 13.10465901489902,
+      "unit": "m",
+      "basis": "rectangle_assumption_or_derivation",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "proposed",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.wall_thickness_m",
+      "target_value": null,
+      "adopted_value": null,
+      "unit": "m",
+      "basis": "pending_design",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "pending",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.openings",
+      "target_value": null,
+      "adopted_value": null,
+      "unit": null,
+      "basis": "pending_design",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "pending",
+      "tolerance": null
+    },
+    {
+      "parameter_path": "geometry.fixed_structures",
+      "target_value": null,
+      "adopted_value": null,
+      "unit": null,
+      "basis": "pending_design",
+      "source_ref": "source.cluster_centroid + assumptions",
+      "status": "pending",
+      "tolerance": null
+    }
+  ],
+  "assumptions": [
+    "Rectangle explicitly requested via --shape rectangle.",
+    "width=sqrt(area/aspect); length=area/width; clear height=centroid height.",
+    "open boundary total=2*(length+width)*(1-enclosure); positions remain unassigned.",
+    "Glass remains enclosed; the open boundary is not the window area.",
+    "No furniture, material, lighting or fixed-structure design has been adopted."
+  ],
+  "validation": {
+    "input_consistency": "passed",
+    "rounding_tolerance": 0.0011,
+    "area_m2": 54.83,
+    "length_width_ratio": 3.099999999999999,
+    "derived_height_width_ratio": 0.760889694929375,
+    "height_width_ratio_delta": 0.05088969492937501,
+    "model_ready": false,
+    "warnings": [
+      "Rectangle is a design simplification, not recovery of a real plan.",
+      "Member feature accuracy/scale has not been independently remeasured.",
+      "A mean height/width ratio need not equal ratio of adopted mean-based dimensions.",
+      "Singleton cluster: candidate only; typological stability is unestablished."
+    ],
+    "pending_decisions": [
+      "typology_and_members",
+      "representative_case",
+      "shape_and_dimensions",
+      "opening_positions_and_sizes",
+      "wall_thickness",
+      "fixed_structures",
+      "materials_and_lighting",
+      "tolerances"
+    ]
+  }
+}

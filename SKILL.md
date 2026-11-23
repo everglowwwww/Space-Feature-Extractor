@@ -4,8 +4,9 @@ description: >
   共享办公空间特征提取工具。输入平面图+透视照+DXF文件，输出56个标准化空间特征（JSON/CSV）及可视化图片。
   分两阶段：阶段A由LLM看图生成结构化空间数据（尺度/围护/家具/色彩/光/感知），
   阶段B由本地CV管线（OpenCV+Mask2Former）补充像素级分析。
+  支持空间聚类和候选prototype_parameters.json整理，交付后由研究者与Codex讨论建模；不自动启动Blender。
   当用户提到"分析空间"、"提取空间特征"、"跑空间分析"、"空间特征提取"、"批量分析案例"、
-  "共享办公分析"、"空间数据采集"、"space analysis"、"空间分析管线"时使用。
+  "共享办公分析"、"空间数据采集"、"空间原型聚类"、"候选原型参数"、"space analysis"、"空间分析管线"时使用。
   也适用于用户给出平面图/透视照并说"帮我分析这个空间"、"提取这个空间的数据"的场景。
 ---
 
@@ -18,7 +19,9 @@ description: >
 - **阶段 A（语义 + 几何）**：LLM 看图提供语义（色彩/材质/光/感知）；DXF 提供权威几何（长宽/净面积/围合度/家具）。
 - **阶段 B（像素级 CV）**：OpenCV + Mask2Former 补充平面几何、语义面积占比、画面感知指标。
 
-> 本技能是一个**可复现、增量、幂等**的标准化流程。日常以 `run_pipeline.py` 为单一入口。
+> 特征提取以`run_pipeline.py`编排阶段A/B；聚类和候选参数整理分别调用专用脚本，当前需分步执行。
+
+**交付边界**：标准任务覆盖特征提取、聚类分析及候选`prototype_parameters.json`整理。交付候选参数、成员统计、参考资料引用及待确认项后停止，由研究者与Codex另行讨论建模方案。不要因导出JSON自动调用Blender；现有空壳预览脚本仅为历史验证工具。
 
 ## 二、目录结构（所有路径相对 `$SKILL_DIR` 解析）
 
@@ -48,7 +51,7 @@ $SKILL_DIR/
 
 | 脚本 | 作用 | 依赖 |
 |------|------|------|
-| `scripts/run_pipeline.py` | **统一增量编排入口**（推荐，日常只用它） | 调下面三个 |
+| `scripts/run_pipeline.py` | **特征提取增量编排入口**（阶段A/B） | 调下面三个 |
 | `scripts/llm_phase_a.py` | 阶段A-视觉：DeepSeek 看图 → JSON | 仅标准库 |
 | `scripts/dxf_parser.py` | 阶段A-几何：DXF 精确尺度 + 净面积 + 围合度 | ezdxf（+numpy/cv2 可选） |
 | `scripts/space_analyzer.py` | 阶段B：OpenCV + Mask2Former → 56 特征 + 图 | cv2/torch/transformers |
@@ -56,6 +59,8 @@ $SKILL_DIR/
 | `scripts/apply_restructure.py` | 改名/标准化/建占位/建 output 骨架/归档（幂等） | 标准库 |
 | `scripts/cluster_spaces.py` | **聚类 → 典型原型**（M7，mode 可插拔：shell/furnishing/function/style） | sklearn + matplotlib + pandas |
 | `scripts/make_cluster_report.py` | 聚类汇报 + 高级可视化（读 cluster_summary.json） | matplotlib |
+| `scripts/export_prototypes.py` | shell聚类结果 → 可追溯候选`prototype_parameters.json`（论文1.5） | 标准库 |
+| `scripts/preview_prototype_shell.py` | 历史接口验证工具，保留但不属于标准Skill任务，不默认执行 | Blender |
 | `scripts/git_sync.py` | **一键提交并同步到 GitHub**（含数据强制入库 + 密钥安全检查） | git |
 | `scripts/batch_analyze.py` | 一次性全量跑阶段B（旧方式，次要） | 同 space_analyzer |
 
@@ -88,6 +93,10 @@ python scripts/cluster_spaces.py --mode <m> --out output/cluster
 - **复用扩展**：在脚本 `MODES` 加新 mode 即可复用同一套聚类/可视化逻辑。
 
 ## 四、环境与路径（通用 + 本机）
+
+### 聚类结果向阶段二交接（候选参数导出）
+
+需要从簇心和单元归属生成原型参数时，阅读[原型参数导出与阶段二衔接](references/原型参数导出与阶段二衔接.md)。先用`python scripts/export_prototypes.py --shape rectangle --validate-only`校验现有结果，再输出至新目录。参数包包含成员统计、代表案例候选、来源哈希与待确认项；默认是`draft`，不是已确认实验参数。到此交付，不要求生成任何Blender模型。此接口需独立调用，尚未纳入`run_pipeline.py`的自动编排。
 
 ### 通用（任何机器都要）
 - Python 3.10~3.12；依赖：`ezdxf numpy opencv-python-headless torch torchvision transformers Pillow`（+可选 `shapely`）。
