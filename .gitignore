@@ -35,6 +35,10 @@ output/*
 *.onnx
 *.bin
 
+# Locally downloaded vision-model snapshots and machine-specific environment records
+/models/
+/environment.local.txt
+
 # API 密钥（真实配置不入库，只提交 example）
 config/deepseek.json
 llm_raw_response.txt

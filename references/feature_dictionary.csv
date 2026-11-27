@@ -1,58 +1,45 @@
-﻿field,中文名,单位,来源,类型,说明
-case_name,案例名称,-,用户指定,文本,案例唯一标识
-space_type,空间类型,-,LLM,文本,如共享办公-休闲协作区、独立工位区等
-length_m,空间总长度,m,LLM,数值,空间最长方向尺寸
-width_m,空间宽度,m,LLM,数值,空间较短方向尺寸
-ceiling_height_m,层高,m,LLM,数值,地面到天花板净高
-net_area_m2,净使用面积,m²,LLM,数值,去除墙体后的可用地面面积
-volume_m3,空间体积,m³,LLM,数值,净面积 × 层高
-num_windows,窗户数量,组,LLM,整数,独立窗组数量
-window_wall_ratio,窗墙比,-,LLM,数值,"窗面积/围护面总面积, 办公推荐0.30-0.50"
-num_doors,门/出入口数量,个,LLM,整数,含开放式通道
-perimeter_m,围合周长,m,LLM,数值,空间平面轮廓周长
-enclosure_ratio,围合度,-,LLM,数值,"0=完全开放, 0.5=半开放, 1=完全封闭"
-height_width_ratio,高宽比,-,LLM,数值,"层高/宽度, 0.5-0.7舒适"
-length_width_ratio,长宽比,-,LLM,数值,"1.0=正方, >2.5=狭长"
-total_seats,总座位数,座,LLM,整数,空间内所有可坐座位总数
-furniture_density,家具密度,-,LLM,数值,"家具投影面积/净地面积, 0.2宽松, 0.3-0.4适中"
-seating_density_per_m2,座位密度,座/m²,LLM,数值,"座位数/净面积, 人均>3m²宽松, <2m²拥挤"
-color_temperature_K,色温(LLM判读),K,LLM,整数,"2700K暖白, 4000K中性白, 6500K日光白"
-color_scheme,色调方案,-,LLM,文本,如暖中性色调、冷灰色调等
-floor_material,地面材质,-,LLM,文本,主要地面饰面材质
-wall_material,墙面材质,-,LLM,文本,主要墙面饰面材质
-ceiling_material,天花材质,-,LLM,文本,主要天花饰面材质
-color_1_hex,主色1-色值,-,LLM,文本,面积占比最大的颜色HEX值
-color_1_ral,主色1-RAL编号,-,LLM,文本,最近似RAL标准色号
-color_1_pct,主色1-面积占比,%,LLM,数值,该色在空间中的视觉面积占比
-color_2_hex,主色2-色值,-,LLM,文本,面积占比第二的颜色HEX值
-color_2_ral,主色2-RAL编号,-,LLM,文本,最近似RAL标准色号
-color_2_pct,主色2-面积占比,%,LLM,数值,该色在空间中的视觉面积占比
-color_3_hex,主色3-色值,-,LLM,文本,面积占比第三的颜色HEX值
-color_3_ral,主色3-RAL编号,-,LLM,文本,最近似RAL标准色号
-color_3_pct,主色3-面积占比,%,LLM,数值,该色在空间中的视觉面积占比
-lighting_type,灯具类型,-,LLM,文本,主要灯具形式，如吊灯、筒灯、灯带
-num_visible_lights,可见灯具数量,个,LLM,整数,透视照中可数的灯具数
-estimated_illuminance_lux,估算照度,lux,LLM,整数,"100走廊, 300休闲, 500办公"
-daylight_factor,采光系数,-,LLM,数值,"0.02最低, 0.035良好, >0.05优秀"
-openness_score,开阔感评分,-,LLM,数值,"0.3封闭, 0.5标准, 0.7开放大厅"
-privacy_score,私密性评分,-,LLM,数值,"0全开放, 0.5有隔断, 1全封闭"
-estimated_RT60_s,混响时间RT60,s,LLM,数值,"0.6-0.8办公推荐, >1.5体育馆级"
-cv_compactness,平面紧凑度,-,OpenCV,数值,"4πA/P², 圆=1, 正方形≈0.785, 越小越不规则"
-cv_rectangularity,平面矩形度,-,OpenCV,数值,"面积/最小外接矩形, 1=完美矩形"
-cv_convexity,平面凸性,-,OpenCV,数值,"面积/凸包面积, 1=完全凸, <0.9有凹角"
-cv_h_transparency,水平通透度,-,OpenCV,数值,"水平方向无遮挡连续比例, 0.7=通透"
-cv_v_transparency,垂直通透度,-,OpenCV,数值,"垂直方向无遮挡连续比例, 0.7=通透"
-sem_shell_pct,语义-围护壳体占比,%,Mask2Former,数值,墙面+天花板+柱子在画面中的面积占比
-sem_floor_pct,语义-地面占比,%,Mask2Former,数值,可见地面面积占比
-sem_window_door_pct,语义-门窗占比,%,Mask2Former,数值,窗户+门在画面中的面积占比
-sem_seating_pct,语义-座椅占比,%,Mask2Former,数值,椅子/沙发/凳子在画面中的面积占比
-sem_work_surface_pct,语义-工作台面占比,%,Mask2Former,数值,桌子/台面在画面中的面积占比
-sem_storage_pct,语义-储物占比,%,Mask2Former,数值,柜子/书架/储物架在画面中的面积占比
-sem_plant_deco_pct,语义-植物装饰占比,%,Mask2Former,数值,绿植/花卉/装饰品在画面中的面积占比
-sem_lighting_pct,语义-照明占比,%,Mask2Former,数值,灯具在画面中的面积占比
-cv_brightness,画面亮度,0-255,OpenCV,数值,"V通道均值, 80昏暗, 130一般, 165明亮"
-cv_contrast,画面对比度,0-255,OpenCV,数值,"V通道标准差, 25均匀, 45正常, 70强对比"
-cv_color_temperature_K,色温(CV计算),K,OpenCV,整数,"RGB比值推算, 3000K暖白, 6500K日光"
-cv_warmth_index,冷暖指数,-,OpenCV,数值,"暖色%-冷色%, -10冷调, 0中性, +10暖调"
-cv_saturation,画面饱和度,0-255,OpenCV,数值,"S通道均值, 30素雅, 50自然, 100鲜艳"
-cv_depth_cue,纵深感,-,OpenCV,数值,"近/远梯度比, <1扁平, 1中性, >1.5强纵深"
+﻿编号,field,中文名,类型,单位,来源,处理方式,汇总方式,允许标签,公式,显示小数位,说明
+F01,case_name,案例名称／单元标识,string,唯一标识,input_index,Python,identity,,,,城市-项目名称-单元编号；从目录或索引读取，不重命名输入，保存原路径映射。缺失或重名先复核，不猜测，不作为数值聚类变量。真实目录input/1-北京盈科中心/北京盈科中心-05对应北京-盈科中心-05。
+F02,length_m,单元长度,number/null,m,DXF,ezdxf+Python,unit_geometry,,long_side(minimum_rotated_rectangle(net_polygon)),2,确认单位并转换为米，取净面域最小外包矩形长边；无可靠尺度或净面域时null，图纸尺度不是实测精度承诺。
+F03,width_m,单元宽度,number/null,m,DXF,ezdxf+Python,unit_geometry,,short_side(minimum_rotated_rectangle(net_polygon)),2,与F02使用同一最小外包矩形，短边不大于长边；不是局部通道净宽。尺度或净面域未确认时null。
+F04,net_area_m2,净使用面积,number/null,m²,DXF,ezdxf+Python,unit_geometry,,area(confirmed_net_polygon),2,扣墙柱等固定不可用部分，不扣家具。边界无法闭合或墙柱扣除范围不明时null并暂停依赖量；不用外包矩形兜底。
+F05,perimeter_m,边界周长,number/null,m,DXF,ezdxf+Python,unit_geometry,,length(exterior_boundary),2,实际外周界；不含内部隔断、孔洞边缘或墙带双线重复长度，虚线窄矩形先恢复其代表边界。未知时null，不用矩形周长或擅自补造边界。
+F06,length_width_ratio,长宽比,number/null,无量纲,derived,Python,formula,,length_m / width_m,4,使用未舍入长宽，宽度须有效且大于0；前置量缺失时null。
+F07,cv_compactness,平面紧凑度,number/null,无量纲,DXF+reviewed_PNG_fallback,Python,formula,,4 * pi * net_area_m2 / perimeter_m**2,4,同一净面域与实际外周长；墙柱和孔洞扣除也会降低值，不只表示外轮廓不规则。越界先复核，不裁剪数值。
+F08,cv_rectangularity,平面矩形度,number/null,无量纲,DXF+reviewed_PNG_fallback,Python,formula,,net_area_m2 / (length_m * width_m),4,净面积除以同一面域最小外包矩形面积；固定构件或孔洞扣除会降低值。分母须大于0；无已复核面域时null。
+F09,cv_convexity,平面凸度,number/null,无量纲,DXF+reviewed_PNG_fallback,Python,formula,,net_area_m2 / convex_hull_area_m2,4,凸包面积须有效且大于0；净面积扣除也会降低值，不能全部解释为外轮廓凹陷。几何未确认时null。
+F10,space_type,空间类型,string,分类,PNG+human_confirmed_purpose,多模态LLM,single_primary_label,共享工位、独立办公、会议洽谈、休闲协作、其他,,,必须输出一个主要用途，人工确认优先；有可读完整平面时，结合标注、布局及家具组织选择证据最充分的标签，不因缺少用途文字或存在其他可能而留空。歧义保留needs_review及依据，不删除标签。其他须说明实际用途，不代表未知。缺图或无法读取时只保留失败观察，不能发布用途为空的最终结果；局部照片不能改写类型。
+F11,enclosure_ratio,物理围合度,number/null,无量纲,DXF+PNG_assistance,ezdxf+Python,formula,,physical_exterior_length_m / perimeter_m,4,按已确认图层含义，实体墙与玻璃计入，重叠一次，排除内部隔断。本项目虚线表示无实体墙分隔，不计入围护长度但计入完整外周长；不区分门或开放出口，不推算门窗数量。仅未分类或冲突段待复核，不把未知段按0处理，其他有效几何可继续。
+F12,total_seats,图示座位总数,integer/null,座,DXF+PNG_assistance,ezdxf+多模态LLM+Python,confirmed_complete_objects,,,0,完整座位符号或明确标注计数；不把多条线当多座。沙发长椅容量不明时总数null，已识别部分仅作中间记录；不按长度或照片补齐，确认零座位可为0。
+F13,furniture_density,图示家具占地率,number/null,无量纲,DXF+PNG_assistance,ezdxf+Python,formula,,clipped_union_furniture_area_m2 / net_area_m2,4,桌椅沙发长椅柜体完整投影裁剪至净面域后取并集，不计墙柱，不累加外包矩形；识别明显不完整时null。
+F14,seating_density_per_m2,图示座位密度,number/null,座/m²,derived,Python,formula,,total_seats / net_area_m2,4,完整座位总数已确认且净面积有效时计算；部分座位数不计算总密度；确认零座位的密度为0。
+F15,ceiling_height_m,净高估计值,number,m,photos+explicit_default_assumption,多模态LLM+Python,median_then_conditional_fallback,,,2,正常照片估计优先，同一近似等高区域有效值取中位数。仅无法正常提取或明显错误偏移时最终3.0m兜底，保留原估计、依据、适用区域、来源及原因；默认值不混入逐图中位数，不覆盖可靠估计。最终F15有值，不以Schema的default自动填充。
+F16,volume_m3,体积估计值,number/null,m³,derived,Python,formula,,net_area_m2 * ceiling_height_m,2,净面积与最终净高有效时必须计算；默认净高同样参与，中间记录标注基于默认净高计算，不额外审批；非多高度空间实测体积。
+F17,height_width_ratio,高宽比估计值,number/null,无量纲,derived,Python,formula,,ceiling_height_m / width_m,4,最终净高与宽度有效时必须计算；默认净高同样参与并保留默认来源，宽度未知或无效时null。
+F18,floor_material,可见地面主要材质,string/null,分类组合,photos,多模态LLM+Python,ordered_union_join_plus,木质或木纹、地毯、瓷砖、石材或石纹、水泥质感、弹性地材、其他,,,可见主要或并存材质外观去重后按标签顺序用+连接；非成分鉴定，不按照片次数推断面积，不外推未拍到处。其他需具体描述，未知null。
+F19,wall_material,可见墙面主要材质,string/null,分类组合,photos,多模态LLM+Python,ordered_union_join_plus,涂饰墙面、木质或木纹饰面、玻璃、砖石质感、金属质感、织物或软包、其他,,,排除独立家具干扰，保留可见主要或并存墙面材质，按标签顺序用+连接，不表示面积排序；玻璃是否物理围护由DXF另算。
+F20,ceiling_material,可见天花主要材质,string/null,分类组合,photos,多模态LLM+Python,ordered_union_join_plus,涂饰表面、吸声板质感、木质或木纹、金属质感、裸露混凝土、其他,,,按标签顺序组合可见主要或并存顶面材质；吊顶/裸顶不是材质标签；仅见设备管线而看不清顶面时null。
+F21,color_scheme,配色类型,string/null,分类,photos+computed_main_colors,多模态LLM,collection_assessment,暖色主导、冷色主导、中性色主导、冷暖混合,,,综合已有照片集合可见配色与主色结果输出一个标签；黑白灰主导为中性色主导，冷暖均明显且无单方主导为冷暖混合。不平均文字、不以照明色温替代，无法判断时null。
+F22,color_1_hex,主色1色值,string/null,HEX,photos,OpenCV+Python,pooled_equal_sample_cluster,,,,每图等量抽样后统一聚类，取占比最高簇代表色#RRGGBB；不由LLM估占比，不平均HEX。
+F23,color_1_pct,主色1像素占比,number/null,%,photos,OpenCV+Python,pooled_equal_sample_cluster,,,2,第1簇样本数/全部等量合并有效样本数*100，45%写45；分母不是前三簇，非真实空间表面面积占比。
+F24,color_2_hex,主色2色值,string/null,HEX,photos,OpenCV+Python,pooled_equal_sample_cluster,,,,同一次合并聚类第2簇代表色；不足两簇时色值与占比一起null。
+F25,color_2_pct,主色2像素占比,number/null,%,photos,OpenCV+Python,pooled_equal_sample_cluster,,,2,第2簇样本数/全部有效样本数*100，不大于第1簇；缺簇不填0。
+F26,color_3_hex,主色3色值,string/null,HEX,photos,OpenCV+Python,pooled_equal_sample_cluster,,,,同一次合并聚类第3簇；不足三簇时色值与占比一起null，不重复前两色凑数。
+F27,color_3_pct,主色3像素占比,number/null,%,photos,OpenCV+Python,pooled_equal_sample_cluster,,,2,第3簇样本数/全部有效样本数*100，不大于第2簇；三色合计可小于100%，不重新归一。
+F28,lighting_type,可见照明类型,array/null,分类列表,photos,多模态LLM+Python,ordered_union,吊灯、筒灯、射灯、灯带、面板灯、壁灯、台灯、落地灯、其他,,,逐图识别、去重并按items标签顺序输出，可多选，不含自然光。有效照片可确认未见灯具时[]，无法判断时null。
+F29,num_visible_lights,可见灯具数量,number/null,个/图,photos,多模态LLM+Python,per_photo_mean,,,2,独立灯具一套计一个，不拆灯泡；灯带按可辨认独立段或组。逐图整数计数取有效图均值，允许小数，不累加全空间数量；无法数清不记0。
+F30,estimated_illuminance_lux,LLM照度估计,number/null,lux,photos,多模态LLM+Python,per_photo_median,,,0,照片可判读且能说明可见光源、主要活动面和估计假设时，逐图给出单一lux主观粗估，再对有效值取中位数；不以缺曝光参数、无标定参照或灯具数未知为唯一留空原因。记录观察依据、假设及不确定性，非实测、未经光度校准，不能验证真实照度。没有合理判断依据时null，不设默认值、不套推荐照度、不从像素亮度换算，不外推未拍到区域。JSON不舍入中位数，表格显示整数。
+F31,openness_score,开阔感评分,number/null,0～1,photos,多模态LLM+Python,per_photo_mean,,,4,逐图五档评分并保留依据，再取有效图均值，不重新分档；不单凭广角认定开阔，不外推未拍到处，非被试评分。
+F32,privacy_score,私密性评分,number/null,0～1,photos,多模态LLM+Python,per_photo_mean,,,4,逐图五档、有效图均值，仅评价视觉私密性，不推断隔声，不用1-开阔感计算；玻璃不自动遮蔽，无人不等于私密。
+F33,sem_shell_pct,围护结构可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,墙、天花、柱预测像素占整图有效像素比例，再取有效图均值；不含地面和门窗，不能修正物理围合。
+F34,sem_floor_pct,地面可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,地面、地毯预测像素占整图有效像素比例，再取有效图均值；不是实际地面面积，不反推净面积。
+F35,sem_window_door_pct,门窗可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,窗、门、纱门，不含窗帘与百叶帘；glass不自动解释为玻璃墙。不计算完整门窗数或窗墙比，不修正DXF。
+F36,sem_seating_pct,座椅可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,座椅类预测像素占整图有效像素比例，再取有效图均值；不是座位数，不补齐平面座位统计。
+F37,sem_work_surface_pct,桌台类可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,桌台类预测像素，不限于顶面，与储物组互斥；不是物理桌面面积或家具占地率。
+F38,sem_storage_pct,储物可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,储物类预测像素占整图有效像素比例；不因嵌墙重复计入，不推断柜体数量或容量。
+F39,sem_plant_deco_pct,植物与装饰可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,只统计列出的植物、花卉和装饰类别；不将剩余对象全部归为装饰，未映射类别仍留分母。
+F40,sem_lighting_pct,灯具可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,模型灯具类别，不含所有高亮像素、亮窗或反光；不转换为全空间数量、照度或发光强度。
+F41,cv_brightness,画面亮度,number/null,0～255,photos,OpenCV+Python,per_photo_mean,,mean_per_photo(mean(HSV8.V)),2,每图有效像素8位HSV V均值，再按图等权平均；不自动亮度均衡，不转换为lux。
+F42,cv_contrast,画面对比度,number/null,V通道标准差,photos,OpenCV+Python,per_photo_mean,,mean_per_photo(population_std(HSV8.V)),2,每图V通道总体标准差再取均值，不能混合所有照片像素算标准差；不是0～1感知评分。
+F43,cv_saturation,画面饱和度,number/null,0～255,photos,OpenCV+Python,per_photo_mean,,mean_per_photo(mean(HSV8.S)),2,每图有效像素8位HSV S均值，再按图等权平均；描述画面，不解释为材质固有饱和度。
+F44,cv_warmth_index,画面冷暖指数,number/null,百分点差,photos,OpenCV+Python,per_photo_mean,,mean_per_photo(warm_pct - cool_pct),2,每图暖色%-冷色%后取均值；中性色不计冷暖但留分母。正暖负冷，不换算色温；统一阈值及实现版本见photo_pixels.py和每批pixel_summary.json。

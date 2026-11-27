@@ -84,7 +84,7 @@ def read_csv(path):
     return rows
 
 
-def load_data(cluster_dir, features_root):
+def load_data(cluster_dir, features_root, repo_root=ROOT):
     summary = read_json(cluster_dir / "cluster_summary.json")
     require(summary.get("mode") == "shell", "Only shell mode can produce shell parameters")
     prototypes = {}
@@ -108,18 +108,37 @@ def load_data(cluster_dir, features_root):
     require(isinstance(sil, (int, float)) and math.isfinite(sil) and -1 <= sil <= 1,
             "Invalid silhouette")
 
-    # Match known unit paths/case_name; never split a Chinese label on spaces.
-    feature_index = {}
-    for path in sorted(features_root.glob("*/*/features.json")):
+    if "dataset" in summary:
+        from aggregate_features import load_dataset, resolve_ref
+        dataset_path = resolve_ref(summary["dataset"]["path"], repo_root)
+        require(sha256(dataset_path) == summary["dataset"]["sha256"], "Dataset changed since clustering")
+        dataset = load_dataset(dataset_path, repo_root)
+        require(resolve_ref(dataset["_meta"]["features_root"], repo_root) == features_root.resolve(),
+                "Wrong features-root for this clustering dataset")
+        require(set(summary["included_units"]) == set(assignments), "Included units differ from assignments")
+        require(summary["input_units"] == len(dataset["units"]), "Dataset sample count mismatch")
+        excluded = [r["case_name"] for r in summary["excluded_units"]]
+        all_units = {r["case_name"] for r in dataset["units"]}
+        require(len(excluded) == len(set(excluded)) and not set(excluded) & set(assignments)
+                and set(excluded) | set(assignments) == all_units, "Invalid excluded/included partition")
+
+    # Full case names take precedence; check legacy alias ambiguity only on use.
+    feature_index, legacy_index = {}, {}
+    from aggregate_features import unit_feature_files
+    for path in unit_feature_files(features_root):
         data = read_json(path)
-        labels = {data.get("case_name"), f"{path.parent.parent.name} {path.parent.name}"}
-        for label in labels - {None, ""}:
+        label = data.get("case_name")
+        if label not in (None, ""):
             require(label not in feature_index or feature_index[label][0] == path,
                     f"Ambiguous feature label: {label}")
             feature_index[label] = (path, data)
+        alias = f"{path.parent.parent.name} {path.parent.name}"
+        legacy_index.setdefault(alias, []).append((path, data))
     for label, assignment in assignments.items():
-        require(label in feature_index, f"No features.json for unit: {label}")
-        path, data = feature_index[label]
+        matches = [feature_index[label]] if label in feature_index else legacy_index.get(label, [])
+        require(matches, f"No features.json for unit: {label}")
+        require(len(matches) == 1, f"Ambiguous feature label: {label}")
+        path, data = matches[0]
         values = metrics(data)
         for f in FIELDS:
             require(abs(values[f] - assignment["metrics"][f]) <= ROUNDING_TOLERANCE,
@@ -145,7 +164,7 @@ def git_info(root):
 
 
 def build_packages(cluster_dir, features_root, repo_root, selected=None):
-    summary, centroids, assignments = load_data(cluster_dir, features_root)
+    summary, centroids, assignments = load_data(cluster_dir, features_root, repo_root)
     selected = sorted(centroids) if selected is None else sorted(set(selected))
     require(selected and set(selected) <= set(centroids), "Unknown/empty cluster selection")
     all_values = [a["values"] for a in assignments.values()]
@@ -202,12 +221,23 @@ def build_packages(cluster_dir, features_root, repo_root, selected=None):
                     "materials": [file_ref(p, repo_root) for p in sorted(input_dir.iterdir())
                                   if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".dxf")]
                     if input_dir.is_dir() else []}
+            audit_path = a["path"].with_name("features_provenance.json")
+            if "dataset" in summary:
+                audit = read_json(audit_path)
+                refs["provenance"] = file_ref(audit_path, repo_root)
+                refs["quality"] = {"selected_field_status": {f: audit["field_status"][f] for f in FIELDS},
+                                   "height_resolution": audit["height_resolution"],
+                                   "missing_fields": audit["validation"]["missing_fields"],
+                                   "review_required": audit["review_required"],
+                                   "measurement_accuracy_verified": False}
             references.append(refs)
         warnings = ["Rectangle is a design simplification, not recovery of a real plan.",
                     "Member feature accuracy/scale has not been independently remeasured.",
                     "A mean height/width ratio need not equal ratio of adopted mean-based dimensions."]
         if len(members) == 1:
             warnings.append("Singleton cluster: candidate only; typological stability is unestablished.")
+        if "dataset" in summary:
+            warnings.append("Current 44-field integration batch; height estimates and unresolved member reviews are retained in references.members[].quality.")
         package = {
             "schema_version": "1.0-draft", "prototype_id": f"shell-{cid:02d}",
             "name": f"shell 聚类 {cid} 候选原型", "status": "draft", "ready_for_stage2": False,

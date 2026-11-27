@@ -1,12 +1,12 @@
 {
-  "api_key": "sk-你的API密钥",
+  "api_key": "YOUR_API_KEY",
   "base_url": "https://api.deepseek.com",
-  "model": "deepseek-v4-flash-vision-exp",
+  "model": "YOUR_AVAILABLE_VISION_MODEL_ID",
   "temperature": 0.2,
   "max_tokens": 16384,
   "timeout_s": 600,
-  "image_detail": "original",
-  "thinking_disabled": true,
+  "image_detail": "auto",
+  "thinking_disabled": false,
   "reasoning_effort": null,
   "max_retries": 3
 }

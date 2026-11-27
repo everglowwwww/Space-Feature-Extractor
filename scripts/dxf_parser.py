@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-dxf_parser.py — 阶段A的几何权威解析器
+dxf_parser.py — DXF入口；默认使用44项新版独立几何记录
 ======================================
+
+新版由dxf_geometry.py处理，使用--review读取复核规则、--out保存新文件。
+不改写llm_understanding.json。下文及本文件保留的实现仅为--legacy历史兼容，
+其外包/栅格近似不符合新版口径，不能用于新44项结果。
 
 定位
 ----
@@ -9,9 +13,7 @@ dxf_parser.py — 阶段A的几何权威解析器
 阶段A由 LLM 多模态理解负责"语义数据"（色彩/材质/光环境/感知评分），
 本脚本负责"几何数据"（空间长宽、净面积、周长、围合度、家具尺寸与数量）。
 
-当案例提供 DXF 文件时，DXF 是尺度数据的权威来源（误差±0），
-LLM 纯粹基于图像的"家具标定法"估算容易产生 ±10~22% 的偏差
-（实测 DeepSeek 视觉模型将该案例面积低估 22%）。
+DXF数值代表图纸尺度，受绘制、标定和解析口径影响，不承诺实测精度。
 
 依赖
 ----
@@ -31,14 +33,14 @@ LLM 纯粹基于图像的"家具标定法"估算容易产生 ±10~22% 的偏差
 用法
 ----
 # 单文件：解析 DXF，仅打印指标（不写文件）
-python dxf_parser.py --dxf "DXF 北京 盈科中心-5.dxf" --verbose
+python dxf_parser.py --legacy --dxf "DXF 北京 盈科中心-5.dxf" --verbose
 
 # 合并：解析 DXF 并把几何字段覆盖进 llm_understanding.json
-python dxf_parser.py --dxf "DXF 北京 盈科中心-5.dxf" \
+python dxf_parser.py --legacy --dxf "DXF 北京 盈科中心-5.dxf" \
     --llm-json "llm_understanding.json" --out "llm_understanding.json"
 
 # 预览合并效果（dry-run，不写文件）
-python dxf_parser.py --dxf "dxf.dxf" --llm-json "llm.json" --dry-run --verbose
+python dxf_parser.py --legacy --dxf "dxf.dxf" --llm-json "llm.json" --dry-run --verbose
 """
 
 from __future__ import annotations
@@ -577,8 +579,11 @@ def merge_into_llm(llm: dict, m: DxfMetrics, apply_height: bool = True) -> dict:
     - 覆盖：空间绝对尺度 / 围护结构(perimeter,enclosure) / 空间比例 / 家具几何
     - 保留：色彩材质 / 光环境 / 感知评分 / 语义字段(num_windows等)
     """
+    if "plan" in llm or "photos" in llm or llm.get("_meta", {}).get("schema_version"):
+        raise ValueError("新版观察JSON不能交给旧DXF融合；请使用独立dxf_geometry.json。")
     # --- _meta ---
     meta = llm.setdefault("_meta", {})
+    meta["dxf_fused"] = True
     meta["source"] = "DXF精确解析 + 多模态LLM空间理解"
     meta["method"] = (
         "尺度数据来自DXF精确解析（ezdxf, 单位=米, $INSUNITS=%d）；"
@@ -597,7 +602,7 @@ def merge_into_llm(llm: dict, m: DxfMetrics, apply_height: bool = True) -> dict:
         ],
     }
     meta["confidence_note"] = (
-        "尺度数据精度±0，来自DXF精确坐标。围合度基于DXF图层："
+        "历史近似口径，非44项规则结果；图纸尺度不代表实测精度。围合度基于DXF图层："
         "墙体层总长%.2fm/总周长%.2fm=%.2f。净面积采用%s（内圈孔洞多边形=排除凹口与墙厚；"
         "外圈轮廓=开放空间兜底）。语义数据来自LLM视觉分析，精度受图片质量影响。"
         % (m.wall_total_length_m, m.perimeter_m, m.enclosure_ratio, m.area_method)
@@ -609,14 +614,19 @@ def merge_into_llm(llm: dict, m: DxfMetrics, apply_height: bool = True) -> dict:
     scale["length_m"] = round(m.length_m, 2)
     scale["width_m"] = round(m.width_m, 2)
     scale["net_floor_area_m2"] = round(m.net_area_m2, 2)
-    # ceiling height 与 volume 是 LLM 语义字段，仅在缺失或 apply_height 时处理
-    if not apply_height:
-        ceiling = scale.get("ceiling_height_m", 2.9)
-        scale["ceiling_height_m"] = ceiling
-    if scale.get("ceiling_height_m") and scale.get("net_floor_area_m2"):
+    # -1 is an unknown sentinel, not a height usable in derived quantities.
+    # Keep apply_height for CLI compatibility; neither mode invents a height.
+    ceiling = scale.get("ceiling_height_m", -1)
+    if (isinstance(ceiling, bool) or not isinstance(ceiling, (int, float))
+            or not math.isfinite(ceiling) or ceiling <= 0):
+        ceiling = -1
+    scale["ceiling_height_m"] = ceiling
+    if ceiling > 0 and scale["net_floor_area_m2"] > 0:
         scale["volume_m3"] = round(
-            scale["ceiling_height_m"] * scale["net_floor_area_m2"], 2
+            ceiling * scale["net_floor_area_m2"], 2
         )
+    else:
+        scale["volume_m3"] = -1
 
     # --- 围护结构 ---
     shell = llm.setdefault("围护结构", {})
@@ -625,14 +635,18 @@ def merge_into_llm(llm: dict, m: DxfMetrics, apply_height: bool = True) -> dict:
 
     # --- 空间比例 ---
     ratio = llm.setdefault("空间比例", {})
-    if scale.get("length_m") and scale.get("width_m"):
+    if scale["length_m"] > 0 and scale["width_m"] > 0:
         ratio["length_width_ratio"] = round(
             scale["length_m"] / scale["width_m"], 2
         )
-    if scale.get("ceiling_height_m") and scale.get("width_m"):
+    else:
+        ratio["length_width_ratio"] = -1
+    if ceiling > 0 and scale["width_m"] > 0:
         ratio["height_width_ratio"] = round(
-            scale["ceiling_height_m"] / scale["width_m"], 2
+            ceiling / scale["width_m"], 2
         )
+    else:
+        ratio["height_width_ratio"] = -1
 
     # --- 家具配置（DXF 权威几何 + 借用 LLM 语义）---
     furn = llm.setdefault("家具配置", {})
@@ -692,7 +706,7 @@ def pipeline(dxf_path: str) -> DxfMetrics:
     return compute_metrics(doc, msp)
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def legacy_main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(description="DXF 空间几何解析")
     p.add_argument("--dxf", required=True, help="输入 DXF 文件路径")
     p.add_argument("--llm-json", "-J", default=None,
@@ -703,7 +717,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                    help="只打印合并预览，不写文件")
     p.add_argument("--verbose", "-v", action="store_true", help="打印详细指标")
     p.add_argument("--no-height", action="store_true",
-                   help="不强制重算层高/体积（保留 LLM 语义层高）")
+                   help="兼容旧参数；层高始终取已有有效值，未知时体积和高宽比保持未知")
     args = p.parse_args(argv)
 
     m = pipeline(args.dxf)
@@ -749,6 +763,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print("[dxf_parser] 已合并几何字段 ->", out)
 
     return 0
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if "--legacy" in args:
+        args.remove("--legacy")
+        return legacy_main(args)
+    from dxf_geometry import main as geometry_main
+    return geometry_main(args)
 
 
 if __name__ == "__main__":

@@ -1,359 +1,628 @@
-# Space Feature Extractor — 全环境部署说明（跨机器复用版）
+# Space-Feature-Extractor｜全环境部署与跨电脑使用说明
 
-> 本文件用于在不同电脑上部署本工具。覆盖从零开始的前置环境、Python 依赖、模型缓存、API 密钥、以及各脚本的完整依赖闭环。**照着做即可在新机器上跑通。**
->
-> 更新时间：2026-08-22
-> 目标系统：Windows / macOS（已针对 Apple Silicon MPS 加速做兼容说明）
+**历史输出归档（2026-11-27）**：此前output中的案例结果、环境记录及开发验证已整体移至[正式处理前输出归档](../历史归档/space-feature-extractor/2026-11-27_正式处理前输出归档/归档说明.md)，原文件内容保留，现行output只留`.gitkeep`。下文历史命令／路径是当时记录，不可在空output中直接复跑；新案例按当前44项入口另建批次。环境和模型本身没有移动，完整部署步骤仍保留。
 
----
+更新日期：2026-11-27。
 
-## 一、这个工具需要什么（总览）
+**现行入口**：观察导入、独立DXF、照片汇总、像素计算和最终44项已接通；批处理、汇总、shell聚类及候选导出已有6单元隔离验证。第七章统一使用当前入口；旧提取、台账和辅助工具已[归档](../历史归档/space-feature-extractor/2026-11-27_Skill结构整理/归档说明.md)，不再列为部署步骤。完整命令与限制见[提取与验收](references/44项完整提取与验收.md)，有限样本通过不代表全库或现场准确性验收。
 
-本工具 = 两阶段管线，每阶段依赖不同：
+本文件沿用原版的十章结构，说明从零准备环境、配置模型、运行案例、检查结果及换电脑复用的方法。主要面向Windows与macOS，Linux可参考通用命令。
 
-| 阶段 | 谁执行 | 依赖类型 | 产出 |
-|------|--------|----------|------|
-| **阶段A-视觉** | DeepSeek 视觉模型（API） | 仅 Python 标准库 | `llm_understanding.json`（语义字段 + 估算尺度）|
-| **阶段A-几何** | `dxf_parser.py`（ezdxf） | Python + `ezdxf` | DXF 精确尺度写入 `llm_understanding.json` |
-| **阶段B** | `space_analyzer.py` | Python + OpenCV + torch + transformers | `features.json` 等 56 特征 + 可视化图 |
+**使用约定**：
 
-> 注意：**阶段A-视觉只调 DeepSeek 在线 API（需要网络 + API Key）**，不在本地跑大模型。只有**阶段B**需要在本地跑 Mask2Former 深度学习模型。
+- 下文以包含`SKILL.md`的Skill仓库为工作目录。在毕业论文项目中，对应`代码与工具/space-feature-extractor/`，无需保持当前电脑的用户名或盘符。
+- 第一次使用按第七章顺序执行；工作电脑已有环境时，先看第八章，优先复用已有解释器与模型。
+- 在毕业论文项目内使用时，以项目根`AGENTS.md`的专用环境约定为准：`.venv/`及`models/`位于毕业论文根目录；不要在Skill子目录再建第二套环境。下文Skill根目录中的环境／模型位置示例适用于独立使用本仓库。
+- 本文根据现有脚本整理操作方法；依赖清单尚未锁定为跨平台验证版本，工作电脑的最终路径和可用版本以单例运行结果为准。
+- Skill交付到候选`prototype_parameters.json`；之后由研究者与Codex讨论建模方案。Blender属于后续任务，不是本Skill的安装依赖。
 
-分两块列依赖：**前置环境**（所有机器都要装的基本工具）和 **Python 依赖**（各脚本具体用到的库）。
+| 查阅目的 | 位置 |
+| --- | --- |
+| 了解工具、模型及依赖 | 第一至六章 |
+| 从零部署并首次运行 | 第七章 |
+| 复用工作电脑已有环境 | 第八章 |
+| 处理报错与判断是否部署完成 | 第九、十章 |
+| 查看已有模型调用辅助工具配置 | 文末附录 |
+| 查看字段规范与真实输出 | [输出文件与格式规范](references/输出文件与格式规范.md) |
 
----
+## 一、工具范围与部署总览
 
-## 二、前置环境（所有机器必须先装）
+### 1.1 完整处理链
 
-### 2.1 Python（必需）
-
-| 项目 | 说明 |
-|------|------|
-| 推荐版本 | **Python 3.10 ~ 3.12** |
-| 最低版本 | 3.8+（脚本用了 f-string / pathlib / typing 等新语法）|
-| 为什么不用 3.13 | `torch` / `transformers` 等深度学习包对 3.13 支持尚不完善，**3.10-3.12 最稳** |
-
-验证：
-```bash
-python --version
-# 应输出 Python 3.10/3.11/3.12
+```text
+平面PNG＋分图层DXF＋全部人视图
+    ↓ 多模态模型理解
+llm_understanding.json
+    ↓ 独立DXF复核＋OpenCV＋Mask2Former，不回写观察
+44项features.json＋来源记录＋过程数据及复核图
+    ↓ 聚类分析
+成员归属＋簇心＋评价结果
+    ↓ 候选参数导出
+prototype_parameters.json＋成员统计＋资料引用＋待确认项
+    ↓ Skill交付结束
+研究者与Codex确认建模方案
 ```
 
-> ⚠️ 本机现在默认 3.13.14，但阶段B的 torch/transformers 建议在 3.10-3.12 的独立虚拟环境中跑，避免版本冲突。
+| 环节 | 执行者／脚本 | 所需资源 | 主要输出 |
+| --- | --- | --- | --- |
+| 多模态空间理解（内部阶段A视觉） | 可用多模态模型，按共享模板实际读取图像 | 图像理解能力、JSON保存能力；具体运行条件由所用环境准备 | `llm_understanding.json` |
+| DXF几何（独立模块） | `dxf_parser.py` → `dxf_geometry.py` | 经核对的DXF、`ezdxf`、`shapely`、`jsonschema` | 新版另存`dxf_geometry.json`，不改写理解JSON；旧融合仅限`--legacy` |
+| 新版单元计算 | `run_features.py`调用`photo_summary.py`和`photo_pixels.py` | OpenCV、scikit-learn、PyTorch、Transformers、本地Mask2Former | 44项特征、来源及复核图 |
+| 聚类与评价 | `cluster_spaces.py` | 聚类依赖、已检查的成员特征及标准输入目录 | 成员归属、簇心、评价与图表 |
+| 候选参数整理 | `export_prototypes.py` | Python标准库、jsonschema、Git、同轮shell结果与成员来源 | 候选参数及索引 |
 
-### 2.2 虚拟环境管理（强烈推荐）
+A／B是Skill内部步骤，与论文的“阶段一／阶段二”不同。最终单元特征共44项，包含案例标识；来源元数据另存，不增加业务字段。
 
-用 venv 隔离，避免污染系统 Python，也方便跨机器迁移：
+### 1.2 根据任务准备环境
+
+| 这次要做什么 | 必须准备 |
+| --- | --- |
+| 从原始图像提取特征并聚类、导出 | Python、Git、全部依赖、可用多模态模型、本地分割模型、输入资料 |
+| 只用既有特征重新聚类 | Python、聚类依赖、对应input、单元来源／过程记录及同版`features_all.json`；无需重跑视觉模型 |
+| 只导出已有shell结果的候选参数 | Python、jsonschema、Git、聚类三份数据文件、同批数据集、成员特征与来源资料；无需加载视觉模型 |
+
+## 二、前置环境
+
+### 2.1 Python与Git
+
+| 工具 | 准备方式 | 检查 |
+| --- | --- | --- |
+| Python | 建议使用3.10—3.12的独立环境；从[Python官网](https://www.python.org/downloads/)安装，或复用已有可用环境 | `python --version` |
+| Git | 从[Git官网](https://git-scm.com/downloads)安装，用于取得代码、版本管理及导出来源记录 | `git --version` |
+
+Windows安装Python时确认解释器已加入PATH；若`python`不可用，可尝试`py -3.12`。macOS可使用`python3`。以下`python`均指所选环境的解释器，不要求系统默认Python与其相同。
+
+不把Python 3.8列为全脚本兼容版本；其他版本若已经跑通可继续保留，并记录其依赖版本，不必为了文档更换现有环境。
+
+### 2.2 新建或复用虚拟环境
+
+**毕业论文项目内使用**：在包含`AGENTS.md`的毕业论文根目录创建`.venv`，从该环境解释器安装及运行Skill；工作目录随后可切换到Skill根目录。macOS／Linux解释器为项目根`.venv/bin/python`，Windows为项目根`.venv/Scripts/python.exe`。模型保存到项目根`models/`，按第四章设置实际绝对路径；下载时同步设置`HF_HOME`为项目根`models/huggingface-cache/`。本项目不使用全局包环境，旧外部环境先作为迁移参考。
+
+本项目的macOS／Linux环境可在Skill根目录执行：
 
 ```bash
-# 创建（在 skill 目录外层或任意位置）
+source scripts/project_env.sh
+python -c "import sys, os; print(sys.executable); print(os.environ['M2F_MODEL_DIR'])"
+```
+
+该脚本支持bash／zsh，按自身位置定位毕业论文根目录，不写死用户名；激活项目`.venv`并设置模型、HuggingFace、PyTorch及绘图／pip缓存路径，仅影响当前终端。它默认启用离线模型加载；首次下载前按4.2清除离线变量。独立使用Skill或Windows环境仍按对应部署步骤配置，不调用这个毕业论文目录专用脚本。换电脑后需先在新位置重建虚拟环境。
+
+**独立使用Skill**时，采用以下默认示例：
+
+**新机器**：先进入Skill目录，再创建环境。
+
+```bash
 python -m venv .venv
-
-# 激活
-# Windows (Git Bash / cmd / PowerShell)
-source .venv/Scripts/activate        # Git Bash
-.venv\Scripts\activate               # cmd
-.venv\Scripts\Activate.ps1           # PowerShell
-# macOS / Linux
-source .venv/bin/activate
 ```
 
-验证激活：命令行前缀会显示 `(.venv)`。
+按实际终端选择一种激活命令：
 
-### 2.3 Git（可选，用于版本管理）
+| 终端 | 激活命令 |
+| --- | --- |
+| macOS／Linux shell | `source .venv/bin/activate` |
+| Windows PowerShell | `.venv\Scripts\Activate.ps1` |
+| Windows cmd | `.venv\Scripts\activate.bat` |
+| Windows Git Bash | `source .venv/Scripts/activate` |
+
+激活后检查实际解释器及pip，不能只看终端前缀：
 
 ```bash
-git --version
+python -c "import sys; print(sys.executable); print(sys.prefix)"
+python -m pip --version
 ```
 
-### 2.4 网络（必需）
+**已有工作环境**：可直接激活原环境，或用其解释器完整路径运行脚本，无需新建`.venv`。查找方法见第八章。虚拟环境通常包含绝对路径，不建议跨电脑直接复制后使用。
 
-- 阶段A 调用 DeepSeek API：需可访问 `https://api.deepseek.com`
-- 阶段B 首次运行 Mask2Former：需下载模型，可访问 HuggingFace
-  - 有代理则设置 `HF_ENDPOINT=https://hf-mirror.com` 走镜像（国内推荐）
+### 2.3 网络与计算设备
 
----
+| 用途 | 要求 |
+| --- | --- |
+| 安装Python包、取得代码 | 能访问所用软件源与Git服务 |
+| 首次下载Mask2Former | 能访问模型仓库；模型已完整保存在本机时可离线加载 |
+| 多模态空间理解 | 按当前模型环境准备；输出符合统一JSON约定即可 |
+| 本地分割计算 | 可使用CUDA、Apple Silicon MPS或CPU；GPU不是必需条件 |
 
-## 三、Python 依赖（完整清单）
+`run_features.py`及`batch_features.py`默认CPU，可用`--device`显式选择MPS／CUDA。跨设备一致性未验证，先用一个单元核对，不预设统一耗时。
 
-### 3.1 所需包一览（按用途分组）
+## 三、Python依赖
 
-| 包名 | 用途 | 哪个脚本用 | 必须？ |
-|------|------|-----------|:---:|
-| `ezdxf` | 解析 DXF 图纸（阶段A几何，精确尺度）| `dxf_parser.py`（新增）| ✅ 有DXF则必须 |
-| `numpy` | 数值计算 | `space_analyzer.py`、`card_generator.py` | ✅ |
-| `opencv-python-headless` | 平面图二值化/轮廓 + 透视照感知 | `space_analyzer.py`、`card_generator.py` | ✅ |
-| `torch` | Mask2Former 推理后端（阶段B）| `space_analyzer.py` | ✅ |
-| `torchvision` | 图像预处理（配合 torch）| `space_analyzer.py` | ✅ |
-| `transformers` | Mask2Former 模型加载 | `space_analyzer.py` | ✅ |
-| `Pillow` | 图像读写 + 分割图绘制 | `space_analyzer.py`、`plan_splitter.py`、`card_generator.py` | ✅ |
-| `Pillow`（含字体）| 中文字体渲染 | `card_generator.py` | ✅ |
-| `pandas` | **仅当想用批量统计分析时**（可选）| （用途可选）| ❌ 可选 |
+### 3.1 完整依赖与用途
 
-> **阶段A-视觉（`llm_phase_a.py`）零第三方依赖**——只用 `argparse`/`base64`/`json`/`urllib` 等标准库，不需要装任何包。
+| 安装包 | 用途 | 主要使用位置 | 何时需要 |
+| --- | --- | --- | --- |
+| `ezdxf` | DXF坐标、图层与几何解析 | `dxf_parser.py` | 使用DXF时 |
+| `shapely>=2.0,<3` | 面域、最小旋转矩形、裁剪和并集 | `dxf_geometry.py` | 新版DXF必需；本机验证2.2.0 |
+| `numpy` | 数值与图像矩阵 | 几何、像素与聚类模块 | 多数计算任务 |
+| `jsonschema` | 字段Schema及引用解析 | 观察、汇总、聚类与候选导出校验 | 现行流程必需 |
+| `threadpoolctl` | 固定主色聚类线程配置 | `photo_pixels.py` | 像素分析 |
+| `opencv-python-headless` | 主色及画面指标 | `photo_pixels.py` | 图像处理 |
+| `Pillow` | 图像读写、绘图与字体渲染 | `photo_pixels.py` | 图像处理 |
+| `torch` | 分割模型推理 | `photo_pixels.py` | 本地分割 |
+| `torchvision` | 配套视觉运行依赖 | 本地视觉环境 | 本地分割 |
+| `transformers` | Mask2Former及预处理器加载 | `photo_pixels.py` | 本地分割 |
+| `huggingface-hub` | 模型快照下载与管理 | 首次模型准备 | 下载模型时 |
+| `pandas` | 特征表与分类字段处理 | `cluster_spaces.py` | 聚类 |
+| `scipy` | 层次聚类等计算 | `cluster_spaces.py` | 聚类 |
+| `scikit-learn` | 标准化、编码、聚类、评价与降维 | 聚类与汇报 | 聚类／汇报 |
+| `matplotlib` | 聚类图表 | 聚类与汇报 | 聚类／汇报 |
+
+`llm_phase_a.py`使用标准库及`jsonschema`校验依赖；导入当前多模态模型的观察无需连接配置，可选生成调用另需可用连接。格式校验无需加载Mask2Former。
 
 ### 3.2 安装命令
 
-**核心安装**（一条装齐阶段B + 阶段A几何所需）：
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+唯一安装清单为[requirements.txt](requirements.txt)，文件内按几何／图像、本地视觉、聚类／汇报分类。它不包含宿主Agent、模型权重或Blender，也不是已验证的跨平台版本锁。
+
+2026-11-24本机部署验证将`transformers`固定为`4.57.6`：实际测试的`5.24.0`加载本项目原始Mask2Former权重时出现缺失参数，不能作为合格加载。`4.57.6`严格检查的缺失、额外及形状不匹配键均为空，并已通过真实照片推理。原模型使用`.bin`权重，清单同时要求`torch>=2.6`以满足该加载器的安全检查；`torchvision`由安装器解析匹配版本。其余依赖的本机实际版本见10.3，不将该结果视为所有系统已验证。
+
+| 任务范围 | 需要的Python包 |
+| --- | --- |
+| 几何及基础图像处理 | `numpy opencv-python-headless Pillow ezdxf 'shapely>=2.0,<3'`；新版DXF另需JSON校验组，可选复核图需matplotlib |
+| 本地视觉分析 | 上述几何／图像包，加`torch torchvision transformers huggingface-hub` |
+| 聚类与汇报 | `numpy pandas scipy scikit-learn matplotlib` |
+| 仅候选参数导出 | Python标准库；另需Git，无需额外Python包 |
+
+按需选择一个或多个包安装，例如仅做聚类：
 
 ```bash
-pip install ezdxf numpy opencv-python-headless torch torchvision transformers Pillow
+python -m pip install numpy pandas scipy scikit-learn matplotlib
 ```
 
-> 其中 `torch` / `torchvision` 较大，建议按下方"3.4 关于 torch 的说明"选择合适版本。
+`pip install -r requirements.txt`会处理整份清单，不能按分类注释自动筛选。AI应根据任务和实际依赖选择所需包，pip负责解析它们的传递依赖。已满足约束的包通常直接复用；依赖约束变化或显式升级时可能调整版本，安装后执行`python -m pip check`。
 
-### 3.3 若遇到 Pillow 中文乱码/字体缺失
+### 3.3 PyTorch与设备适配
 
-Pillow 渲染中文需要系统字体。各系统已内置：
-- **Windows**：`C:\Windows\Fonts\msyh.ttc`（微软雅黑）、`simhei.ttf`（黑体）
-- **macOS**：`/System/Library/Fonts/PingFang.ttc`、`STHeiti Medium.ttc`
-- **Linux**：`/usr/share/fonts/truetype/` 下需自己放
+| 设备 | 安装与检查重点 |
+| --- | --- |
+| Apple Silicon macOS | 安装匹配的torch／torchvision，检查`torch.backends.mps.is_available()` |
+| Windows／Linux NVIDIA | 按[PyTorch官方选择器](https://pytorch.org/get-started/locally/)选择匹配驱动的安装命令，检查CUDA |
+| CPU | 使用系统支持的CPU环境，可完成计算，速度需实测 |
 
-脚本已内置多路径探测（会依次找系统字体），无需额外安装，但 Windows 上若发现中文乱码，请把脚本里的字体路径改为 `C:\Windows\Fonts\msyh.ttc`。
-
-### 3.4 关于 torch（阶段B关键，需注意）
-
-torch 分 CPU / GPU / Apple-Silicon 三种，按机器选择：
-
-| 场景 | 安装方式 |
-|------|----------|
-| **macOS Apple Silicon (M1/M2/M3/M4)** | 默认 `pip install torch` 即可（自动 MPS 加速，脚本已支持）|
-| **Windows 有 NVIDIA 显卡** | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121` |
-| **无 GPU（CPU）** | 默认 `pip install torch` 即可（脚本会回退 CPU）|
-
-> 脚本 `space_analyzer.py` 会自动检测：`mps` 可用则用 MPS，否则回退 `cpu`。无需手动设置 device。
-
----
-
-## 四、模型缓存（阶段B Mask2Former）
-
-阶段B 的语义分割用 **Mask2Former**：
-
-**模型 ID**：`facebook/mask2former-swin-tiny-ade-semantic`（约 200MB）
-
-### 4.1 首次运行
-- 需联网，自动从 **HuggingFace** 下载到本地缓存（`~/.cache/huggingface`）
-- 无代理的国内环境可能失败，建议先设置镜像：
-  ```bash
-  export HF_ENDPOINT=https://hf-mirror.com
-  ```
-- 下载完成后走本地缓存，无需再次下载
-
-### 4.2 离线 / 迁移缓存
-若新机器无法联网，可直接拷贝旧机器的 HuggingFace 缓存：
-```
-~/.cache/huggingface/   →  新机器同路径
-```
-
-### 4.3 运行前必须设置的环境变量（重要！）
-
-阶段B 运行前必须设这两个变量，**否则 HuggingFace 联网检查会拖到十几分钟**：
+如需指定CUDA版本，先按官方命令安装配套torch／torchvision，再安装其余依赖。不要把历史CUDA下载地址作为所有机器的默认值。
 
 ```bash
-# Windows (Git Bash)
+python -c "import torch; print('torch:', torch.__version__); print('CUDA:', torch.cuda.is_available()); print('MPS:', torch.backends.mps.is_available())"
+```
+
+检测到设备不代表所有算子已经验证；单例推理仍是最终检查。
+
+### 3.4 中文字体
+
+字体是绘图所用的系统资源，不是额外的Pillow安装包。
+
+| 系统 | 常见字体位置 |
+| --- | --- |
+| Windows | `C:\Windows\Fonts\msyh.ttc`、`simhei.ttf` |
+| macOS | `/System/Library/Fonts/PingFang.ttc`、STHeiti系列 |
+| Linux | 安装可用中文字体，例如Noto CJK，并确认实际字体路径 |
+
+卡片脚本有字体候选路径；Matplotlib有自己的字体配置。出现方框或缺字时，分别检查卡片脚本与聚类／汇报脚本，不能只检查系统是否存在中文字体。
+
+新版照片叠加图的中文图例由`photo_pixels.py`绘制，可设置`CJK_FONT_PATH`指向本机中文字体文件。找不到字体时记录`overlay_failed`并标记`partial_execution`，不静默生成缺字图；该配置不影响特征字段的计算公式。
+
+## 四、本地分割模型
+
+### 4.1 模型与位置
+
+| 项目 | 说明 |
+| --- | --- |
+| 用途 | 人视图语义分割，生成可见要素占比与复核图 |
+| 模型 | [facebook/mask2former-swin-tiny-ade-semantic](https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic) |
+| 推荐下载目录 | `models/mask2former-swin-tiny-ade-semantic/`，也可复用其他磁盘的完整模型目录 |
+| 必须内容 | 配置、图像预处理配置、权重及其依赖文件；目录存在不代表下载完整 |
+| 路径变量 | `M2F_MODEL_DIR`，指向本机可被`from_pretrained`直接读取的目录 |
+| Git同步 | `models/`已忽略；权重不随仓库上传，换电脑另行准备或复用 |
+
+### 4.2 首次下载
+
+先安装视觉依赖。下载时需要联网，清除当前终端可能已有的离线设置：
+
+```bash
+# macOS／Linux／Git Bash
+unset HF_HUB_OFFLINE TRANSFORMERS_OFFLINE
+```
+
+```powershell
+# Windows PowerShell
+Remove-Item Env:HF_HUB_OFFLINE -ErrorAction SilentlyContinue
+Remove-Item Env:TRANSFORMERS_OFFLINE -ErrorAction SilentlyContinue
+```
+
+在Skill目录下载完整快照：
+
+```bash
+python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='facebook/mask2former-swin-tiny-ade-semantic', local_dir='models/mask2former-swin-tiny-ade-semantic')"
+```
+
+如网络不可达，可使用当前环境可用的网络配置、模型镜像，或从已有机器复制完整快照。无需将第三方镜像设为所有机器的固定默认源。
+
+### 4.3 配置路径与离线运行
+
+模型下载完成后，在运行脚本的同一终端设置：
+
+```bash
+# macOS／Linux／Git Bash；在Skill根目录执行
+export M2F_MODEL_DIR="$PWD/models/mask2former-swin-tiny-ade-semantic"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
-
-# Windows (PowerShell)
-$env:HF_HUB_OFFLINE="1"
-$env:TRANSFORMERS_OFFLINE="1"
-
-# macOS / Linux
-export HF_HUB_OFFLINE=1
-export TRANSFORMERS_OFFLINE=1
 ```
 
-> ⚠️ 这也是之前跑得慢（17分钟）的原因——没设置离线变量时，模型每次都在联网检查更新。
-
----
-
-## 五、API 密钥（阶段A视觉）
-
-阶段A 调 DeepSeek 视觉模型，需要 API key 和 base_url。
-
-### 5.1 配置文件位置
-`config/deepseek.json`（**已加入 .gitignore，不会提交**）
-
-### 5.2 配置内容
-
-```json
-{
-  "api_key": "sk-你的API密钥",
-  "base_url": "https://api.deepseek.com",
-  "model": "deepseek-v4-flash-vision-exp",
-  "temperature": 0.2,
-  "max_tokens": 16384,
-  "timeout_s": 600,
-  "image_detail": "original",
-  "thinking_disabled": true,
-  "reasoning_effort": null,
-  "max_retries": 3
-}
+```powershell
+# Windows PowerShell；在Skill根目录执行
+$env:M2F_MODEL_DIR = (Resolve-Path "models/mask2former-swin-tiny-ade-semantic").Path
+$env:HF_HUB_OFFLINE = "1"
+$env:TRANSFORMERS_OFFLINE = "1"
 ```
 
-### 5.3 关键字段说明
+使用已有模型时，将`M2F_MODEL_DIR`改为其真实绝对路径即可。以上变量只在当前终端会话有效；新开终端需重新设置，或在本机启动配置中保存。
 
-| 字段 | 说明 |
-|------|------|
-| `api_key` | DeepSeek API 密钥（`sk-` 开头，从 deepseek 平台获取）|
-| `model` | 固定 `deepseek-v4-flash-vision-exp`（实验版视觉模型）|
-| `max_tokens` | **≥16384**（它是推理模型，思考耗 token，太小会没正文）|
-| `image_detail` | `original`（保留原图；勿用 `low`，会缩到 512 丢细节）|
-| `thinking_disabled` | **`true`**（务必开！否则推理耗光 token 输出被截断）|
+项目终端通过`project_env.sh`设置模型与离线变量；单元和批量入口可用`--model-dir`或`M2F_MODEL_DIR`指定模型，缺省定位项目models目录。独立克隆时应显式指定本机模型位置，不依赖旧Windows路径。离线变量只针对本地模型，不规定多模态理解的调用方式。
 
-### 5.4 密钥管理
+### 4.4 加载检查与旧模型复用
 
-- `config/deepseek.json` 已忽略，**不要提交 GitHub**
-- 参考模板：`config/deepseek.example.json`（含占位 key，可提交）
-- 复制 example 为真实配置：
-  ```bash
-  cp config/deepseek.example.json config/deepseek.json
-  # 然后手动填入 api_key
-  ```
-
-### 5.5 若把 DeepSeek 也接入 WorkBuddy 作为自定义模型
-
-WorkBuddy 的自定义模型配置在 `~/.workbuddy/models.json`（不是本 skill 的 config）。新增一个**支持图片**的条目，关键字段：
-```json
-{
-  "id": "deepseek-v4-flash-vision-exp",
-  "name": "DeepSeek-V4 Flash Vision",
-  "url": "https://api.deepseek.com/chat/completions",
-  "apiKey": "sk-...",
-  "supportsImages": true
-}
-```
-改完需重启 WorkBuddy 客户端（含后台进程）生效。
-
----
-
-## 六、各脚本依赖闭环（快速自查）
-
-| 脚本 | 作用 | 依赖 |
-|------|------|------|
-| `scripts/llm_phase_a.py` | 阶段A视觉：调 DeepSeek 看图 → JSON | 无（纯标准库）|
-| `scripts/dxf_parser.py` | 阶段A几何：解析 DXF → 精确尺度写 JSON | `ezdxf` |
-| `scripts/space_analyzer.py` | 阶段B：56 特征 + 可视化 | `cv2`、`numpy`、`torch`、`transformers`、`Pillow` |
-| `scripts/batch_analyze.py` | 批量跑 stageB | 同上（调用 analyzer）|
-| `scripts/plan_splitter.py` | 平面图拆分为独立空间单元 | `Pillow` |
-| `scripts/card_generator.py` | 杂志风案例卡片 | `cv2`、`numpy`、`Pillow` |
-
----
-
-## 七、从零部署完整流程（copy-paste 版）
-
-### 步骤 1：装 Python（3.10~3.12）
-Windows 从 python.org 下载，安装时勾选 **Add to PATH**。
-
-### 步骤 2：建虚拟环境
 ```bash
-python -m venv .venv
-source .venv/Scripts/activate        # 依系统选对应激活命令
+python -c "import os; from transformers import AutoImageProcessor, Mask2FormerForUniversalSegmentation; p=os.environ['M2F_MODEL_DIR']; AutoImageProcessor.from_pretrained(p, local_files_only=True); Mask2FormerForUniversalSegmentation.from_pretrained(p, local_files_only=True); print('local model load OK')"
 ```
 
-### 步骤 3：装 Python 依赖
+成功标准是出现`local model load OK`，而不仅是缓存目录存在。该命令不分析案例，但会加载模型占用内存。
+
+从旧机器复制HuggingFace缓存时，要保留快照、权重实体及链接关系；若使用`snapshots/版本号/`目录，应指向该模型快照，而非整个缓存根目录。优先复用已有可加载目录，不要求所有电脑使用相同磁盘位置。
+
+## 五、多模态模型与输出配置
+
+### 5.1 输入与处理要求
+
+| 项目 | 要求 |
+| --- | --- |
+| 输入 | 同一空间单元的平面图、全部人视图、可确认的尺度依据 |
+| 处理 | 实际查看图像，识别空间用途、家具、色彩材质、可见环境及相关估计 |
+| 格式依据 | [共享Prompt与JSON模板](references/llm_prompt_template.md) |
+| 输出 | 新批次单元`process_data/llm_understanding.json`；不回写input |
+| 后续 | 复核独立DXF后，用`run_features.py`完成照片／像素计算与最终44项输出，保留原观察JSON |
+
+主流程不按模型品牌或调用方式分支。使用当前可用的多模态模型，由执行者按模板保存JSON即可；只有路径或文件名而未读取图像，不算完成识别。
+
+### 5.2 JSON检查与尺度依据
+
+- 保持模板中的对象名、英文子字段、单位和数组结构，不另写自由文本替代。
+- 新版未知值为`null`，保留`usable`／`unknown`／`needs_review`和依据；不把失败写为0或-1。净高逐图观察与后续3m兜底分开。
+- DXF的单位、比例与图层需先核对。几何解析能提高计算一致性，但不会自动证明图纸与真实场地尺寸一致。
+- 照片判读与家具尺度推估不等于实测，不预先承诺统一误差范围。
+- 语法检查可使用`python -m json.tool "输出路径/llm_understanding.json"`；字段和识别质量仍需复核。
+
+格式说明、历史样例及校验范围见[输出文件与格式规范](references/输出文件与格式规范.md)。新版保存入口强制执行Schema及可检查规则，还会核对本次单元身份和完整图像清单；不证明实际看图或估计准确。
+
+### 5.3 现有辅助工具
+
+仓库保留了可选调用脚本及配置模板，详细方法见[附录](#附录已有模型调用辅助工具)。它是已有实现之一，不是统一JSON流程的必选模型。
+
+当前模型生成观察后，用`llm_phase_a.py --import-json`校验另存，无需再次调用模型。DXF按专页另存独立几何记录，再用`run_features.py`合并44项，不依赖旧编排。
+
+## 六、脚本与依赖对应表
+
+### 6.1 主流程脚本
+
+以下路径均相对于Skill根目录，依赖按任务选择安装；不要求每次全量重装。
+
+| 脚本 | 输入／作用 | 输出 | 主要依赖 |
+| --- | --- | --- | --- |
+| [llm_phase_a.py](scripts/llm_phase_a.py) | 模板准备、观察生成／导入及对应校验 | 原始观察JSON | 标准库、jsonschema；仅可选生成需连接 |
+| [dxf_parser.py](scripts/dxf_parser.py)＋[dxf_geometry.py](scripts/dxf_geometry.py) | DXF发现、复核与计算 | 几何JSON | ezdxf、shapely、jsonschema；复核PNG另需matplotlib |
+| [photo_summary.py](scripts/photo_summary.py) | 观察＋几何 | 12项子集及净高依据 | jsonschema、ezdxf、shapely |
+| [photo_pixels.py](scripts/photo_pixels.py) | 人视图 | 18项子集、逐图指标和图片 | NumPy、OpenCV、Pillow、scikit-learn、threadpoolctl、PyTorch、Transformers、本地模型 |
+| [run_features.py](scripts/run_features.py) | 观察＋已复核几何 | 44项、来源和过程数据 | 上述模块依赖、matplotlib |
+| [batch_features.py](scripts/batch_features.py) | 显式批次清单 | 各单元、执行记录和汇总 | 同单元提取，共用一次模型加载 |
+| [aggregate_features.py](scripts/aggregate_features.py) | 已有同版单元及来源 | 汇总JSON／CSV | 标准库、jsonschema，不加载模型 |
+| [cluster_spaces.py](scripts/cluster_spaces.py) | 同批数据集 | 归属、簇心、评价与图表 | NumPy、pandas、scipy、scikit-learn、matplotlib、jsonschema |
+| [export_prototypes.py](scripts/export_prototypes.py) | shell结果、数据集及成员来源 | 候选JSON与索引 | 标准库、jsonschema；Git用于版本来源 |
+
+### 6.2 环境与校验
+
+| 入口 | 用途 | 注意 |
+| --- | --- | --- |
+| [project_env.sh](scripts/project_env.sh) | 激活毕业论文项目环境、设置本机模型路径 | bash／zsh使用source；独立仓库和Windows按本文件配置 |
+| [validate_contract.py](scripts/validate_contract.py) | 字段校验、字典人工视图同步 | 只校验时不写文件、不加载图像模型 |
+| `python -B -m unittest discover -s tests -v` | 回归测试 | 不等于真实模型／现场量测验收 |
+
+批量提取、聚类和候选导出分别显式执行；后续Blender建模不是Skill部署步骤。旧脚本和整理前说明只在归档中回查，不复制回主目录作为默认入口。
+
+## 七、从零部署与首次运行
+
+以下按“取得代码→准备环境→单例提取→聚类→候选参数”顺序执行。命令中的`1-示例项目/示例项目-01`必须替换为真实项目与单元名；多行命令以bash书写，PowerShell可合并为一行执行。
+
+### 7.1 获取代码与资料
+
+**前置条件**：Python与Git已安装。
+
+若本机尚无仓库：
+
 ```bash
-pip install ezdxf numpy opencv-python-headless torch torchvision transformers Pillow
+git clone https://github.com/everglowwwww/Space-Feature-Extractor.git
+cd Space-Feature-Extractor
 ```
 
-### 步骤 4：下载 Mask2Former 模型缓存（走镜像，一次到位）
+若已位于毕业论文项目中，直接进入`代码与工具/space-feature-extractor/`，无需再克隆一份。
+
 ```bash
-export HF_ENDPOINT=https://hf-mirror.com
-python -c "from transformers import AutoImageProcessor, Mask2FormerForUniversalSegmentation; AutoImageProcessor.from_pretrained('facebook/mask2former-swin-tiny-ade-semantic'); Mask2FormerForUniversalSegmentation.from_pretrained('facebook/mask2former-swin-tiny-ade-semantic')"
+git rev-parse --show-toplevel
+git status --short
 ```
-> 这一步会预下载约 200MB 模型到缓存，之后阶段B即可离线运行。
 
-### 步骤 5：配置 DeepSeek key
+**成功标准**：当前目录包含`SKILL.md`、`scripts/`及所需安装清单。换电脑前确认所需本地修订已提交同步；未提交的文件不会随克隆出现。
+
+部分历史input／output已经跟踪，但`.gitignore`仍忽略新增输入输出。应核对实际取得的资料，不能假定克隆后包含另一台电脑的所有新案例。
+
+### 7.2 准备环境、依赖与模型
+
+**执行操作**：
+
+1. 按第二章激活已有环境，或新建`.venv`。
+2. 按第三章安装完整依赖并执行`python -m pip check`。
+3. 按第四章准备Mask2Former，设置模型路径并通过本地加载检查。
+4. 确认当前多模态模型具备实际读图能力。
+
+**成功标准**：解释器路径正确、所需包可导入、模型可加载。只复跑聚类或候选导出时，可按1.2跳过不需要的模型与依赖。
+
+### 7.3 整理标准单元资料
+
+```text
+input/北京/1-示例项目/示例项目-01/
+├── plan.png
+├── unit.dxf
+├── photo_01.jpg
+└── photo_02.jpg
+```
+
+| 资料 | 检查要求 |
+| --- | --- |
+| PNG与DXF | 同一完整单元；DXF需核对单位、比例、图层与净面域 |
+| 人视图 | 完整提供同单元全部照片；只反映可见局部，不补平面几何或数量 |
+| 单元标识 | 明确城市、项目、单元号，不依赖旧台账 |
+| 保存位置 | input只保留素材；观察、复核与结果统一写output新批次 |
+
+当前完整入口要求独立DXF记录；未确认几何保持未知，不用旧PNG算法补造。目录及命名见[输入规范](references/输出文件与格式规范.md#2-输入目录与命名)。下列是命令模板，替换示例名、实际路径和批次；Windows可直接填写完整路径，或用PowerShell变量代替bash的`U=...`。
+
+### 7.4 多模态理解与校验保存
+
+实际读图前可用`--dry-run`准备身份、提示词与清单。当前多模态模型打开所有图像后按模板生成草稿，保存为`output/本轮草稿/observations.draft.json`，再导入：
+
 ```bash
-cp config/deepseek.example.json config/deepseek.json
-# 编辑 config/deepseek.json，填入你的 api_key
+U=output/新批次/units/北京/1-示例项目/示例项目-01
+python scripts/llm_phase_a.py --case-dir "input/北京/1-示例项目/示例项目-01" --name "北京-示例项目-01" --dry-run
+python scripts/llm_phase_a.py --case-dir "input/北京/1-示例项目/示例项目-01" --name "北京-示例项目-01" --import-json "output/本轮草稿/observations.draft.json" --out "$U/process_data/llm_understanding.json"
 ```
 
-### 步骤 6：准备案例数据
-```
-input/案例名/
-  ├── plan.png            (必填，平面图)
-  ├── photo_01.jpg        (必填，透视照，可多张)
-  ├── DX*案例名*.dxf      (选填，有则几何精确)
-  └── llm_understanding.json (阶段A产出，见步骤7)
-```
+导入不调用第二个模型，不需要连接配置；可选生成仍见附录。检查身份、完整照片对应、标签和Schema，保留原始依据。详细结构见[观察与保存](references/44项完整提取与验收.md#11-多模态观察与保存)。
 
-### 步骤 7：跑阶段A — 视觉（DeepSeek）
+### 7.5 单例特征提取与复核
+
+先发现DXF候选，对照同版PNG确认单位、图层、净面域与对象，按模板保存`$U/process_data/dxf_review.json`，再计算：
+
 ```bash
-python scripts/llm_phase_a.py --case-dir "input/案例名"
+python scripts/dxf_parser.py --dxf "input/北京/1-示例项目/示例项目-01/unit.dxf" --dry-run
+python scripts/dxf_parser.py --dxf "input/北京/1-示例项目/示例项目-01/unit.dxf" --review "$U/process_data/dxf_review.json" --out "$U/process_data/dxf_geometry.json"
+python scripts/run_features.py --understanding "$U/process_data/llm_understanding.json" --dxf-geometry "$U/process_data/dxf_geometry.json" --out "$U" --dry-run
+python scripts/run_features.py --understanding "$U/process_data/llm_understanding.json" --dxf-geometry "$U/process_data/dxf_geometry.json" --out "$U"
 ```
 
-### 步骤 8（选填）：跑阶段A — 几何（DXF，精确尺度覆盖）
+`--dry-run`只预检，不加载分割模型或写结果。完整运行默认CPU、离线读取本地模型；按需要显式指定`--model-dir`和`--device`。
+
+**成功标准**：单元根两份JSON，process_data中5份过程JSON，processed_images中DXF图及每张有效照片的analysis／overlay。最终恰好44键，来源状态合格，复核未知项及图像；44键不等于44项全部非空或实测准确。详细范围见[完整验收](references/44项完整提取与验收.md#5-验收与范围)。
+
+准备目录只含观察、复核、几何3份JSON时可继续；已完成或失败结果不能覆盖，重跑另建批次。中文表使用`--export-cn-csv`，调试遮罩使用`--debug-images`，默认不增加这些文件。语义像素比例不等于平面功能面积，照度估计不是实测。
+
+### 7.6 批量处理
+
+为每个待提取单元准备观察和独立几何，按[批次清单格式](references/44项完整提取与验收.md#6-批量提取与下游衔接)填写`batch_inputs.json`：
+
 ```bash
-python scripts/dxf_parser.py --dxf "input/案例名/DX*案例名*.dxf" \
-  --llm-json "input/案例名/llm_understanding.json"
+python scripts/batch_features.py --manifest output/新批次/batch_inputs.json --out output/新批次 --dry-run
+python scripts/batch_features.py --manifest output/新批次/batch_inputs.json --out output/新批次
 ```
 
-### 步骤 9：跑阶段B — CV 管线
+批次目录只能有清单及对应单元的准备树，不放草稿、日志或其他已完成结果。先预检全部单元，再串行共用模型；默认输出单元结果、`batch_summary.json`及`dataset/features_all.json`／CSV。只在全部合格后发布整批汇总。
+
+**已有单元不重新提取**，直接另存汇总：
+
 ```bash
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-python scripts/space_analyzer.py \
-  --plan "input/案例名/plan.png" \
-  --photos "input/案例名/photo_01.jpg" \
-  --llm-json "input/案例名/llm_understanding.json" \
-  --name "案例名" \
-  --out "output/案例名/"
+python scripts/aggregate_features.py --features-root output/既有批次/units --out output/既有批次/新汇总
 ```
 
-### 步骤 10：查看结果
-`output/案例名/` 下生成 `features.json`、`features.csv`、`plan_binary.png`、`seg_*.png`。
+检查批次状态、样本数、版本、来源哈希和未知原因；失败后改用新目录，不用旧manifest状态证明完成。
 
----
+### 7.7 聚类分析
 
-## 八、Windows / macOS 差异速查
+前置条件是同版、已复核的汇总JSON及其来源文件。至少3个合格单元；只读取显式指定批次，不扫描历史output。
 
-| 项 | Windows | macOS |
-|----|---------|-------|
-| 虚拟环境激活 | `.venv\Scripts\activate` | `source .venv/bin/activate` |
-| 中文默认字体 | `C:\Windows\Fonts\msyh.ttc` | `/System/Library/Fonts/PingFang.ttc` |
-| torch 加速 | CUDA（有N卡）或 CPU | MPS（自动）|
-| 环境变量 | `set` / `$env:` | `export` |
-| Skill 路径 | `E:\...\space-feature-extractor` | `~/.catpaw/skills/space-feature-extractor` |
+```bash
+python scripts/cluster_spaces.py --mode shell --dataset output/新批次/dataset/features_all.json --out output/新批次/cluster
+```
 
-> **路径约定**：以包含`SKILL.md`的仓库目录为根目录，按本机实际位置运行；在当前毕业论文项目中，该目录为`代码与工具/space-feature-extractor/`。无需放入阶段一的`.codex`目录，下文Windows示例中的环境与缓存路径按本机配置。
+当前入口未指定`--k`时按轮廓系数选择候选簇数；所选字段缺失或待复核时默认拒绝。仅经确认允许排除时加`--missing exclude`，摘要保留名单与原因，不自动填零或均值。
 
----
+结果位于`cluster/shell/`，包括成员CSV、簇心CSV、摘要JSON、机器结果JSON及评价图。核对样本、簇规模与类别解释；已有目录不覆盖。其他模式仍可按研究目的指定，但furnishing／function尚未实案验收，style含已移除字段时会拒绝，不能宣称所有模式已完成新版适配。旧固定汇报脚本已归档，不作为该步骤的后续命令。
+
+### 7.8 候选原型参数导出与交付
+
+同轮shell结果、数据集、成员特征和来源齐全后，显式接受矩形简化；不还原真实轮廓或自动设计开口：
+
+```bash
+python scripts/export_prototypes.py --cluster-dir output/新批次/cluster/shell --features-root output/新批次/units --shape rectangle --validate-only
+python scripts/export_prototypes.py --cluster-dir output/新批次/cluster/shell --features-root output/新批次/units --shape rectangle --out output/新批次/prototypes
+```
+
+输出目录必须尚不存在，产出`prototypes/index.json`及各`shell-编号/prototype_parameters.json`。核对成员统计、资料引用、假设与待确认项；保持`status=draft`及`ready_for_stage2=false`，交研究者与Codex讨论，不自动启动Blender。格式与限制见[候选接口](references/原型参数导出与阶段二衔接.md)。
+
+## 八、系统差异与换电脑迁移
+
+### 8.1 Windows／macOS速查
+
+| 项目 | Windows | macOS |
+| --- | --- | --- |
+| Python入口 | `python`或`py -3.12` | `python3`，激活后可使用`python` |
+| venv解释器 | `.venv\Scripts\python.exe` | `.venv/bin/python` |
+| 激活 | PowerShell／cmd／Git Bash分别见2.2 | `source .venv/bin/activate` |
+| 环境变量 | PowerShell用`$env:名称 = "值"` | shell用`export 名称="值"` |
+| 计算设备 | CUDA可用时使用，否则CPU | Apple Silicon且MPS可用时使用，否则CPU |
+| 路径 | 采用本机实际磁盘路径，含空格加引号 | 采用本机实际目录，含空格加引号 |
+
+多行命令的bash续行符`\`不能直接用作PowerShell续行符；最简单的跨终端方式是将同一命令合并成一行。
+
+### 8.2 查找并复用已有环境
+
+先在原来能够运行项目的终端执行：
+
+```bash
+python -c "import sys; print(sys.executable); print(sys.prefix)"
+python -m pip --version
+```
+
+| 查找内容 | 可用方法 |
+| --- | --- |
+| 当前命令位置 | Windows：`where.exe python`；macOS／Linux：`command -v python`、`command -v python3` |
+| Conda环境 | 若已安装Conda，执行`conda env list` |
+| venv目录 | 在旧项目和常用环境目录中查找`pyvenv.cfg`，确认对应解释器 |
+| 模型目录 | 查看原终端的`M2F_MODEL_DIR`、旧启动命令、模型配置与权重所在目录 |
+
+当前终端的解释器不一定就是旧项目原来使用的环境，需结合包导入与旧运行记录确认。工作电脑上的AI可协助定位，不要求事先记住路径。
+
+### 8.3 迁移步骤与保存内容
+
+```text
+新目录取得已同步项目
+    ↓
+对照旧项目，定位已有解释器、模型与资料
+    ↓
+复用环境，补齐本机路径与配置
+    ↓
+单例验证 → 聚类／导出验证
+    ↓
+确认后使用新目录
+```
+
+| 内容 | 如何处理 |
+| --- | --- |
+| 代码、说明、已选定资料与结果 | 按仓库实际跟踪内容同步，保持项目内相对目录关系 |
+| 虚拟环境 | 同一电脑优先原地复用；必须搬迁或跨系统时，按依赖重建 |
+| 模型权重 | 原地复用或复制完整模型，更新`M2F_MODEL_DIR` |
+| 本机连接配置／真实密钥 | 本机保留，按实际环境准备，不上传真实配置 |
+| 参数中的参考资料路径 | 核对相对目录关系，搬迁资料时同步更新引用 |
+| 新增input／output | 检查是否已被Git跟踪，或通过其他方式同步 |
+
+换电脑不只是修改模型路径，还要确认解释器、数据位置、配置和资料引用。迁移时先保留旧目录，完成验证后再自行决定是否清理。
+
+目标机器跑通后，可记录其包版本供后续排查：
+
+```bash
+python -m pip freeze > environment.local.txt
+```
+
+该文件已默认忽略，不是项目的跨平台版本锁；模型位置和解释器路径可按本机需要另行记录，避免将敏感配置混入版本清单。
 
 ## 九、常见问题排查
 
-**Q1：阶段B跑很久（十几分钟）？**
-→ 没设离线变量。加 `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`。
+| 现象 | 检查与处理 |
+| --- | --- |
+| Python／Git命令不存在 | 检查安装与PATH；Windows尝试`py`，macOS尝试`python3`；安装后重新打开终端 |
+| 激活环境失败 | 对照2.2选择当前终端命令；也可直接使用虚拟环境解释器完整路径执行脚本 |
+| 安装成功但仍提示缺包 | 对比`sys.executable`与`python -m pip --version`，确认安装和运行使用同一环境 |
+| torch／torchvision导入报错 | 检查二者版本、Python架构和设备安装方式；按官方命令安装配套版本 |
+| 模型无法下载 | 确认安装视觉依赖、网络可达，并在首次下载前清除离线变量；也可复用完整模型目录 |
+| 模型本地加载失败 | 检查`M2F_MODEL_DIR`是否指向实际模型快照、文件是否完整、链接是否有效；执行4.4检查 |
+| 阶段B耗时很长 | 查看卡在下载／加载还是推理；核对设备与内存、图片数量及离线配置，不将所有慢速都归因于联网 |
+| 理解JSON全为未知或解析失败 | 检查模型是否真实获得图像、输出是否完整、是否遵循模板；具体模型参数按所用环境处理 |
+| 尺度异常／没有DXF | 检查单位、比例、图层、净面域和独立复核记录；当前完整入口需要DXF记录，无DXF不能用照片补造几何 |
+| 未发现单元／没有照片 | 核对清单的`source_unit`、城市／项目／单元层级、`plan.png`及`photo_*.jpg`实际格式 |
+| 修改资料后结果没有更新 | 现行入口不覆盖完成或失败结果；重新核验观察与DXF，用新批次重算，不使用旧`--force`命令 |
+| 聚类缺文件／字段或样本不足 | 核对显式`--dataset`中的版本、来源及所选字段，至少3个合格单元；缺失默认拒绝，允许排除须显式指定 |
+| 候选导出一致性检查失败 | 聚类结果可能与成员特征不属同一轮；对照原文件与批次修正，不用手填簇心绕过校验 |
+| 中文图表方框／图例失败 | 检查Matplotlib中文字体；照片图例可设`CJK_FONT_PATH`，缺字体或overlay失败不能视为整轮成功 |
+| 路径含空格／中文时报错 | 路径加引号，核对当前工作目录和终端语法；无需默认把所有资料改成英文路径 |
+| 新电脑克隆后缺资料 | 检查本地修订是否提交、input／output是否被忽略；不要把代码同步等同于所有数据同步 |
 
-**Q2：阶段A DeepSeek 输出全是 -1？**
-→ 见 `config/deepseek.json` 是否 `thinking_disabled: true`。若不设，推理模型思考耗光 token 会输出退化结果。
+## 十、部署验收清单
 
-**Q3：阶段A JSON 解析失败 / 输出被截断？**
-→ `max_tokens` 至少 16384。
-→ 检查 `image_detail` （应为 `original`）。
+按本次使用范围检查；仅聚类／仅导出任务可跳过不适用的视觉项。
 
-**Q4：中文乱码（卡片/分割图）？**
-→ 检查脚本字体路径。Windows 用 `C:\Windows\Fonts\msyh.ttc`。
+### 10.1 环境检查
 
-**Q5：没有 DXF 文件？**
-→ 跳过步骤8，尺度改用阶段A视觉估算（精度较低，±10-20%，属正常）。
+```bash
+python -c "import sys; print(sys.executable)"
+python -m pip check
+python -c "import ezdxf, shapely, numpy, cv2, PIL; print('geometry/image imports OK')"
+python -c "import torch, torchvision, transformers; print('vision imports OK')"
+python -c "import pandas, scipy, sklearn, matplotlib; print('clustering imports OK')"
+```
 
-**Q6：py 文件路径含中文 / 空格？**
-→ 可用绝对路径，但建议脚本放纯英文路径（如 `D:\skills\space-feature-extractor`）。
+- [ ] Python、Git和当前工作目录正确。
+- [ ] 安装与运行使用同一个解释器，所需依赖可导入。
+- [ ] 需要阶段B时，本地模型已通过4.4加载检查。
+- [ ] 工作电脑的模型路径已显式配置，不依赖历史默认路径。
 
----
+### 10.2 数据与流程检查
 
-## 十、一键还原 CheckList
+- [ ] 标准input目录、单元命名和人视图格式符合入口要求。
+- [ ] 多模态模型实际读图，理解JSON已保存并核对。
+- [ ] DXF单位、比例、图层与净面域已复核，独立几何记录与同单元对应，未改写原观察。
+- [ ] 一个单元的特征和复核图已生成并人工检查。
+- [ ] 批量日志、失败记录与实际输出已核对。
+- [ ] 聚类成员、簇心和评价属于本轮有效样本。
+- [ ] 候选参数通过一致性检查，保留待确认项与资料引用。
+- [ ] 交付停在候选参数，后续建模另行讨论。
 
-部署完成后，逐项打勾即可确认环境就绪：
+以上清单按每台机器分别验收；本机结果见下节，不代替其他电脑的运行检查。
 
-- [ ] Python 3.10~3.12 可用（`python --version`）
-- [ ] 虚拟环境已激活（命令行前缀 `(.venv)`）
-- [ ] `pip show ezdxf numpy opencv-python-headless torch torchvision transformers Pillow` 全部有版本号
-- [ ] Mask2Former 缓存已下载（`~/.cache/huggingface` 存在）
-- [ ] `config/deepseek.json` 已填真实 api_key
-- [ ] 阶段A ping 通过：`python scripts/llm_phase_a.py --ping`
-- [ ] 阶段B 能在离线态跑通一个案例
+### 10.3 本机部署记录（2026-11-24）
 
----
+本机为macOS arm64，复用毕业论文根`.venv`的Python 3.12.14。12项直接依赖均可从项目环境导入，`pip check`通过；Mask2Former固定来源版本为`c8cf1b5e823aee214d937d0d001c1850ba44ef6a`，已完成离线加载与MPS推理。图像处理器显式使用`use_fast=False`；聚类及汇报脚本补充了macOS／Linux中文字体候选。
 
-*本文件随 skill 一起部署。如新增脚本或依赖，请同步更新本文档。*
+| 验证项 | 结果与范围 |
+| --- | --- |
+| 单例提取 | 北京盈科中心-05，DXF、PNG及2张人视图；复用已有理解JSON，输出旧版完整57键及复核图 |
+| 聚类 | 读取既有30单元特征，shell模式3簇，轮廓系数约0.467；输出到独立测试目录 |
+| 候选导出 | 由测试聚类结果生成3份候选参数包；未执行Blender |
+| 图面检查 | 分割叠加图非空、中文图例可见；修复后聚类图中文正常，运行日志无缺字警告 |
+| 原文件保护 | 输入、原单例输出及30份既有特征共43个文件的校验值未变 |
+
+部署记录原位于`output/_environment/2026-11-24/`，现见[归档中的环境记录](../历史归档/space-feature-extractor/2026-11-27_正式处理前输出归档/output/_environment/2026-11-24/)：`environment-check.json`保存环境及严格加载结果，`requirements-macos-arm64-py312.snapshot.txt`保存当时安装版本，`model-download.json`保存模型来源及文件校验值，`smoke-test.json`保存测试范围；最终样例位于`smoke-verified/`。该目录是本机历史记录，不是环境或模型本身，不随Skill单独克隆。
+
+**历史验证边界**：上述11月24日记录未重新开展多模态读图、验证连接或核定现场误差，仅是旧格式环境基线。现行44项及6单元下游链路的验证另见[整理核验](../历史归档/space-feature-extractor/2026-11-27_Skill结构整理/归档说明.md)，不能将不同批次范围混用；工作电脑仍需独立配置和验收。
+
+## 附录：已有模型调用辅助工具
+
+本节仅供已有接入环境使用。仓库保留`scripts/llm_phase_a.py`，默认读取`config/deepseek.json`；具体模型由本机可用环境决定，主流程仍使用统一JSON接口。
+
+### A.1 配置文件
+
+模板：[config/deepseek.example.json](config/deepseek.example.json)。需要使用辅助工具且本机尚无真实配置时，将模板复制为`config/deepseek.json`并填写连接信息；已有配置直接保留。
+
+| 配置项 | 说明 |
+| --- | --- |
+| `api_key`、`base_url` | 本机可用连接的认证与地址；真实配置不上传Git |
+| `model` | 账号实际可用、支持图像输入的模型标识；占位值不能直接运行 |
+| `temperature`、`max_tokens`、`timeout_s`、`max_retries` | 根据模型支持情况与输出长度设置，不将历史取值作为通用要求 |
+| `image_detail`、`thinking_disabled`、`reasoning_effort` | 与服务及模型实现有关，使用前核对兼容性 |
+
+宿主Agent自身的模型设置由其环境管理，无需为了生成同格式JSON而照搬本脚本配置或历史客户端路径。
+
+### A.2 调用与检查
+
+仅选择已有连接生成路线时执行以下命令；脚本要求新的output路径，不存在默认写回input的行为：
+
+```bash
+python scripts/llm_phase_a.py --case-dir "input/1-示例项目/示例项目-01" --out "output/_validation/新批次/llm_understanding.json" --name "示例市-示例项目-01"
+```
+
+该命令会调用配置中的模型；使用前确认资料、配置及预期输出。与导入路线使用相同的保存校验；新版可另行计算独立DXF记录，但不继续旧融合／阶段B。
+
+- `--ping`仅发送文本请求，不证明模型能读图。
+- `--dry-run`打印完整提示词与输入清单，不读配置、不调用模型、不写文件；执行者仍须实际打开图像。
+- `--import-json`导入当前模型的观察，不读连接配置、不调用第二个模型；保存前核对全部输入照片、身份及规则。
+- 旧编排已经归档；观察导入后按第七章运行独立DXF和44项入口。
+
+脚本或依赖发生变化时，应同步修订对应章节、安装清单与验收步骤。

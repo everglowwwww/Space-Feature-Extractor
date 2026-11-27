@@ -1,0 +1,885 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:space-feature-extractor:understanding:44-2026-11-26",
+  "title": "44项规则的多模态理解中间记录",
+  "description": "只保存真实读图得到的观察及依据，不让照片补全平面，不让LLM生成DXF几何或像素统计。原观察height_resolution保持null；photo_summary.py在独立汇总文件使用同一结构，并用内存副本校验。不接入旧提取脚本。",
+  "version": "44-2026-11-26",
+  "rule-revision": "2026-11-27-illuminance-subjective",
+  "implementation-status": "phase_a_and_single_unit_pipeline_supported",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "_meta",
+    "plan",
+    "photos",
+    "unit_assessments",
+    "height_resolution"
+  ],
+  "properties": {
+    "_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "case_name",
+        "source_unit",
+        "is_example",
+        "model"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "44-2026-11-26"
+        },
+        "case_name": {
+          "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/case_name"
+        },
+        "source_unit": {
+          "$ref": "#/$defs/text",
+          "description": "相对Skill根目录的原input单元路径，不重命名资料"
+        },
+        "is_example": {
+          "type": "boolean"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "仅在可确认时填写实际模型，不猜测品牌或版本"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "space_type",
+        "purpose_source",
+        "seat_review",
+        "layout_notes"
+      ],
+      "properties": {
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "space_type": {
+          "description": "有可读完整平面或人工确认用途时必须选择一个主要标签；needs_review候选仍进入最终F10并保留复核状态。null仅保留缺失或无法读取资料的失败观察，不能通过最终验收。",
+          "allOf": [
+            {
+              "$ref": "#/$defs/observation"
+            },
+            {
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/space_type"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "purpose_source": {
+          "enum": [
+            "plan",
+            "human_confirmed",
+            null
+          ]
+        },
+        "layout_notes": {
+          "type": "string",
+          "description": "仅记录完整平面布局与符号，不引用局部照片推断全单元"
+        },
+        "seat_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "candidate_total",
+            "confirmed_partial",
+            "unresolved_objects",
+            "evidence"
+          ],
+          "properties": {
+            "candidate_total": {
+              "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/total_seats",
+              "description": "PNG辅助观察候选，不自动等于DXF复核后的最终F12"
+            },
+            "confirmed_partial": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "unresolved_objects": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "object_ref",
+                  "reason"
+                ],
+                "properties": {
+                  "object_ref": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "reason": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/photo"
+      },
+      "description": "每张实际输入照片一条，含排除原因；失败或重复视角不得删除后假称全部有效"
+    },
+    "unit_assessments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color_scheme",
+        "image_inputs",
+        "computed_colors_ref"
+      ],
+      "properties": {
+        "color_scheme": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/observation"
+            },
+            {
+              "properties": {
+                "value": {
+                  "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/color_scheme"
+                }
+              }
+            }
+          ]
+        },
+        "image_inputs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "computed_colors_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "实际使用的程序主色中间记录相对路径；尚未产生时null，不编造引用"
+        }
+      }
+    },
+    "height_resolution": {
+      "description": "后续程序写入的最终净高依据，不是逐张照片观察，不将默认值混入照片中位数",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value_m",
+            "source_type",
+            "image_inputs",
+            "height_region",
+            "reason",
+            "fallback_reason",
+            "derived_fields_note"
+          ],
+          "properties": {
+            "value_m": {
+              "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/ceiling_height_m"
+            },
+            "source_type": {
+              "enum": [
+                "photo_estimate",
+                "default_assumption"
+              ]
+            },
+            "image_inputs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "height_region": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "fallback_reason": {
+              "enum": [
+                "extraction_failed",
+                "obviously_erroneous_or_deviated",
+                null
+              ]
+            },
+            "derived_fields_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "source_type": {
+                    "const": "default_assumption"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value_m": {
+                    "const": 3.0
+                  },
+                  "image_inputs": {
+                    "maxItems": 0
+                  },
+                  "fallback_reason": {
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "derived_fields_note": {
+                    "const": "基于默认净高计算"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "source_type": {
+                    "const": "photo_estimate"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "image_inputs": {
+                    "minItems": 1
+                  },
+                  "height_region": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fallback_reason": {
+                    "type": "null"
+                  },
+                  "derived_fields_note": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "status",
+        "evidence",
+        "limitations"
+      ],
+      "properties": {
+        "value": {},
+        "status": {
+          "enum": [
+            "usable",
+            "unknown",
+            "needs_review"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        },
+        "limitations": {
+          "type": "string"
+        },
+        "other_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_value": {
+          "description": "可选：保留被排除的原始异常回答；不参与汇总"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "usable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "included",
+        "exclusion_reason",
+        "height_region",
+        "height_basis",
+        "observations"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/text"
+        },
+        "included": {
+          "type": "boolean"
+        },
+        "exclusion_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "height_region": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "height_basis": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_type",
+                "target",
+                "method",
+                "references"
+              ],
+              "properties": {
+                "source_type": {
+                  "const": "photo_estimate"
+                },
+                "target": {
+                  "const": "floor_to_ceiling"
+                },
+                "method": {
+                  "$ref": "#/$defs/text"
+                },
+                "references": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "object",
+                      "reference_dimension_m",
+                      "dimension_is_assumed",
+                      "reasoning"
+                    ],
+                    "properties": {
+                      "object": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "reference_dimension_m": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "exclusiveMinimum": 0
+                      },
+                      "dimension_is_assumed": {
+                        "type": "boolean"
+                      },
+                      "reasoning": {
+                        "$ref": "#/$defs/text"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "observations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ceiling_height_m",
+            "floor_material",
+            "wall_material",
+            "ceiling_material",
+            "lighting_type",
+            "num_visible_lights",
+            "estimated_illuminance_lux",
+            "openness_score",
+            "privacy_score"
+          ],
+          "properties": {
+            "ceiling_height_m": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/ceiling_height_m"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "floor_material": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/floor_material"
+                    }
+                  }
+                }
+              ]
+            },
+            "wall_material": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/wall_material"
+                    }
+                  }
+                }
+              ]
+            },
+            "ceiling_material": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/ceiling_material"
+                    }
+                  }
+                }
+              ]
+            },
+            "lighting_type": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/lighting_type"
+                    }
+                  }
+                }
+              ]
+            },
+            "num_visible_lights": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "estimated_illuminance_lux": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "$ref": "urn:space-feature-extractor:features:44-2026-11-26#/properties/estimated_illuminance_lux"
+                    }
+                  }
+                }
+              ]
+            },
+            "openness_score": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        0,
+                        0.25,
+                        0.5,
+                        0.75,
+                        1,
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "privacy_score": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        0,
+                        0.25,
+                        0.5,
+                        0.75,
+                        1,
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "included": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exclusion_reason": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "included": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exclusion_reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "_meta": {
+        "schema_version": "44-2026-11-26",
+        "case_name": "示例市-规则演示项目-01",
+        "source_unit": "input/示例项目/示例单元-01",
+        "is_example": true,
+        "model": null
+      },
+      "plan": {
+        "image": "plan.png",
+        "purpose_source": "plan",
+        "layout_notes": "虚构示例：完整平面以休憩交流布局为主。",
+        "space_type": {
+          "value": "休闲协作",
+          "status": "usable",
+          "evidence": "示例布局中的休憩交流配置；非实案观察",
+          "limitations": "用途仍应与人工标注及DXF核对"
+        },
+        "seat_review": {
+          "candidate_total": 12,
+          "confirmed_partial": 12,
+          "unresolved_objects": [],
+          "evidence": "示例假设完整平面有12个明确座位符号，非实案计数"
+        }
+      },
+      "photos": [
+        {
+          "image": "photo_01.jpg",
+          "included": true,
+          "exclusion_reason": null,
+          "height_region": "main",
+          "height_basis": {
+            "source_type": "photo_estimate",
+            "target": "floor_to_ceiling",
+            "method": "示例参照物比例估计",
+            "references": [
+              {
+                "object": "示例参照构件",
+              "reference_dimension_m": 1.0,
+                "dimension_is_assumed": true,
+                "reasoning": "假定1m参照物与地面顶面关系估算，非实际测量"
+              }
+            ]
+          },
+          "observations": {
+            "ceiling_height_m": {
+              "value": 3.1,
+              "status": "usable",
+              "evidence": "虚构参照比例得到3.1m",
+              "limitations": "参照尺寸是假设；透视存在误差"
+            },
+            "floor_material": {
+              "value": "木质或木纹",
+              "status": "usable",
+              "evidence": "示例可见木纹",
+              "limitations": "不能鉴定真实材料"
+            },
+            "wall_material": {
+              "value": "涂饰墙面",
+              "status": "usable",
+              "evidence": "示例可见涂饰表面",
+              "limitations": "仅已有视角"
+            },
+            "ceiling_material": {
+              "value": "涂饰表面",
+              "status": "usable",
+              "evidence": "示例顶面可见",
+              "limitations": "仅已有视角"
+            },
+            "lighting_type": {
+              "value": [
+                "吊灯"
+              ],
+              "status": "usable",
+              "evidence": "示例可见吊灯",
+              "limitations": "非全单元清单"
+            },
+            "num_visible_lights": {
+              "value": 3,
+              "status": "usable",
+              "evidence": "示例可辨认3套灯具",
+              "limitations": "非全单元数量"
+            },
+            "estimated_illuminance_lux": {
+              "value": 300,
+              "status": "usable",
+              "evidence": "虚构示例照明条件下的主观单点估计",
+              "limitations": "曝光未知，非实测lux"
+            },
+            "openness_score": {
+              "value": 0.5,
+              "status": "usable",
+              "evidence": "示例开放与遮挡并存",
+              "limitations": "镜头视角影响"
+            },
+            "privacy_score": {
+              "value": 0.25,
+              "status": "usable",
+              "evidence": "示例有少量遮挡，大部分仍暴露",
+              "limitations": "仅视觉私密性"
+            }
+          }
+        },
+        {
+          "image": "photo_02.jpg",
+          "included": true,
+          "exclusion_reason": null,
+          "height_region": "main",
+          "height_basis": {
+            "source_type": "photo_estimate",
+            "target": "floor_to_ceiling",
+            "method": "示例参照物比例估计",
+            "references": [
+              {
+                "object": "示例参照构件",
+              "reference_dimension_m": 1.0,
+                "dimension_is_assumed": true,
+                "reasoning": "另一个视角假定参照尺度推算，非实际测量"
+              }
+            ]
+          },
+          "observations": {
+            "ceiling_height_m": {
+              "value": 3.3,
+              "status": "usable",
+              "evidence": "虚构参照比例得到3.3m",
+              "limitations": "参照尺寸是假设；透视存在误差"
+            },
+            "floor_material": {
+              "value": "地毯",
+              "status": "usable",
+              "evidence": "示例可见地毯外观",
+              "limitations": "非完整地面覆盖"
+            },
+            "wall_material": {
+              "value": "玻璃",
+              "status": "usable",
+              "evidence": "示例可见玻璃表面",
+              "limitations": "不替代DXF围护判断"
+            },
+            "ceiling_material": {
+              "value": "涂饰表面",
+              "status": "usable",
+              "evidence": "示例可见涂饰顶面",
+              "limitations": "仅已有视角"
+            },
+            "lighting_type": {
+              "value": [
+                "灯带"
+              ],
+              "status": "usable",
+              "evidence": "示例可见独立灯带组",
+              "limitations": "分组须可辨认"
+            },
+            "num_visible_lights": {
+              "value": 4,
+              "status": "usable",
+              "evidence": "示例可辨认4组灯带",
+              "limitations": "不拆成灯珠计数"
+            },
+            "estimated_illuminance_lux": {
+              "value": 400,
+              "status": "usable",
+              "evidence": "虚构示例另一视角的主观单点估计",
+              "limitations": "非实测，不能验证真实照度"
+            },
+            "openness_score": {
+              "value": 0.75,
+              "status": "usable",
+              "evidence": "示例视线较连续、遮挡较少",
+              "limitations": "不能只因广角给高分"
+            },
+            "privacy_score": {
+              "value": 0.75,
+              "status": "usable",
+              "evidence": "示例大部分活动区域受到遮蔽",
+              "limitations": "不推断隔声"
+            }
+          }
+        }
+      ],
+      "unit_assessments": {
+        "color_scheme": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "示例尚未提供程序主色结果，暂不完成集合配色判断",
+          "limitations": "主色计算及模型综合判断尚未执行"
+        },
+        "image_inputs": [
+          "photo_01.jpg",
+          "photo_02.jpg"
+        ],
+        "computed_colors_ref": null
+      },
+      "height_resolution": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Complete Python package list for Space-Feature-Extractor.
+# Install all: python -m pip install -r requirements.txt
+# To install a subset, pass the required package names to pip directly.
+# Comments are categories, not automatically selectable pip groups.
+# Installation manifest only; not a verified cross-platform version lock.
+
+# Feature and understanding JSON contracts (no model required)
+jsonschema>=4.18,<5
+
+# Geometry and image processing
+numpy
+opencv-python-headless
+Pillow
+ezdxf
+shapely>=2.0,<3
+
+# Local semantic segmentation and model download
+# Select matching torch/torchvision builds for the target device.
+torch>=2.6
+torchvision
+# Validated with the original Mask2Former checkpoint; 5.24.0 leaves missing weights.
+transformers==4.57.6
+huggingface-hub
+
+# Clustering and report figures (also uses numpy listed above)
+pandas
+scipy
+scikit-learn
+# Directly used to keep pooled color clustering reproducible.
+threadpoolctl
+matplotlib

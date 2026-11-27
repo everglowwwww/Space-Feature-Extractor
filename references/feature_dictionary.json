@@ -1,69 +1,1329 @@
-[
-  {"field": "case_name",                "中文名": "案例名称",         "单位": "-",      "来源": "用户指定",    "类型": "文本",  "说明": "案例唯一标识"},
-  {"field": "space_type",               "中文名": "空间类型",         "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "如共享办公-休闲协作区、独立工位区等"},
-
-  {"field": "length_m",                 "中文名": "空间总长度",       "单位": "m",      "来源": "LLM",        "类型": "数值",  "说明": "空间最长方向尺寸"},
-  {"field": "width_m",                  "中文名": "空间宽度",         "单位": "m",      "来源": "LLM",        "类型": "数值",  "说明": "空间较短方向尺寸"},
-  {"field": "ceiling_height_m",         "中文名": "层高",             "单位": "m",      "来源": "LLM",        "类型": "数值",  "说明": "地面到天花板净高"},
-  {"field": "net_area_m2",              "中文名": "净使用面积",       "单位": "m²",     "来源": "LLM",        "类型": "数值",  "说明": "去除墙体后的可用地面面积"},
-  {"field": "volume_m3",                "中文名": "空间体积",         "单位": "m³",     "来源": "LLM",        "类型": "数值",  "说明": "净面积 × 层高"},
-
-  {"field": "num_windows",              "中文名": "窗户数量",         "单位": "组",     "来源": "LLM",        "类型": "整数",  "说明": "独立窗组数量"},
-  {"field": "window_wall_ratio",        "中文名": "窗墙比",           "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "窗面积/围护面总面积, 办公推荐0.30-0.50"},
-  {"field": "num_doors",                "中文名": "门/出入口数量",    "单位": "个",     "来源": "LLM",        "类型": "整数",  "说明": "含开放式通道"},
-  {"field": "perimeter_m",              "中文名": "围合周长",         "单位": "m",      "来源": "LLM",        "类型": "数值",  "说明": "空间平面轮廓周长"},
-  {"field": "enclosure_ratio",          "中文名": "围合度",           "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "0=完全开放, 0.5=半开放, 1=完全封闭"},
-
-  {"field": "height_width_ratio",       "中文名": "高宽比",           "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "层高/宽度, 0.5-0.7舒适"},
-  {"field": "length_width_ratio",       "中文名": "长宽比",           "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "1.0=正方, >2.5=狭长"},
-
-  {"field": "total_seats",              "中文名": "总座位数",         "单位": "座",     "来源": "LLM",        "类型": "整数",  "说明": "空间内所有可坐座位总数"},
-  {"field": "furniture_density",        "中文名": "家具密度",         "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "家具投影面积/净地面积, 0.2宽松, 0.3-0.4适中"},
-  {"field": "seating_density_per_m2",   "中文名": "座位密度",         "单位": "座/m²",  "来源": "LLM",        "类型": "数值",  "说明": "座位数/净面积, 人均>3m²宽松, <2m²拥挤"},
-
-  {"field": "color_temperature_K",      "中文名": "色温(LLM判读)",    "单位": "K",      "来源": "LLM",        "类型": "整数",  "说明": "2700K暖白, 4000K中性白, 6500K日光白"},
-  {"field": "color_scheme",             "中文名": "色调方案",         "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "如暖中性色调、冷灰色调等"},
-  {"field": "floor_material",           "中文名": "地面材质",         "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "主要地面饰面材质"},
-  {"field": "wall_material",            "中文名": "墙面材质",         "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "主要墙面饰面材质"},
-  {"field": "ceiling_material",         "中文名": "天花材质",         "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "主要天花饰面材质"},
-
-  {"field": "color_1_hex",              "中文名": "主色1-色值",       "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "面积占比最大的颜色HEX值"},
-  {"field": "color_1_ral",              "中文名": "主色1-RAL编号",    "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "最近似RAL标准色号"},
-  {"field": "color_1_pct",              "中文名": "主色1-面积占比",   "单位": "%",      "来源": "LLM",        "类型": "数值",  "说明": "该色在空间中的视觉面积占比"},
-  {"field": "color_2_hex",              "中文名": "主色2-色值",       "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "面积占比第二的颜色HEX值"},
-  {"field": "color_2_ral",              "中文名": "主色2-RAL编号",    "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "最近似RAL标准色号"},
-  {"field": "color_2_pct",              "中文名": "主色2-面积占比",   "单位": "%",      "来源": "LLM",        "类型": "数值",  "说明": "该色在空间中的视觉面积占比"},
-  {"field": "color_3_hex",              "中文名": "主色3-色值",       "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "面积占比第三的颜色HEX值"},
-  {"field": "color_3_ral",              "中文名": "主色3-RAL编号",    "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "最近似RAL标准色号"},
-  {"field": "color_3_pct",              "中文名": "主色3-面积占比",   "单位": "%",      "来源": "LLM",        "类型": "数值",  "说明": "该色在空间中的视觉面积占比"},
-
-  {"field": "lighting_type",            "中文名": "灯具类型",         "单位": "-",      "来源": "LLM",        "类型": "文本",  "说明": "主要灯具形式，如吊灯、筒灯、灯带"},
-  {"field": "num_visible_lights",       "中文名": "可见灯具数量",     "单位": "个",     "来源": "LLM",        "类型": "整数",  "说明": "透视照中可数的灯具数"},
-  {"field": "estimated_illuminance_lux","中文名": "估算照度",         "单位": "lux",    "来源": "LLM",        "类型": "整数",  "说明": "100走廊, 300休闲, 500办公"},
-  {"field": "daylight_factor",          "中文名": "采光系数",         "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "0.02最低, 0.035良好, >0.05优秀"},
-  {"field": "openness_score",           "中文名": "开阔感评分",       "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "0.3封闭, 0.5标准, 0.7开放大厅"},
-  {"field": "privacy_score",            "中文名": "私密性评分",       "单位": "-",      "来源": "LLM",        "类型": "数值",  "说明": "0全开放, 0.5有隔断, 1全封闭"},
-  {"field": "estimated_RT60_s",         "中文名": "混响时间RT60",     "单位": "s",      "来源": "LLM",        "类型": "数值",  "说明": "0.6-0.8办公推荐, >1.5体育馆级"},
-
-  {"field": "cv_compactness",           "中文名": "平面紧凑度",       "单位": "-",      "来源": "OpenCV",     "类型": "数值",  "说明": "4πA/P², 圆=1, 正方形≈0.785, 越小越不规则"},
-  {"field": "cv_rectangularity",        "中文名": "平面矩形度",       "单位": "-",      "来源": "OpenCV",     "类型": "数值",  "说明": "面积/最小外接矩形, 1=完美矩形"},
-  {"field": "cv_convexity",             "中文名": "平面凸性",         "单位": "-",      "来源": "OpenCV",     "类型": "数值",  "说明": "面积/凸包面积, 1=完全凸, <0.9有凹角"},
-  {"field": "cv_h_transparency",        "中文名": "水平通透度",       "单位": "-",      "来源": "OpenCV",     "类型": "数值",  "说明": "水平方向无遮挡连续比例, 0.7=通透"},
-  {"field": "cv_v_transparency",        "中文名": "垂直通透度",       "单位": "-",      "来源": "OpenCV",     "类型": "数值",  "说明": "垂直方向无遮挡连续比例, 0.7=通透"},
-
-  {"field": "sem_shell_pct",            "中文名": "语义-围护壳体占比", "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "墙面+天花板+柱子在画面中的面积占比"},
-  {"field": "sem_floor_pct",            "中文名": "语义-地面占比",     "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "可见地面面积占比"},
-  {"field": "sem_window_door_pct",      "中文名": "语义-门窗占比",     "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "窗户+门在画面中的面积占比"},
-  {"field": "sem_seating_pct",          "中文名": "语义-座椅占比",     "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "椅子/沙发/凳子在画面中的面积占比"},
-  {"field": "sem_work_surface_pct",     "中文名": "语义-工作台面占比", "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "桌子/台面在画面中的面积占比"},
-  {"field": "sem_storage_pct",          "中文名": "语义-储物占比",     "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "柜子/书架/储物架在画面中的面积占比"},
-  {"field": "sem_plant_deco_pct",       "中文名": "语义-植物装饰占比", "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "绿植/花卉/装饰品在画面中的面积占比"},
-  {"field": "sem_lighting_pct",         "中文名": "语义-照明占比",     "单位": "%",     "来源": "Mask2Former", "类型": "数值",  "说明": "灯具在画面中的面积占比"},
-
-  {"field": "cv_brightness",            "中文名": "画面亮度",         "单位": "0-255",  "来源": "OpenCV",     "类型": "数值",  "说明": "V通道均值, 80昏暗, 130一般, 165明亮"},
-  {"field": "cv_contrast",              "中文名": "画面对比度",       "单位": "0-255",  "来源": "OpenCV",     "类型": "数值",  "说明": "V通道标准差, 25均匀, 45正常, 70强对比"},
-  {"field": "cv_color_temperature_K",   "中文名": "色温(CV计算)",     "单位": "K",      "来源": "OpenCV",     "类型": "整数",  "说明": "RGB比值推算, 3000K暖白, 6500K日光"},
-  {"field": "cv_warmth_index",          "中文名": "冷暖指数",         "单位": "-",      "来源": "OpenCV",     "类型": "数值",  "说明": "暖色%-冷色%, -10冷调, 0中性, +10暖调"},
-  {"field": "cv_saturation",            "中文名": "画面饱和度",       "单位": "0-255",  "来源": "OpenCV",     "类型": "数值",  "说明": "S通道均值, 30素雅, 50自然, 100鲜艳"},
-  {"field": "cv_depth_cue",             "中文名": "纵深感",           "单位": "-",      "来源": "OpenCV",     "类型": "数值",  "说明": "近/远梯度比, <1扁平, 1中性, >1.5强纵深"}
-]
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:space-feature-extractor:features:44-2026-11-26",
+  "title": "44项单元特征字典与输出Schema",
+  "description": "每个单元一份扁平features.json。examples是虚构格式演示，不是案例分析结果；新版单元入口run_features.py已接通，实案未知值仍须保留。",
+  "version": "44-2026-11-26",
+  "rule-revision": "2026-11-27-illuminance-subjective",
+  "implementation-status": "single_unit_pipeline_supported",
+  "source": "../../../文档/技术路线/参考资料/[技术路线]特征提取与汇总规则.md",
+  "groups": [
+    {
+      "name": "案例标识与类型",
+      "ids": [
+        "F01",
+        "F10"
+      ]
+    },
+    {
+      "name": "空间尺度、围合与比例",
+      "ids": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F11",
+        "F15",
+        "F16",
+        "F17"
+      ]
+    },
+    {
+      "name": "家具与座位配置",
+      "ids": [
+        "F12",
+        "F13",
+        "F14"
+      ]
+    },
+    {
+      "name": "色彩与材质",
+      "ids": [
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "name": "可见照明与照度估计",
+      "ids": [
+        "F28",
+        "F29",
+        "F30"
+      ]
+    },
+    {
+      "name": "空间感知评分",
+      "ids": [
+        "F31",
+        "F32"
+      ]
+    },
+    {
+      "name": "平面形态",
+      "ids": [
+        "F07",
+        "F08",
+        "F09"
+      ]
+    },
+    {
+      "name": "可见语义构成",
+      "ids": [
+        "F33",
+        "F34",
+        "F35",
+        "F36",
+        "F37",
+        "F38",
+        "F39",
+        "F40"
+      ]
+    },
+    {
+      "name": "人视图像指标",
+      "ids": [
+        "F41",
+        "F42",
+        "F43",
+        "F44"
+      ]
+    }
+  ],
+  "common-rules": {
+    "output": {
+      "field_count": 44,
+      "grain": "unit",
+      "missing": null,
+      "extra_feature_keys": false,
+      "metadata_location": "intermediate_records",
+      "early_rounding": false
+    },
+    "sources": {
+      "plan_primary": "DXF",
+      "plan_assistant": "PNG",
+      "photos_scope": "visible_views_only",
+      "photos_may_correct_plan": false,
+      "drawing_scale_is_measured_accuracy": false
+    },
+    "photos": {
+      "deduplicate_views": true,
+      "validity_per_field": true,
+      "weight": "equal_per_valid_photo",
+      "record_valid_image_refs": true,
+      "failed_as_zero": false
+    },
+    "preprocessing": {
+      "unify": [
+        "orientation",
+        "color_space",
+        "resize"
+      ],
+      "exclude_pixels": [
+        "transparent",
+        "program_padding"
+      ],
+      "preserve_full_image": true,
+      "exposure_enhancement": false,
+      "arbitrary_content_masking": false
+    },
+    "geometry": {
+      "require_confirmed_net_polygon": true,
+      "deduct": [
+        "fixed_walls",
+        "columns"
+      ],
+      "deduct_furniture": false,
+      "bbox_area_fallback": false,
+      "perimeter": "exterior_only",
+      "unknown_boundary_action": "review_affected_fields_only",
+      "units": "confirmed_then_convert_to_m"
+    },
+    "enclosure": {
+      "source": "confirmed_DXF_layer_semantics",
+      "glass_is_physical_enclosure": true,
+      "deduplicate_overlaps": true,
+      "interior_partitions_in_numerator": false,
+      "project_dashed_boundary_in_numerator": false,
+      "project_dashed_boundary_in_denominator": true,
+      "unknown_segment_as_open": false,
+      "dashed_line_implies_door_or_window": false
+    },
+    "furniture": {
+      "include": [
+        "table",
+        "chair",
+        "sofa",
+        "bench",
+        "cabinet"
+      ],
+      "exclude": [
+        "wall",
+        "column"
+      ],
+      "footprint": "union_of_complete_objects_clipped_to_net_polygon",
+      "uncertain_seat_capacity": "review_total",
+      "infer_seats_from_length_or_photos": false
+    },
+    "height": {
+      "normal": "median_of_valid_estimates_in_same_near_equal_height_region",
+      "fallback_m": 3.0,
+      "fallback_only_if": [
+        "extraction_failed",
+        "obviously_erroneous_or_deviated"
+      ],
+      "fallback_in_photo_median": false,
+      "record": [
+        "source",
+        "reason",
+        "original_estimates",
+        "photo_evidence",
+        "applicable_region"
+      ],
+      "derive_with_fallback": true,
+      "derived_note": "基于默认净高计算",
+      "different_height_regions": "preserve_evidence_do_not_blindly_pool"
+    },
+    "materials": {
+      "combine": "deduplicated_label_order_join_plus",
+      "implies_area_ranking": false,
+      "other_requires_description": true,
+      "unknown_is_other": false
+    },
+    "main_colors": {
+      "sampling": "equal_per_valid_photo",
+      "clustering": "pooled_samples_once",
+      "denominator": "all_valid_pooled_samples",
+      "top_three_renormalize": false,
+      "average_hex": false,
+      "missing_cluster": "null_hex_and_pct",
+      "sort": "descending_pct",
+      "duplicate_color_padding": false
+    },
+    "semantics": {
+      "denominator": "all_valid_photo_pixels",
+      "aggregation": "per_photo_mean",
+      "exclusive_groups": true,
+      "unmapped_pixels_in_denominator": true,
+      "renormalize": false,
+      "failed_segmentation_as_zero": false,
+      "preserve_masks": true,
+      "glass_label_implies_partition": false
+    },
+    "estimates": {
+      "illuminance_is_measurement": false,
+      "illuminance_requires_exposure_metadata": false,
+      "illuminance_requires_lamp_count": false,
+      "brightness_to_lux": false,
+      "recommended_lux_default": false,
+      "privacy_scope": "visual_only",
+      "privacy_equals_one_minus_openness": false
+    },
+    "review": {
+      "unknown_is_zero": false,
+      "invalid_clamp": false,
+      "independent_fields_continue": true,
+      "preserve_original_inputs_and_outputs": true
+    },
+    "pending_parameters": [
+      "DXF_layer_mapping",
+      "boundary_gap_tolerance",
+      "complete_furniture_recovery",
+      "label_synonyms"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_name",
+    "length_m",
+    "width_m",
+    "net_area_m2",
+    "perimeter_m",
+    "length_width_ratio",
+    "cv_compactness",
+    "cv_rectangularity",
+    "cv_convexity",
+    "space_type",
+    "enclosure_ratio",
+    "total_seats",
+    "furniture_density",
+    "seating_density_per_m2",
+    "ceiling_height_m",
+    "volume_m3",
+    "height_width_ratio",
+    "floor_material",
+    "wall_material",
+    "ceiling_material",
+    "color_scheme",
+    "color_1_hex",
+    "color_1_pct",
+    "color_2_hex",
+    "color_2_pct",
+    "color_3_hex",
+    "color_3_pct",
+    "lighting_type",
+    "num_visible_lights",
+    "estimated_illuminance_lux",
+    "openness_score",
+    "privacy_score",
+    "sem_shell_pct",
+    "sem_floor_pct",
+    "sem_window_door_pct",
+    "sem_seating_pct",
+    "sem_work_surface_pct",
+    "sem_storage_pct",
+    "sem_plant_deco_pct",
+    "sem_lighting_pct",
+    "cv_brightness",
+    "cv_contrast",
+    "cv_saturation",
+    "cv_warmth_index"
+  ],
+  "properties": {
+    "case_name": {
+      "id": "F01",
+      "title": "案例名称／单元标识",
+      "type": "string",
+      "pattern": "^[^\\s-]+-.+-[0-9]+$",
+      "unit": "唯一标识",
+      "source": [
+        "input_index"
+      ],
+      "method": "Python",
+      "aggregation": "identity",
+      "display-decimals": null,
+      "description": "城市-项目名称-单元编号；从目录或索引读取，不重命名输入，保存原路径映射。缺失或重名先复核，不猜测，不作为数值聚类变量。真实目录input/1-北京盈科中心/北京盈科中心-05对应北京-盈科中心-05。"
+    },
+    "length_m": {
+      "id": "F02",
+      "title": "单元长度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "unit": "m",
+      "source": [
+        "DXF"
+      ],
+      "method": "ezdxf+Python",
+      "aggregation": "unit_geometry",
+      "formula": "long_side(minimum_rotated_rectangle(net_polygon))",
+      "display-decimals": 2,
+      "description": "确认单位并转换为米，取净面域最小外包矩形长边；无可靠尺度或净面域时null，图纸尺度不是实测精度承诺。"
+    },
+    "width_m": {
+      "id": "F03",
+      "title": "单元宽度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "unit": "m",
+      "source": [
+        "DXF"
+      ],
+      "method": "ezdxf+Python",
+      "aggregation": "unit_geometry",
+      "formula": "short_side(minimum_rotated_rectangle(net_polygon))",
+      "display-decimals": 2,
+      "description": "与F02使用同一最小外包矩形，短边不大于长边；不是局部通道净宽。尺度或净面域未确认时null。"
+    },
+    "net_area_m2": {
+      "id": "F04",
+      "title": "净使用面积",
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "unit": "m²",
+      "source": [
+        "DXF"
+      ],
+      "method": "ezdxf+Python",
+      "aggregation": "unit_geometry",
+      "formula": "area(confirmed_net_polygon)",
+      "display-decimals": 2,
+      "description": "扣墙柱等固定不可用部分，不扣家具。边界无法闭合或墙柱扣除范围不明时null并暂停依赖量；不用外包矩形兜底。"
+    },
+    "perimeter_m": {
+      "id": "F05",
+      "title": "边界周长",
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "unit": "m",
+      "source": [
+        "DXF"
+      ],
+      "method": "ezdxf+Python",
+      "aggregation": "unit_geometry",
+      "formula": "length(exterior_boundary)",
+      "display-decimals": 2,
+      "description": "实际外周界；不含内部隔断、孔洞边缘或墙带双线重复长度，虚线窄矩形先恢复其代表边界。未知时null，不用矩形周长或擅自补造边界。"
+    },
+    "length_width_ratio": {
+      "id": "F06",
+      "title": "长宽比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "unit": "无量纲",
+      "source": [
+        "derived"
+      ],
+      "method": "Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "length_m",
+        "width_m"
+      ],
+      "formula": "length_m / width_m",
+      "display-decimals": 4,
+      "description": "使用未舍入长宽，宽度须有效且大于0；前置量缺失时null。"
+    },
+    "cv_compactness": {
+      "id": "F07",
+      "title": "平面紧凑度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "无量纲",
+      "source": [
+        "DXF",
+        "reviewed_PNG_fallback"
+      ],
+      "method": "Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "net_area_m2",
+        "perimeter_m"
+      ],
+      "formula": "4 * pi * net_area_m2 / perimeter_m**2",
+      "display-decimals": 4,
+      "description": "同一净面域与实际外周长；墙柱和孔洞扣除也会降低值，不只表示外轮廓不规则。越界先复核，不裁剪数值。"
+    },
+    "cv_rectangularity": {
+      "id": "F08",
+      "title": "平面矩形度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "无量纲",
+      "source": [
+        "DXF",
+        "reviewed_PNG_fallback"
+      ],
+      "method": "Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "net_area_m2",
+        "length_m",
+        "width_m"
+      ],
+      "formula": "net_area_m2 / (length_m * width_m)",
+      "display-decimals": 4,
+      "description": "净面积除以同一面域最小外包矩形面积；固定构件或孔洞扣除会降低值。分母须大于0；无已复核面域时null。"
+    },
+    "cv_convexity": {
+      "id": "F09",
+      "title": "平面凸度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "无量纲",
+      "source": [
+        "DXF",
+        "reviewed_PNG_fallback"
+      ],
+      "method": "Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "net_area_m2"
+      ],
+      "intermediate-inputs": [
+        "convex_hull_area_m2"
+      ],
+      "formula": "net_area_m2 / convex_hull_area_m2",
+      "display-decimals": 4,
+      "description": "凸包面积须有效且大于0；净面积扣除也会降低值，不能全部解释为外轮廓凹陷。几何未确认时null。"
+    },
+    "space_type": {
+      "id": "F10",
+      "title": "空间类型",
+      "type": "string",
+      "enum": [
+        "共享工位",
+        "独立办公",
+        "会议洽谈",
+        "休闲协作",
+        "其他"
+      ],
+      "unit": "分类",
+      "source": [
+        "PNG",
+        "human_confirmed_purpose"
+      ],
+      "method": "多模态LLM",
+      "aggregation": "single_primary_label",
+      "display-decimals": null,
+      "label-definitions": {
+        "共享工位": "共享工作桌、连续工位等日常办公布局为主",
+        "独立办公": "有独立办公标注或空间组织证据，不单凭围合或推断租赁归属",
+        "会议洽谈": "会议、讨论、接待洽谈为主，不仅因大桌归类",
+        "休闲协作": "休憩、非正式交流、灵活协作为主",
+        "其他": "用途明确但不属于前四类，另记实际用途"
+      },
+      "description": "必须输出一个主要用途，人工确认优先；有可读完整平面时，结合标注、布局及家具组织选择证据最充分的标签，不因缺少用途文字或存在其他可能而留空。歧义保留needs_review及依据，不删除标签。其他须说明实际用途，不代表未知。缺图或无法读取时只保留失败观察，不能发布用途为空的最终结果；局部照片不能改写类型。"
+    },
+    "enclosure_ratio": {
+      "id": "F11",
+      "title": "物理围合度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "无量纲",
+      "source": [
+        "DXF",
+        "PNG_assistance"
+      ],
+      "method": "ezdxf+Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "perimeter_m"
+      ],
+      "intermediate-inputs": [
+        "physical_exterior_length_m"
+      ],
+      "formula": "physical_exterior_length_m / perimeter_m",
+      "display-decimals": 4,
+      "description": "按已确认图层含义，实体墙与玻璃计入，重叠一次，排除内部隔断。本项目虚线表示无实体墙分隔，不计入围护长度但计入完整外周长；不区分门或开放出口，不推算门窗数量。仅未分类或冲突段待复核，不把未知段按0处理，其他有效几何可继续。"
+    },
+    "total_seats": {
+      "id": "F12",
+      "title": "图示座位总数",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "unit": "座",
+      "source": [
+        "DXF",
+        "PNG_assistance"
+      ],
+      "method": "ezdxf+多模态LLM+Python",
+      "aggregation": "confirmed_complete_objects",
+      "display-decimals": 0,
+      "description": "完整座位符号或明确标注计数；不把多条线当多座。沙发长椅容量不明时总数null，已识别部分仅作中间记录；不按长度或照片补齐，确认零座位可为0。"
+    },
+    "furniture_density": {
+      "id": "F13",
+      "title": "图示家具占地率",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "无量纲",
+      "source": [
+        "DXF",
+        "PNG_assistance"
+      ],
+      "method": "ezdxf+Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "net_area_m2"
+      ],
+      "intermediate-inputs": [
+        "clipped_union_furniture_area_m2"
+      ],
+      "formula": "clipped_union_furniture_area_m2 / net_area_m2",
+      "display-decimals": 4,
+      "description": "桌椅沙发长椅柜体完整投影裁剪至净面域后取并集，不计墙柱，不累加外包矩形；识别明显不完整时null。"
+    },
+    "seating_density_per_m2": {
+      "id": "F14",
+      "title": "图示座位密度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "unit": "座/m²",
+      "source": [
+        "derived"
+      ],
+      "method": "Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "total_seats",
+        "net_area_m2"
+      ],
+      "formula": "total_seats / net_area_m2",
+      "display-decimals": 4,
+      "description": "完整座位总数已确认且净面积有效时计算；部分座位数不计算总密度；确认零座位的密度为0。"
+    },
+    "ceiling_height_m": {
+      "id": "F15",
+      "title": "净高估计值",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "unit": "m",
+      "source": [
+        "photos",
+        "explicit_default_assumption"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "median_then_conditional_fallback",
+      "display-decimals": 2,
+      "description": "正常照片估计优先，同一近似等高区域有效值取中位数。仅无法正常提取或明显错误偏移时最终3.0m兜底，保留原估计、依据、适用区域、来源及原因；默认值不混入逐图中位数，不覆盖可靠估计。最终F15有值，不以Schema的default自动填充。"
+    },
+    "volume_m3": {
+      "id": "F16",
+      "title": "体积估计值",
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "unit": "m³",
+      "source": [
+        "derived"
+      ],
+      "method": "Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "net_area_m2",
+        "ceiling_height_m"
+      ],
+      "formula": "net_area_m2 * ceiling_height_m",
+      "display-decimals": 2,
+      "description": "净面积与最终净高有效时必须计算；默认净高同样参与，中间记录标注基于默认净高计算，不额外审批；非多高度空间实测体积。"
+    },
+    "height_width_ratio": {
+      "id": "F17",
+      "title": "高宽比估计值",
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "unit": "无量纲",
+      "source": [
+        "derived"
+      ],
+      "method": "Python",
+      "aggregation": "formula",
+      "depends-on": [
+        "ceiling_height_m",
+        "width_m"
+      ],
+      "formula": "ceiling_height_m / width_m",
+      "display-decimals": 4,
+      "description": "最终净高与宽度有效时必须计算；默认净高同样参与并保留默认来源，宽度未知或无效时null。"
+    },
+    "floor_material": {
+      "id": "F18",
+      "title": "可见地面主要材质",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "unit": "分类组合",
+      "labels": [
+        "木质或木纹",
+        "地毯",
+        "瓷砖",
+        "石材或石纹",
+        "水泥质感",
+        "弹性地材",
+        "其他"
+      ],
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "ordered_union_join_plus",
+      "display-decimals": null,
+      "description": "可见主要或并存材质外观去重后按标签顺序用+连接；非成分鉴定，不按照片次数推断面积，不外推未拍到处。其他需具体描述，未知null。"
+    },
+    "wall_material": {
+      "id": "F19",
+      "title": "可见墙面主要材质",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "unit": "分类组合",
+      "labels": [
+        "涂饰墙面",
+        "木质或木纹饰面",
+        "玻璃",
+        "砖石质感",
+        "金属质感",
+        "织物或软包",
+        "其他"
+      ],
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "ordered_union_join_plus",
+      "display-decimals": null,
+      "description": "排除独立家具干扰，保留可见主要或并存墙面材质，按标签顺序用+连接，不表示面积排序；玻璃是否物理围护由DXF另算。"
+    },
+    "ceiling_material": {
+      "id": "F20",
+      "title": "可见天花主要材质",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "unit": "分类组合",
+      "labels": [
+        "涂饰表面",
+        "吸声板质感",
+        "木质或木纹",
+        "金属质感",
+        "裸露混凝土",
+        "其他"
+      ],
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "ordered_union_join_plus",
+      "display-decimals": null,
+      "description": "按标签顺序组合可见主要或并存顶面材质；吊顶/裸顶不是材质标签；仅见设备管线而看不清顶面时null。"
+    },
+    "color_scheme": {
+      "id": "F21",
+      "title": "配色类型",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "暖色主导",
+        "冷色主导",
+        "中性色主导",
+        "冷暖混合",
+        null
+      ],
+      "unit": "分类",
+      "source": [
+        "photos",
+        "computed_main_colors"
+      ],
+      "method": "多模态LLM",
+      "aggregation": "collection_assessment",
+      "display-decimals": null,
+      "description": "综合已有照片集合可见配色与主色结果输出一个标签；黑白灰主导为中性色主导，冷暖均明显且无单方主导为冷暖混合。不平均文字、不以照明色温替代，无法判断时null。"
+    },
+    "color_1_hex": {
+      "id": "F22",
+      "title": "主色1色值",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^#[0-9A-F]{6}$",
+      "unit": "HEX",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "pooled_equal_sample_cluster",
+      "rank": 1,
+      "paired-with": "color_1_pct",
+      "display-decimals": null,
+      "description": "每图等量抽样后统一聚类，取占比最高簇代表色#RRGGBB；不由LLM估占比，不平均HEX。"
+    },
+    "color_1_pct": {
+      "id": "F23",
+      "title": "主色1像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "pooled_equal_sample_cluster",
+      "rank": 1,
+      "paired-with": "color_1_hex",
+      "display-decimals": 2,
+      "description": "第1簇样本数/全部等量合并有效样本数*100，45%写45；分母不是前三簇，非真实空间表面面积占比。"
+    },
+    "color_2_hex": {
+      "id": "F24",
+      "title": "主色2色值",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^#[0-9A-F]{6}$",
+      "unit": "HEX",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "pooled_equal_sample_cluster",
+      "rank": 2,
+      "paired-with": "color_2_pct",
+      "display-decimals": null,
+      "description": "同一次合并聚类第2簇代表色；不足两簇时色值与占比一起null。"
+    },
+    "color_2_pct": {
+      "id": "F25",
+      "title": "主色2像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "pooled_equal_sample_cluster",
+      "rank": 2,
+      "paired-with": "color_2_hex",
+      "display-decimals": 2,
+      "description": "第2簇样本数/全部有效样本数*100，不大于第1簇；缺簇不填0。"
+    },
+    "color_3_hex": {
+      "id": "F26",
+      "title": "主色3色值",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^#[0-9A-F]{6}$",
+      "unit": "HEX",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "pooled_equal_sample_cluster",
+      "rank": 3,
+      "paired-with": "color_3_pct",
+      "display-decimals": null,
+      "description": "同一次合并聚类第3簇；不足三簇时色值与占比一起null，不重复前两色凑数。"
+    },
+    "color_3_pct": {
+      "id": "F27",
+      "title": "主色3像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "pooled_equal_sample_cluster",
+      "rank": 3,
+      "paired-with": "color_3_hex",
+      "display-decimals": 2,
+      "description": "第3簇样本数/全部有效样本数*100，不大于第2簇；三色合计可小于100%，不重新归一。"
+    },
+    "lighting_type": {
+      "id": "F28",
+      "title": "可见照明类型",
+      "type": [
+        "array",
+        "null"
+      ],
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "吊灯",
+          "筒灯",
+          "射灯",
+          "灯带",
+          "面板灯",
+          "壁灯",
+          "台灯",
+          "落地灯",
+          "其他"
+        ]
+      },
+      "unit": "分类列表",
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "ordered_union",
+      "display-decimals": null,
+      "description": "逐图识别、去重并按items标签顺序输出，可多选，不含自然光。有效照片可确认未见灯具时[]，无法判断时null。"
+    },
+    "num_visible_lights": {
+      "id": "F29",
+      "title": "可见灯具数量",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "unit": "个/图",
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "per_photo_mean",
+      "photo-type": "integer",
+      "display-decimals": 2,
+      "description": "独立灯具一套计一个，不拆灯泡；灯带按可辨认独立段或组。逐图整数计数取有效图均值，允许小数，不累加全空间数量；无法数清不记0。"
+    },
+    "estimated_illuminance_lux": {
+      "id": "F30",
+      "title": "LLM照度估计",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "unit": "lux",
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "per_photo_median",
+      "display-decimals": 0,
+      "description": "照片可判读且能说明可见光源、主要活动面和估计假设时，逐图给出单一lux主观粗估，再对有效值取中位数；不以缺曝光参数、无标定参照或灯具数未知为唯一留空原因。记录观察依据、假设及不确定性，非实测、未经光度校准，不能验证真实照度。没有合理判断依据时null，不设默认值、不套推荐照度、不从像素亮度换算，不外推未拍到区域。JSON不舍入中位数，表格显示整数。"
+    },
+    "openness_score": {
+      "id": "F31",
+      "title": "开阔感评分",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "0～1",
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "per_photo_mean",
+      "photo-values": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "display-decimals": 4,
+      "anchors": {
+        "0": "明显局促、视线受阻",
+        "1": "视野延伸充分、几乎无明显遮挡",
+        "0.25": "遮挡较多、视线延伸较短",
+        "0.5": "开放与遮挡并存",
+        "0.75": "视线较连续、遮挡较少"
+      },
+      "description": "逐图五档评分并保留依据，再取有效图均值，不重新分档；不单凭广角认定开阔，不外推未拍到处，非被试评分。"
+    },
+    "privacy_score": {
+      "id": "F32",
+      "title": "私密性评分",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "0～1",
+      "source": [
+        "photos"
+      ],
+      "method": "多模态LLM+Python",
+      "aggregation": "per_photo_mean",
+      "photo-values": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "display-decimals": 4,
+      "anchors": {
+        "0": "活动区域明显暴露",
+        "1": "主要活动区域充分遮蔽",
+        "0.25": "有少量遮挡、大部分仍暴露",
+        "0.5": "部分区域受到遮蔽",
+        "0.75": "大部分活动区域受到遮蔽"
+      },
+      "description": "逐图五档、有效图均值，仅评价视觉私密性，不推断隔声，不用1-开阔感计算；玻璃不自动遮蔽，无人不等于私密。"
+    },
+    "sem_shell_pct": {
+      "id": "F33",
+      "title": "围护结构可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "wall",
+        "ceiling",
+        "column"
+      ],
+      "display-decimals": 2,
+      "description": "墙、天花、柱预测像素占整图有效像素比例，再取有效图均值；不含地面和门窗，不能修正物理围合。"
+    },
+    "sem_floor_pct": {
+      "id": "F34",
+      "title": "地面可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "floor",
+        "rug"
+      ],
+      "display-decimals": 2,
+      "description": "地面、地毯预测像素占整图有效像素比例，再取有效图均值；不是实际地面面积，不反推净面积。"
+    },
+    "sem_window_door_pct": {
+      "id": "F35",
+      "title": "门窗可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "windowpane",
+        "door",
+        "screen door"
+      ],
+      "display-decimals": 2,
+      "description": "窗、门、纱门，不含窗帘与百叶帘；glass不自动解释为玻璃墙。不计算完整门窗数或窗墙比，不修正DXF。"
+    },
+    "sem_seating_pct": {
+      "id": "F36",
+      "title": "座椅可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "chair",
+        "armchair",
+        "swivel chair",
+        "sofa",
+        "seat",
+        "bench",
+        "stool",
+        "ottoman"
+      ],
+      "display-decimals": 2,
+      "description": "座椅类预测像素占整图有效像素比例，再取有效图均值；不是座位数，不补齐平面座位统计。"
+    },
+    "sem_work_surface_pct": {
+      "id": "F37",
+      "title": "桌台类可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "table",
+        "desk",
+        "coffee table",
+        "counter",
+        "countertop",
+        "bar",
+        "kitchen island"
+      ],
+      "display-decimals": 2,
+      "description": "桌台类预测像素，不限于顶面，与储物组互斥；不是物理桌面面积或家具占地率。"
+    },
+    "sem_storage_pct": {
+      "id": "F38",
+      "title": "储物可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "cabinet",
+        "wardrobe",
+        "chest of drawers",
+        "bookcase",
+        "shelf",
+        "buffet"
+      ],
+      "display-decimals": 2,
+      "description": "储物类预测像素占整图有效像素比例；不因嵌墙重复计入，不推断柜体数量或容量。"
+    },
+    "sem_plant_deco_pct": {
+      "id": "F39",
+      "title": "植物与装饰可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "plant",
+        "tree",
+        "palm",
+        "flower",
+        "vase",
+        "painting",
+        "poster",
+        "sculpture"
+      ],
+      "display-decimals": 2,
+      "description": "只统计列出的植物、花卉和装饰类别；不将剩余对象全部归为装饰，未映射类别仍留分母。"
+    },
+    "sem_lighting_pct": {
+      "id": "F40",
+      "title": "灯具可见像素占比",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "%",
+      "source": [
+        "photos"
+      ],
+      "method": "Mask2Former+Python",
+      "aggregation": "per_photo_mean",
+      "semantic-labels": [
+        "lamp",
+        "light",
+        "chandelier",
+        "sconce"
+      ],
+      "display-decimals": 2,
+      "description": "模型灯具类别，不含所有高亮像素、亮窗或反光；不转换为全空间数量、照度或发光强度。"
+    },
+    "cv_brightness": {
+      "id": "F41",
+      "title": "画面亮度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 255,
+      "unit": "0～255",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "per_photo_mean",
+      "formula": "mean_per_photo(mean(HSV8.V))",
+      "display-decimals": 2,
+      "description": "每图有效像素8位HSV V均值，再按图等权平均；不自动亮度均衡，不转换为lux。"
+    },
+    "cv_contrast": {
+      "id": "F42",
+      "title": "画面对比度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "unit": "V通道标准差",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "per_photo_mean",
+      "formula": "mean_per_photo(population_std(HSV8.V))",
+      "display-decimals": 2,
+      "description": "每图V通道总体标准差再取均值，不能混合所有照片像素算标准差；不是0～1感知评分。"
+    },
+    "cv_saturation": {
+      "id": "F43",
+      "title": "画面饱和度",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 255,
+      "unit": "0～255",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "per_photo_mean",
+      "formula": "mean_per_photo(mean(HSV8.S))",
+      "display-decimals": 2,
+      "description": "每图有效像素8位HSV S均值，再按图等权平均；描述画面，不解释为材质固有饱和度。"
+    },
+    "cv_warmth_index": {
+      "id": "F44",
+      "title": "画面冷暖指数",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -100,
+      "maximum": 100,
+      "unit": "百分点差",
+      "source": [
+        "photos"
+      ],
+      "method": "OpenCV+Python",
+      "aggregation": "per_photo_mean",
+      "formula": "mean_per_photo(warm_pct - cool_pct)",
+      "display-decimals": 2,
+      "description": "每图暖色%-冷色%后取均值；中性色不计冷暖但留分母。正暖负冷，不换算色温；统一阈值及实现版本见photo_pixels.py和每批pixel_summary.json。"
+    }
+  },
+  "examples": [
+    {
+      "case_name": "示例市-规则演示项目-01",
+      "length_m": 8.0,
+      "width_m": 5.0,
+      "net_area_m2": 40.0,
+      "perimeter_m": 26.0,
+      "length_width_ratio": 1.6,
+      "cv_compactness": 0.7435722257017262,
+      "cv_rectangularity": 1.0,
+      "cv_convexity": 1.0,
+      "space_type": "休闲协作",
+      "enclosure_ratio": 0.6923076923076923,
+      "total_seats": 12,
+      "furniture_density": 0.2,
+      "seating_density_per_m2": 0.3,
+      "ceiling_height_m": 3.2,
+      "volume_m3": 128.0,
+      "height_width_ratio": 0.64,
+      "floor_material": "木质或木纹+地毯",
+      "wall_material": "涂饰墙面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "中性色主导",
+      "color_1_hex": "#D9D9D9",
+      "color_1_pct": 45.0,
+      "color_2_hex": "#F2F2F2",
+      "color_2_pct": 30.0,
+      "color_3_hex": "#B58A64",
+      "color_3_pct": 15.0,
+      "lighting_type": [
+        "吊灯",
+        "灯带"
+      ],
+      "num_visible_lights": 3.5,
+      "estimated_illuminance_lux": 350.0,
+      "openness_score": 0.625,
+      "privacy_score": 0.5,
+      "sem_shell_pct": 35.0,
+      "sem_floor_pct": 22.0,
+      "sem_window_door_pct": 6.0,
+      "sem_seating_pct": 9.0,
+      "sem_work_surface_pct": 6.0,
+      "sem_storage_pct": 2.0,
+      "sem_plant_deco_pct": 3.0,
+      "sem_lighting_pct": 2.0,
+      "cv_brightness": 140.0,
+      "cv_contrast": 45.0,
+      "cv_saturation": 60.0,
+      "cv_warmth_index": 15.0
+    }
+  ]
+}

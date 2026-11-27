@@ -1,72 +1,100 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-阶段A：调用 DeepSeek 多模态视觉模型（deepseek-v4-flash-vision-exp），
-对单个案例（平面图 + 透视照）做空间理解，输出 llm_understanding.json。
+"""Prepare, validate and save 44-field phase-A observations.
 
-零第三方依赖（仅 Python 标准库）。
-
-用法：
-  # 连通性测试（纯文本，几乎不花钱）
-  python scripts/llm_phase_a.py --ping
-
-  # 单案例分析（结果写入案例目录下 llm_understanding.json）
-  python scripts/llm_phase_a.py --case-dir "input/北京 盈科中心-5"
-
-  # 输出到指定文件（如对照实验，不覆盖已有结果）
-  python scripts/llm_phase_a.py --case-dir "input/北京 盈科中心-5" \
-      --out "input/北京 盈科中心-5/llm_understanding.deepseek.json"
-
-  # 仅打印请求信息，不真正调用（调试用）
-  python scripts/llm_phase_a.py --case-dir "..." --dry-run
+Use --import-json for observations produced by the current multimodal agent;
+this path does not load connection settings or call a model. Optional remote
+generation retains the existing configured transport. All writes require a
+new path under output/. DXF fusion and feature aggregation are separate steps.
 """
 
 import argparse
 import base64
 import json
 import mimetypes
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+from validate_contract import load_contracts, parse_json, read_json, validate
+
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = SKILL_ROOT / "config" / "deepseek.json"
 PROMPT_TEMPLATE = SKILL_ROOT / "references" / "llm_prompt_template.md"
 
-PLAN_NAMES = ["plan.png", "plan.jpg", "plan.jpeg"]
-PHOTO_GLOBS = ["photo_*.jpg", "photo_*.jpeg", "photo_*.png", "photo_*.JPG", "photo_*.PNG"]
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
+LLM_FIELDS = (
+    "case_name", "space_type", "total_seats", "ceiling_height_m", "floor_material",
+    "wall_material", "ceiling_material", "color_scheme", "lighting_type",
+    "num_visible_lights", "estimated_illuminance_lux", "openness_score", "privacy_score",
+)
 
 
 def load_config(path: Path) -> dict:
     if not path.exists():
-        sys.exit(f"[错误] 配置文件不存在：{path}\n请参照 config/deepseek.example.json 创建。")
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        raise ValueError(f"配置文件不存在：{path}；导入当前模型的JSON无需此配置。")
+    config = read_json(path)
+    for key in ("base_url", "api_key", "model"):
+        if not isinstance(config.get(key), str) or not config[key].strip():
+            raise ValueError(f"连接配置缺少有效的 {key}")
+    return config
 
 
 def find_case_images(case_dir: Path):
-    """在案例目录中定位平面图和透视照。"""
-    plan = None
-    for name in PLAN_NAMES:
-        p = case_dir / name
-        if p.exists():
-            plan = p
-            break
-    if plan is None:
-        for pat in ("plan.*", "*plan*.png", "*平面*"):
-            hits = sorted(case_dir.glob(pat))
-            if hits:
-                plan = hits[0]
-                break
+    """Use explicit plan/photo filenames, including uppercase image suffixes."""
+    images = sorted(p for p in case_dir.iterdir()
+                    if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES)
+    plans = [p for p in images if p.stem.lower() == "plan"]
+    photos = [p for p in images if p.stem.lower().startswith("photo_")]
+    if len(plans) > 1:
+        raise ValueError("发现多个plan图，请先明确唯一对应平面，不自动选择。")
+    if not plans and not photos:
+        raise ValueError("未找到plan或photo_*图像，不能生成空间观察。")
+    for image in plans + photos:
+        if not image.resolve().is_relative_to(case_dir.resolve()):
+            raise ValueError(f"图像链接超出单元目录：{image.name}")
+    return (plans[0] if plans else None), photos
 
-    photos = []
-    for pat in PHOTO_GLOBS:
-        photos.extend(case_dir.glob(pat))
-    photos = sorted(set(photos))
 
-    return plan, photos
+def case_metadata(case_dir: Path, case_name: str, model=None):
+    root = SKILL_ROOT.resolve()
+    case_dir = case_dir.resolve()
+    if not case_dir.is_dir() or not case_dir.is_relative_to(root / "input"):
+        raise ValueError("案例目录必须是本Skill的input内已有单元目录。")
+    schemas, _ = load_contracts()
+    pattern = schemas["features"]["properties"]["case_name"]["pattern"]
+    if not re.fullmatch(pattern, case_name):
+        raise ValueError("--name须为已核对的城市-项目名称-单元编号，不从目录猜测城市。")
+    return {
+        "schema_version": schemas["understanding"]["version"],
+        "case_name": case_name,
+        "source_unit": case_dir.relative_to(root).as_posix(),
+        "is_example": False,
+        "model": model,
+    }
+
+
+def prepare_prompt(metadata, plan, photos):
+    schemas, _ = load_contracts()
+    understanding = {k: v for k, v in schemas["understanding"].items() if k != "examples"}
+    features = schemas["features"]
+    field_rules = {
+        "$schema": features["$schema"],
+        "$id": features["$id"],
+        "type": "object",
+        "properties": {name: features["properties"][name] for name in LLM_FIELDS},
+    }
+    inputs = {"_meta": metadata, "plan_image": plan.name if plan else None,
+              "photo_images": [p.name for p in photos]}
+    blocks = [PROMPT_TEMPLATE.read_text(encoding="utf-8")]
+    for title, value in (("本次身份与图像清单", inputs), ("理解JSON规范", understanding),
+                         ("规范引用的字段定义与标签", field_rules)):
+        blocks.append(f"## {title}\n\n```json\n"
+                      + json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n```")
+    return "\n\n".join(blocks)
 
 
 def encode_image(path: Path) -> str:
@@ -76,25 +104,21 @@ def encode_image(path: Path) -> str:
 
 
 def build_messages(prompt: str, plan: Path, photos: list, case_name: str, detail: str):
-    """构建多模态消息：完整指令文本在前，图片集中附加在后。
-
-    注意：deepseek-v4-flash-vision-exp 是推理型视觉模型，实测中
-    “文本-图片交错排列”会让其推理过程误判为未收到图片，
-    因此所有图片统一附在文本之后，不插入分隔性文本块。
-    """
+    """Keep the existing text-first transport, with explicit image roles."""
     image_list = []
     if plan is not None:
-        image_list.append(f"  - 第1张：平面图 {plan.name}（可能为手绘草图，请按平面图识别规范解读）")
-    for i, ph in enumerate(photos, start=1):
+        image_list.append(f"  - 第1张：完整单元平面图 {plan.name}")
+    for ph in photos:
         image_list.append(f"  - 第{len(image_list) + 1}张：现场透视照 {ph.name}")
 
     text = (
         f"请对共享办公空间案例「{case_name}」进行空间理解分析。\n\n"
-        f"以下 {len(image_list)} 张图片已成功附加在本条消息末尾，你能够直接看到它们，"
-        "请务必逐张仔细观察后再作答：\n"
+        f"本请求附加 {len(image_list)} 张图片，顺序如下；请实际逐张观察。"
+        "无法读取时如实记录失败，不编造图像内容：\n"
         + "\n".join(image_list)
         + f"\n\n{prompt}\n\n"
-        "请同时结合平面图与全部透视照，严格按照上述 JSON Schema 输出，"
+        "平面与局部照片按各自职责分别记录，照片不得补齐平面尺寸或数量。"
+        "严格按照上述 JSON Schema 输出，"
         "只输出 JSON 本体，不要输出任何其他文字或解释。"
     )
     content = [{"type": "text", "text": text}]
@@ -174,21 +198,17 @@ def call_api_stream(url, headers, body, timeout):
 
 
 def extract_json(text: str) -> dict:
-    """从模型回复中提取 JSON（容忍 markdown 代码块、前后杂文字）。"""
+    """Accept one JSON object or one fenced object, never silently repair it."""
     text = text.strip()
     if text.startswith("```"):
-        # 去掉 ```json ... ``` 围栏
-        text = text.split("```", 2)[1]
-        if text.startswith("json"):
-            text = text[4:]
-        text = text.strip()
-        if text.endswith("```"):
-            text = text[:-3].strip()
-    start = text.find("{")
-    end = text.rfind("}")
-    if start == -1 or end == -1:
-        raise ValueError("模型回复中未找到 JSON 对象")
-    return json.loads(text[start:end + 1])
+        lines = text.splitlines()
+        if lines[0].lower() not in ("```", "```json") or lines[-1] != "```":
+            raise ValueError("JSON代码围栏不完整")
+        text = "\n".join(lines[1:-1])
+    data = parse_json(text)
+    if not isinstance(data, dict):
+        raise ValueError("模型回复必须是单个JSON对象")
+    return data
 
 
 def api_call_with_retry(cfg, messages, stream=False):
@@ -210,122 +230,98 @@ def api_call_with_retry(cfg, messages, stream=False):
     sys.exit(f"[错误] API 调用失败：{last_err}")
 
 
-def is_degenerate(data: dict, raw_content: str) -> bool:
-    """检测模型是否声称未收到图片（视觉输入失效的典型表现）。"""
-    signals = ["未能", "无法访问", "未获得图像", "看不到", "没有收到图片", "未提供图片", "无法查看"]
-    meta_note = json.dumps(data.get("_meta", {}), ensure_ascii=False)
-    if any(s in meta_note or s in raw_content[:800] for s in signals):
-        scale = data.get("空间绝对尺度", {})
-        # 只有当关键视觉字段也全部失效时才判定退化
-        if all(v in (-1, None) for v in scale.values() if isinstance(v, (int, float))):
-            return True
-    return False
+def validate_observations(data, metadata, plan, photos):
+    validate(data, "understanding")
+    for key in ("schema_version", "case_name", "source_unit", "is_example"):
+        if data["_meta"][key] != metadata[key]:
+            raise ValueError(f"_meta.{key}与本次已确认输入不一致")
+    model = data["_meta"]["model"]
+    if isinstance(model, str) and not model.strip():
+        raise ValueError("不可确认模型标识时使用null，不用空字符串")
+    if metadata["model"] is not None and model not in (None, metadata["model"]):
+        raise ValueError("_meta.model与本次配置的模型标识不一致")
+    if data["plan"]["image"] != (plan.name if plan else None):
+        raise ValueError("plan.image与本次平面图不一致")
+    if plan is None:
+        seats = data["plan"]["seat_review"]
+        if (seats["candidate_total"] is not None or seats["confirmed_partial"] is not None
+                or seats["unresolved_objects"]):
+            raise ValueError("未提供平面图，不能填写图示座位候选、部分计数或平面对象")
+    if sorted(p["image"] for p in data["photos"]) != sorted(p.name for p in photos):
+        raise ValueError("photos须逐一对应全部输入照片，包含排除记录，不得缺漏或增加")
+    if data["height_resolution"] is not None:
+        raise ValueError("阶段A只写原始观察，height_resolution须为null；汇总和3m兜底由后续程序完成")
+    if data["unit_assessments"]["computed_colors_ref"] is not None:
+        raise ValueError("本入口未提供程序主色结果，computed_colors_ref须为null")
 
 
-def main():
-    ap = argparse.ArgumentParser(description="阶段A：DeepSeek 视觉模型空间理解")
-    ap.add_argument("--case-dir", help="案例目录（含 plan.png 与 photo_*.jpg）")
-    ap.add_argument("--name", help="案例名称（默认取目录名）")
-    ap.add_argument("--out", help="输出 JSON 路径（默认：<case-dir>/llm_understanding.json）")
-    ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="API 配置文件路径")
-    ap.add_argument("--ping", action="store_true", help="连通性测试（纯文本）")
-    ap.add_argument("--stream", action="store_true", help="流式输出（实时看到模型回复）")
-    ap.add_argument("--dry-run", action="store_true", help="只构建请求并打印摘要，不调用 API")
-    args = ap.parse_args()
+def check_output_path(path: Path):
+    if path.is_symlink() or path.exists():
+        raise ValueError("输出路径已存在，不能覆盖历史结果；请指定新的批次或文件")
+    resolved = path.resolve()
+    if not resolved.is_relative_to(SKILL_ROOT.resolve() / "output"):
+        raise ValueError("输出必须位于本Skill的output内，不能写入input或其他目录")
+    if resolved.suffix.lower() != ".json":
+        raise ValueError("输出文件须使用.json扩展名")
+    return resolved
 
-    cfg = load_config(args.config)
-    print(f"[配置] 模型: {cfg['model']} @ {cfg['base_url']}")
 
-    if args.ping:
-        messages = [{"role": "user", "content": "回复两个字：连通"}]
-        t0 = time.time()
-        resp = api_call_with_retry(cfg, messages)
-        content = resp["choices"][0]["message"].get("content", "")
-        print(f"[Ping 成功] {time.time() - t0:.1f}s 回复: {content!r}")
-        usage = resp.get("usage", {})
-        print(f"[用量] {usage}")
-        return
-
-    if not args.case_dir:
-        ap.error("需要 --case-dir（或 --ping）")
-    case_dir = Path(args.case_dir).resolve()
-    if not case_dir.is_dir():
-        sys.exit(f"[错误] 案例目录不存在：{case_dir}")
-
-    plan, photos = find_case_images(case_dir)
-    case_name = args.name or case_dir.name
-    print(f"[案例] {case_name}")
-    print(f"[平面图] {plan.name if plan else '未找到（将仅基于照片分析）'}")
-    print(f"[透视照] {len(photos)} 张: {[p.name for p in photos]}")
-
-    prompt = PROMPT_TEMPLATE.read_text(encoding="utf-8")
-    messages = build_messages(prompt, plan, photos, case_name,
-                              cfg.get("image_detail", "high"))
-
-    if args.dry_run:
-        n_img = (1 if plan else 0) + len(photos)
-        print(f"[Dry-run] 消息数={len(messages)} 图片数={n_img} "
-              f"prompt长度={len(prompt)}字符 — 未调用 API")
-        return
-
-    print(f"[请求] 发送中（{cfg.get('max_tokens', 8192)} max_tokens, "
-          f"detail={cfg.get('image_detail', 'high')}）...")
-    t0 = time.time()
-    resp = api_call_with_retry(cfg, messages, stream=args.stream)
-    elapsed = time.time() - t0
-
-    msg = resp["choices"][0]["message"]
-    content = msg.get("content", "") or ""
-    usage = resp.get("usage", {})
-    print(f"[完成] {elapsed:.1f}s | tokens: "
-          f"prompt={usage.get('prompt_tokens')} completion={usage.get('completion_tokens')} "
-          f"(reasoning={usage.get('completion_tokens_details', {}).get('reasoning_tokens', 0)})")
-
-    try:
-        data = extract_json(content)
-    except (ValueError, json.JSONDecodeError) as e:
-        err_out = case_dir / "llm_raw_response.txt"
-        err_out.write_text(content, encoding="utf-8")
-        sys.exit(f"[错误] JSON 解析失败：{e}\n原始回复已存至 {err_out}")
-
-    # 退化输出检测：模型声称看不到图片 → 视觉输入未被其推理利用，自动重试一次
-    if is_degenerate(data, content):
-        print("[警告] 模型声称未收到图片（退化输出），加强指令后重试一次...", file=sys.stderr)
-        retry_text = messages[0]["content"][0]["text"] + (
-            "\n\n【重要】图片数据确实已随本消息附上（你在消息末尾可以直接看到它们）。"
-            "请先在推理中逐一描述每张图片的内容，确认你已看到，然后再输出 JSON。"
-            "绝对不要因为‘认为’自己看不到图片而将字段填为 -1。"
-        )
-        messages[0]["content"][0]["text"] = retry_text
-        t0 = time.time()
-        resp = api_call_with_retry(cfg, messages, stream=args.stream)
-        elapsed = time.time() - t0
-        msg = resp["choices"][0]["message"]
-        content = msg.get("content", "") or ""
-        usage = resp.get("usage", {})
-        print(f"[重试完成] {elapsed:.1f}s | tokens: "
-              f"prompt={usage.get('prompt_tokens')} completion={usage.get('completion_tokens')}")
-        try:
-            data = extract_json(content)
-        except (ValueError, json.JSONDecodeError) as e:
-            err_out = case_dir / "llm_raw_response.txt"
-            err_out.write_text(content, encoding="utf-8")
-            sys.exit(f"[错误] 重试后 JSON 解析仍失败：{e}\n原始回复已存至 {err_out}")
-
-    out_path = Path(args.out) if args.out else case_dir / "llm_understanding.json"
+def save_observations(data, out_path, metadata, plan, photos):
+    validate_observations(data, metadata, plan, photos)
+    out_path = check_output_path(out_path)
+    content = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    print(f"[保存] {out_path}")
+    with out_path.open("x", encoding="utf-8") as stream:
+        stream.write(content)
+    return out_path
 
-    # 关键字段摘要
-    scale = data.get("空间绝对尺度", {})
-    env = data.get("围护结构", {})
-    cal = data.get("_meta", {}).get("scale_calibration", {})
-    print(f"[摘要] 尺寸 {scale.get('length_m')}m × {scale.get('width_m')}m, "
-          f"面积 {scale.get('net_floor_area_m2')}m², "
-          f"围合度 {env.get('enclosure_ratio')}, "
-          f"标定物 {cal.get('reference_object')}")
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="44项规则阶段A：多模态观察与校验保存")
+    ap.add_argument("--case-dir", type=Path, help="input内的单元目录")
+    ap.add_argument("--name", help="已核对的城市-项目名称-单元编号")
+    ap.add_argument("--out", type=Path, help="output内尚不存在的JSON路径；不自动选取或覆盖")
+    ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="API 配置文件路径")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--ping", action="store_true", help="仅测试已有连接的文本响应")
+    mode.add_argument("--import-json", type=Path, help="导入当前多模态模型的观察JSON；不读取连接配置、不调用模型")
+    mode.add_argument("--dry-run", action="store_true", help="打印图像清单及完整提示词，不读配置、不调用模型、不写文件")
+    ap.add_argument("--stream", action="store_true", help="流式输出（实时看到模型回复）")
+    args = ap.parse_args(argv)
+    if args.stream and (args.import_json or args.dry_run or args.ping):
+        ap.error("--stream仅用于生成调用")
+    try:
+        if args.ping:
+            cfg = load_config(args.config)
+            response = api_call_with_retry(cfg, [{"role": "user", "content": "回复两个字：连通"}])
+            print(f"[Ping] {response['choices'][0]['message'].get('content', '')!r}；未验证读图能力")
+            return
+        if not args.case_dir or not args.name:
+            ap.error("需要 --case-dir 和已核对的 --name")
+        metadata = case_metadata(args.case_dir, args.name)
+        plan, photos = find_case_images(args.case_dir)
+        if args.dry_run:
+            print("[Dry-run] 仅准备提示词与清单；执行者仍须实际打开全部图像，未完成识别。")
+            print(prepare_prompt(metadata, plan, photos))
+            return
+        if args.out is None:
+            ap.error("需要显式指定 --out；建议使用output/_validation内的新批次")
+        out_path = check_output_path(args.out)
+        if args.import_json:
+            data = extract_json(args.import_json.read_text(encoding="utf-8-sig"))
+        else:
+            cfg = load_config(args.config)
+            metadata["model"] = cfg["model"]
+            prompt = prepare_prompt(metadata, plan, photos)
+            messages = build_messages(prompt, plan, photos, args.name, cfg.get("image_detail", "high"))
+            print(f"[请求] 模型 {cfg['model']}；{len(photos)} 张照片；不生成平面几何或像素统计")
+            response = api_call_with_retry(cfg, messages, stream=args.stream)
+            data = extract_json(response["choices"][0]["message"].get("content") or "")
+        out_path = save_observations(data, out_path, metadata, plan, photos)
+    except (ValueError, OSError) as exc:
+        ap.exit(1, f"[错误] {exc}\n未接受新观察记录；不自动修补数据或覆盖旧文件。\n")
+    print(f"[保存] {out_path}")
+    print("[范围] 阶段A格式与输入检查通过，不证明观察准确；DXF用dxf_parser.py复核，随后用run_features.py输出44项、来源与复核图；不进入旧阶段B。")
 
 
 if __name__ == "__main__":
