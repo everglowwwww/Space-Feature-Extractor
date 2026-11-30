@@ -18,7 +18,7 @@ from validate_contract import load_contracts, read_json, require_space_type, val
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "features-44-3"
+VERSION = "features-44-6"
 OUTPUT_LAYOUT = "unit-output-1"
 PREPARED_FILES = {"llm_understanding.json", "dxf_review.json", "dxf_geometry.json"}
 
@@ -78,14 +78,16 @@ def assemble(data, geometry, photos, pixels):
         issues.extend(result["review_required"])
     if seen != set(specs):
         raise ValueError("Not all 44 fields are connected.")
-    plan_seats = data["plan"]["seat_review"]["candidate_total"]
-    dxf_seats = features["total_seats"]
-    if plan_seats is not None and dxf_seats is not None and plan_seats != dxf_seats:
-        for field in ("total_seats", "seating_density_per_m2"):
+    for field in ("chair_count", "sofa_count"):
+        candidate = data["plan"]["seating_review"][field]
+        reviewed = features[field]
+        provenance[field]["png_review"] = data["plan"]["seating_review"]
+        if candidate is not None and reviewed is not None and candidate != reviewed:
             features[field] = None
             status[field] = "needs_review"
-        issues.append({"code": "plan_dxf_seat_conflict", "fields": ["total_seats", "seating_density_per_m2"],
-                       "reason": f"PNG candidate {plan_seats} differs from reviewed DXF {dxf_seats}; both retained in sources."})
+            issues.append({"code": "plan_dxf_furniture_count_conflict", "fields": [field],
+                           "png_candidate": candidate, "dxf_reviewed": reviewed,
+                           "reason": "Complete-PNG and reviewed DXF object counts disagree; review this category only."})
     resolved = copy.deepcopy(data)
     resolved["height_resolution"] = photos["height_resolution"]
     validate(features, "features", resolved)
@@ -211,7 +213,7 @@ def run(understanding, geometry_path, out, model_dir, *, device="cpu", dry_run=F
             raise ValueError("Source files changed during extraction; do not publish mixed-version features.")
         features, audit = assemble(data, geometry, photos, pixels)
         sources = [ROOT / "scripts" / f for f in ("run_features.py", "aggregate_features.py", "photo_pixels.py", "photo_summary.py",
-                                                  "dxf_geometry.py", "llm_phase_a.py", "validate_contract.py")]
+                                                  "dxf_geometry.py", "dxf_review_plot.py", "llm_phase_a.py", "validate_contract.py")]
         sources += [ROOT / "references" / f for f in ("feature_dictionary.json", "llm_understanding.schema.json",
                                                       "llm_prompt_template.md")]
         audit["_meta"] = {

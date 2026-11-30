@@ -19,6 +19,7 @@
   python scripts/cluster_spaces.py --mode <m> --out output/cluster
 """
 import os, sys, json, csv, argparse
+import copy
 from pathlib import Path
 import numpy as np
 
@@ -55,7 +56,7 @@ MODES = {
         "desc": "视觉陈设风格聚类（色彩/材质/光/感知，含文本One-Hot）",
         "num_fields": ["color_temperature_K", "estimated_illuminance_lux", "daylight_factor",
                        "openness_score", "privacy_score", "estimated_RT60_s",
-                       "furniture_density", "seating_density_per_m2", "total_seats",
+                       "furniture_density", "sofa_count", "chair_count",
                        "cv_brightness", "cv_contrast", "cv_color_temperature_K",
                        "cv_warmth_index", "cv_saturation", "cv_depth_cue"],
         "cat_fields": ["color_scheme", "floor_material", "wall_material",
@@ -63,27 +64,37 @@ MODES = {
         "field_cn": {"color_temperature_K": "色温(K)", "estimated_illuminance_lux": "照度(lux)",
                      "daylight_factor": "采光系数", "openness_score": "开阔感",
                      "privacy_score": "私密性", "estimated_RT60_s": "混响RT60(s)",
-                     "furniture_density": "家具密度", "seating_density_per_m2": "座位密度",
-                     "total_seats": "总座位数", "cv_brightness": "画面亮度",
+                     "furniture_density": "家具密度", "sofa_count": "沙发数量",
+                     "chair_count": "椅子数量", "cv_brightness": "画面亮度",
                      "cv_contrast": "对比度", "cv_color_temperature_K": "色温CV(K)",
                      "cv_warmth_index": "冷暖指数", "cv_saturation": "饱和度",
                      "cv_depth_cue": "纵深感"},
     },
     "furnishing": {
         "desc": "陈设配置聚类（密度 / 形态复杂度——论文实验自变量）",
-        "num_fields": ["furniture_density", "seating_density_per_m2", "total_seats",
+        "num_fields": ["furniture_density", "sofa_count", "chair_count",
                        "sem_seating_pct", "sem_work_surface_pct", "sem_storage_pct",
                        "sem_plant_deco_pct", "sem_lighting_pct",
                        "color_1_pct", "color_2_pct", "color_3_pct"],
         "cat_fields": [],
-        "field_cn": {"furniture_density": "家具密度", "seating_density_per_m2": "座位密度",
-                     "total_seats": "总座位数", "sem_seating_pct": "座椅占比%",
+        "field_cn": {"furniture_density": "家具密度", "sofa_count": "沙发数量",
+                     "chair_count": "椅子数量", "sem_seating_pct": "座椅占比%",
                      "sem_work_surface_pct": "台面占比%", "sem_storage_pct": "储物占比%",
                      "sem_plant_deco_pct": "植物占比%", "sem_lighting_pct": "照明占比%",
                      "color_1_pct": "主色1占比%", "color_2_pct": "主色2占比%",
                      "color_3_pct": "主色3占比%"},
     },
 }
+
+# Preserve the explicit legacy output-tree interface; never relabel old capacity
+# values as new object counts. Current datasets always use MODES above.
+LEGACY_MODES = copy.deepcopy(MODES)
+for _config in LEGACY_MODES.values():
+    _old_keys = {"chair_count": "total_seats", "sofa_count": "seating_density_per_m2"}
+    _config["num_fields"] = [_old_keys.get(f, f) for f in _config["num_fields"]]
+    _config["field_cn"] = {_old_keys.get(f, f): "总座位数" if f == "chair_count" else
+                           "座位密度" if f == "sofa_count" else label
+                           for f, label in _config["field_cn"].items()}
 
 
 def discover_units():
@@ -107,7 +118,7 @@ def load_features(proj, unit):
 
 def build_matrix(units, mode):
     """抽取该 mode 特征：返回 (X_num ndarray, num_names, cat_df, labels)。cat_df 可为 None。"""
-    cfg = MODES[mode]
+    cfg = LEGACY_MODES[mode]
     import pandas as pd
     X_num, labels, cat_rows = [], [], []
     for proj, unit in units:
@@ -207,7 +218,7 @@ def run_cluster(Xenc, labels, enc_names, num_names, cat_df, num_scaler, mode,
                                      "WenQuanYi Zen Hei", "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
 
-    cfg = MODES[mode]
+    cfg = MODES[mode] if analysis_context is not None else LEGACY_MODES[mode]
     if np.isnan(Xenc).any():
         Xenc = np.nan_to_num(Xenc, nan=np.nanmean(Xenc, axis=0))
     Xs = np.nan_to_num(Xenc, nan=np.nanmean(Xenc, axis=0)) if np.isnan(Xenc).any() else Xenc

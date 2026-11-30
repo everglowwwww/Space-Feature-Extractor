@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:space-feature-extractor:features:44-2026-11-26",
+  "$id": "urn:space-feature-extractor:features:44-2026-11-30",
   "title": "44项单元特征字典与输出Schema",
   "description": "每个单元一份扁平features.json。examples是虚构格式演示，不是案例分析结果；新版单元入口run_features.py已接通，实案未知值仍须保留。",
-  "version": "44-2026-11-26",
-  "rule-revision": "2026-11-27-illuminance-subjective",
+  "version": "44-2026-11-30",
+  "rule-revision": "2026-11-30-seating-binary-counts",
   "implementation-status": "single_unit_pipeline_supported",
   "source": "../../../文档/技术路线/参考资料/[技术路线]特征提取与汇总规则.md",
   "groups": [
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "家具与座位配置",
+      "name": "家具配置",
       "ids": [
         "F12",
         "F13",
@@ -162,7 +162,7 @@
         "table",
         "chair",
         "sofa",
-        "bench",
+        "seating",
         "cabinet"
       ],
       "exclude": [
@@ -170,12 +170,22 @@
         "column"
       ],
       "footprint": "union_of_complete_objects_clipped_to_net_polygon",
-      "uncertain_seat_capacity": "review_total",
-      "infer_seats_from_length_or_photos": false
+      "count_unit": "complete_furniture_object",
+      "mixed_seating_layer": "review_geometry_with_matching_complete_PNG",
+      "length_threshold_classification": false,
+      "people_capacity_calculated": false,
+      "unclassified_seating": "record_possible_types_and_pause_only_affected_category",
+      "infer_counts_from_photos": false,
+      "seating_classes": [
+        "chair",
+        "sofa"
+      ],
+      "non_chair_seating_class": "sofa",
+      "classification_scope": "seating_furniture_only"
     },
     "height": {
       "normal": "median_of_valid_estimates_in_same_near_equal_height_region",
-      "fallback_m": 3.0,
+      "fallback_m": 3,
       "fallback_only_if": [
         "extraction_failed",
         "obviously_erroneous_or_deviated"
@@ -254,9 +264,9 @@
     "cv_convexity",
     "space_type",
     "enclosure_ratio",
-    "total_seats",
+    "chair_count",
     "furniture_density",
-    "seating_density_per_m2",
+    "sofa_count",
     "ceiling_height_m",
     "volume_m3",
     "height_width_ratio",
@@ -526,23 +536,23 @@
       "display-decimals": 4,
       "description": "按已确认图层含义，实体墙与玻璃计入，重叠一次，排除内部隔断。本项目虚线表示无实体墙分隔，不计入围护长度但计入完整外周长；不区分门或开放出口，不推算门窗数量。仅未分类或冲突段待复核，不把未知段按0处理，其他有效几何可继续。"
     },
-    "total_seats": {
+    "chair_count": {
       "id": "F12",
-      "title": "图示座位总数",
+      "title": "椅子数量",
       "type": [
         "integer",
         "null"
       ],
       "minimum": 0,
-      "unit": "座",
+      "unit": "件",
       "source": [
         "DXF",
         "PNG_assistance"
       ],
       "method": "ezdxf+多模态LLM+Python",
-      "aggregation": "confirmed_complete_objects",
+      "aggregation": "reviewed_complete_object_count",
       "display-decimals": 0,
-      "description": "完整座位符号或明确标注计数；不把多条线当多座。沙发长椅容量不明时总数null，已识别部分仅作中间记录；不按长度或照片补齐，确认零座位可为0。"
+      "description": "按完整椅子对象计件，不估算可坐人数。座具只分椅子和沙发两类：普通椅子记chair，其他座具（含长椅、连排及U形座具）统一记sofa，不另设长椅类别。此归类仅针对座具，不将桌柜等非座具归入沙发，也不要求确认软包构造。混合椅子图层结合DXF与同版完整PNG逐件分类，不按尺寸硬阈值分类。无法判断椅子或非椅子时保留待分类，不能冒充完整总数；确认完整覆盖且该类不存在时为0，局部照片不补平面数量。"
     },
     "furniture_density": {
       "id": "F13",
@@ -568,29 +578,25 @@
       ],
       "formula": "clipped_union_furniture_area_m2 / net_area_m2",
       "display-decimals": 4,
-      "description": "桌椅沙发长椅柜体完整投影裁剪至净面域后取并集，不计墙柱，不累加外包矩形；识别明显不完整时null。"
+      "description": "桌、椅、沙发类座具及柜体完整投影裁剪至净面域后取并集，不计墙柱，不累加外包矩形；识别明显不完整时null。"
     },
-    "seating_density_per_m2": {
+    "sofa_count": {
       "id": "F14",
-      "title": "图示座位密度",
+      "title": "沙发数量",
       "type": [
-        "number",
+        "integer",
         "null"
       ],
       "minimum": 0,
-      "unit": "座/m²",
+      "unit": "件",
       "source": [
-        "derived"
+        "DXF",
+        "PNG_assistance"
       ],
-      "method": "Python",
-      "aggregation": "formula",
-      "depends-on": [
-        "total_seats",
-        "net_area_m2"
-      ],
-      "formula": "total_seats / net_area_m2",
-      "display-decimals": 4,
-      "description": "完整座位总数已确认且净面积有效时计算；部分座位数不计算总密度；确认零座位的密度为0。"
+      "method": "ezdxf+多模态LLM+Python",
+      "aggregation": "reviewed_complete_object_count",
+      "display-decimals": 0,
+      "description": "按完整沙发类座具对象计件；一整件U形或转角座具计1件，不按座垫或可坐人数拆分。座具只分椅子和沙发两类：普通椅子记chair，其他座具（含长椅、连排及U形座具）统一记sofa，不另设长椅类别。此归类仅针对座具，不将桌柜等非座具归入沙发，也不要求确认软包构造。混合椅子图层结合DXF与同版完整PNG逐件分类，不按尺寸硬阈值分类。无法判断椅子或非椅子时保留待分类，不能冒充完整总数；确认完整覆盖且该类不存在时为0，局部照片不补平面数量。"
     },
     "ceiling_height_m": {
       "id": "F15",
@@ -1092,7 +1098,7 @@
         "ottoman"
       ],
       "display-decimals": 2,
-      "description": "座椅类预测像素占整图有效像素比例，再取有效图均值；不是座位数，不补齐平面座位统计。"
+      "description": "座椅类预测像素占整图有效像素比例，再取有效图均值；不是座位数，不补齐平面座位统计。 模型原始标签bench等仍归入座椅像素组，不构成独立的平面家具计件类别。"
     },
     "sem_work_surface_pct": {
       "id": "F37",
@@ -1278,52 +1284,52 @@
   "examples": [
     {
       "case_name": "示例市-规则演示项目-01",
-      "length_m": 8.0,
-      "width_m": 5.0,
-      "net_area_m2": 40.0,
-      "perimeter_m": 26.0,
+      "length_m": 8,
+      "width_m": 5,
+      "net_area_m2": 40,
+      "perimeter_m": 26,
       "length_width_ratio": 1.6,
       "cv_compactness": 0.7435722257017262,
-      "cv_rectangularity": 1.0,
-      "cv_convexity": 1.0,
+      "cv_rectangularity": 1,
+      "cv_convexity": 1,
       "space_type": "休闲协作",
       "enclosure_ratio": 0.6923076923076923,
-      "total_seats": 12,
+      "chair_count": 12,
       "furniture_density": 0.2,
-      "seating_density_per_m2": 0.3,
+      "sofa_count": 2,
       "ceiling_height_m": 3.2,
-      "volume_m3": 128.0,
+      "volume_m3": 128,
       "height_width_ratio": 0.64,
       "floor_material": "木质或木纹+地毯",
       "wall_material": "涂饰墙面+玻璃",
       "ceiling_material": "涂饰表面",
       "color_scheme": "中性色主导",
       "color_1_hex": "#D9D9D9",
-      "color_1_pct": 45.0,
+      "color_1_pct": 45,
       "color_2_hex": "#F2F2F2",
-      "color_2_pct": 30.0,
+      "color_2_pct": 30,
       "color_3_hex": "#B58A64",
-      "color_3_pct": 15.0,
+      "color_3_pct": 15,
       "lighting_type": [
         "吊灯",
         "灯带"
       ],
       "num_visible_lights": 3.5,
-      "estimated_illuminance_lux": 350.0,
+      "estimated_illuminance_lux": 350,
       "openness_score": 0.625,
       "privacy_score": 0.5,
-      "sem_shell_pct": 35.0,
-      "sem_floor_pct": 22.0,
-      "sem_window_door_pct": 6.0,
-      "sem_seating_pct": 9.0,
-      "sem_work_surface_pct": 6.0,
-      "sem_storage_pct": 2.0,
-      "sem_plant_deco_pct": 3.0,
-      "sem_lighting_pct": 2.0,
-      "cv_brightness": 140.0,
-      "cv_contrast": 45.0,
-      "cv_saturation": 60.0,
-      "cv_warmth_index": 15.0
+      "sem_shell_pct": 35,
+      "sem_floor_pct": 22,
+      "sem_window_door_pct": 6,
+      "sem_seating_pct": 9,
+      "sem_work_surface_pct": 6,
+      "sem_storage_pct": 2,
+      "sem_plant_deco_pct": 3,
+      "sem_lighting_pct": 2,
+      "cv_brightness": 140,
+      "cv_contrast": 45,
+      "cv_saturation": 60,
+      "cv_warmth_index": 15
     }
   ]
 }

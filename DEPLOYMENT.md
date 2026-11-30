@@ -282,7 +282,7 @@ python -c "import os; from transformers import AutoImageProcessor, Mask2FormerFo
 | 输入 | 同一空间单元的平面图、全部人视图、可确认的尺度依据 |
 | 处理 | 实际查看图像，识别空间用途、家具、色彩材质、可见环境及相关估计 |
 | 格式依据 | [共享Prompt与JSON模板](references/llm_prompt_template.md) |
-| 输出 | 新批次单元`process_data/llm_understanding.json`；不回写input |
+| 输出 | `output/{城市}/{项目}/{单元}/process_data/llm_understanding.json`；不回写input |
 | 后续 | 复核独立DXF后，用`run_features.py`完成照片／像素计算与最终44项输出，保留原观察JSON |
 
 主流程不按模型品牌或调用方式分支。使用当前可用的多模态模型，由执行者按模板保存JSON即可；只有路径或文件名而未读取图像，不算完成识别。
@@ -371,7 +371,7 @@ git status --short
 ### 7.3 整理标准单元资料
 
 ```text
-input/北京/1-示例项目/示例项目-01/
+input/北京/BJ01-示例项目/示例项目-01/
 ├── plan.png
 ├── unit.dxf
 ├── photo_01.jpg
@@ -383,18 +383,18 @@ input/北京/1-示例项目/示例项目-01/
 | PNG与DXF | 同一完整单元；DXF需核对单位、比例、图层与净面域 |
 | 人视图 | 完整提供同单元全部照片；只反映可见局部，不补平面几何或数量 |
 | 单元标识 | 明确城市、项目、单元号，不依赖旧台账 |
-| 保存位置 | input只保留素材；观察、复核与结果统一写output新批次 |
+| 保存位置 | input只保留单元平面、DXF及人视图；整体素材和AI源文件放项目素材库；观察、复核与结果统一写`output/{城市}/{项目}/{单元}/` |
 
 当前完整入口要求独立DXF记录；未确认几何保持未知，不用旧PNG算法补造。目录及命名见[输入规范](references/输出文件与格式规范.md#2-输入目录与命名)。下列是命令模板，替换示例名、实际路径和批次；Windows可直接填写完整路径，或用PowerShell变量代替bash的`U=...`。
 
 ### 7.4 多模态理解与校验保存
 
-实际读图前可用`--dry-run`准备身份、提示词与清单。当前多模态模型打开所有图像后按模板生成草稿，保存为`output/本轮草稿/observations.draft.json`，再导入：
+实际读图前可用`--dry-run`准备身份、提示词与清单。当前多模态模型打开所有图像后按模板生成草稿，保存为`../../.venv/cache/space-feature-extractor/observations.draft.json`，再导入：
 
 ```bash
-U=output/新批次/units/北京/1-示例项目/示例项目-01
-python scripts/llm_phase_a.py --case-dir "input/北京/1-示例项目/示例项目-01" --name "北京-示例项目-01" --dry-run
-python scripts/llm_phase_a.py --case-dir "input/北京/1-示例项目/示例项目-01" --name "北京-示例项目-01" --import-json "output/本轮草稿/observations.draft.json" --out "$U/process_data/llm_understanding.json"
+U=output/北京/BJ01-示例项目/示例项目-01
+python scripts/llm_phase_a.py --case-dir "input/北京/BJ01-示例项目/示例项目-01" --name "北京-示例项目-01" --dry-run
+python scripts/llm_phase_a.py --case-dir "input/北京/BJ01-示例项目/示例项目-01" --name "北京-示例项目-01" --import-json "../../.venv/cache/space-feature-extractor/observations.draft.json" --out "$U/process_data/llm_understanding.json"
 ```
 
 导入不调用第二个模型，不需要连接配置；可选生成仍见附录。检查身份、完整照片对应、标签和Schema，保留原始依据。详细结构见[观察与保存](references/44项完整提取与验收.md#11-多模态观察与保存)。
@@ -404,8 +404,8 @@ python scripts/llm_phase_a.py --case-dir "input/北京/1-示例项目/示例项�
 先发现DXF候选，对照同版PNG确认单位、图层、净面域与对象，按模板保存`$U/process_data/dxf_review.json`，再计算：
 
 ```bash
-python scripts/dxf_parser.py --dxf "input/北京/1-示例项目/示例项目-01/unit.dxf" --dry-run
-python scripts/dxf_parser.py --dxf "input/北京/1-示例项目/示例项目-01/unit.dxf" --review "$U/process_data/dxf_review.json" --out "$U/process_data/dxf_geometry.json"
+python scripts/dxf_parser.py --dxf "input/北京/BJ01-示例项目/示例项目-01/unit.dxf" --dry-run
+python scripts/dxf_parser.py --dxf "input/北京/BJ01-示例项目/示例项目-01/unit.dxf" --review "$U/process_data/dxf_review.json" --out "$U/process_data/dxf_geometry.json"
 python scripts/run_features.py --understanding "$U/process_data/llm_understanding.json" --dxf-geometry "$U/process_data/dxf_geometry.json" --out "$U" --dry-run
 python scripts/run_features.py --understanding "$U/process_data/llm_understanding.json" --dxf-geometry "$U/process_data/dxf_geometry.json" --out "$U"
 ```
@@ -414,33 +414,33 @@ python scripts/run_features.py --understanding "$U/process_data/llm_understandin
 
 **成功标准**：单元根两份JSON，process_data中5份过程JSON，processed_images中DXF图及每张有效照片的analysis／overlay。最终恰好44键，来源状态合格，复核未知项及图像；44键不等于44项全部非空或实测准确。详细范围见[完整验收](references/44项完整提取与验收.md#5-验收与范围)。
 
-准备目录只含观察、复核、几何3份JSON时可继续；已完成或失败结果不能覆盖，重跑另建批次。中文表使用`--export-cn-csv`，调试遮罩使用`--debug-images`，默认不增加这些文件。语义像素比例不等于平面功能面积，照度估计不是实测。
+准备目录只含观察、复核、几何3份JSON时可继续；已完成或失败结果不能覆盖，重跑前按项目归档约定保留旧结果再准备正式目录。中文表使用`--export-cn-csv`，调试遮罩使用`--debug-images`，默认不增加这些文件。语义像素比例不等于平面功能面积，照度估计不是实测。
 
 ### 7.6 批量处理
 
 为每个待提取单元准备观察和独立几何，按[批次清单格式](references/44项完整提取与验收.md#6-批量提取与下游衔接)填写`batch_inputs.json`：
 
 ```bash
-python scripts/batch_features.py --manifest output/新批次/batch_inputs.json --out output/新批次 --dry-run
-python scripts/batch_features.py --manifest output/新批次/batch_inputs.json --out output/新批次
+python scripts/batch_features.py --manifest output/北京/batch_inputs.json --out output/北京 --dry-run
+python scripts/batch_features.py --manifest output/北京/batch_inputs.json --out output/北京
 ```
 
-批次目录只能有清单及对应单元的准备树，不放草稿、日志或其他已完成结果。先预检全部单元，再串行共用模型；默认输出单元结果、`batch_summary.json`及`dataset/features_all.json`／CSV。只在全部合格后发布整批汇总。
+默认`--layout city`：城市目录只能有清单及对应项目／单元的准备树，不放草稿、日志或其他已完成结果。先预检全部单元，再串行共用模型；默认输出单元结果、`batch_summary.json`及`dataset/features_all.json`／CSV。只在全部合格后发布整批汇总。
 
 **已有单元不重新提取**，直接另存汇总：
 
 ```bash
-python scripts/aggregate_features.py --features-root output/既有批次/units --out output/既有批次/新汇总
+python scripts/aggregate_features.py --features-root output/北京 --out output/北京/dataset
 ```
 
-检查批次状态、样本数、版本、来源哈希和未知原因；失败后改用新目录，不用旧manifest状态证明完成。
+检查执行状态、样本数、版本、来源哈希和未知原因；历史批次命令显式加`--layout legacy`。城市整合读取本城市，其他城市不混入。
 
 ### 7.7 聚类分析
 
 前置条件是同版、已复核的汇总JSON及其来源文件。至少3个合格单元；只读取显式指定批次，不扫描历史output。
 
 ```bash
-python scripts/cluster_spaces.py --mode shell --dataset output/新批次/dataset/features_all.json --out output/新批次/cluster
+python scripts/cluster_spaces.py --mode shell --dataset output/北京/dataset/features_all.json --out output/北京/cluster
 ```
 
 当前入口未指定`--k`时按轮廓系数选择候选簇数；所选字段缺失或待复核时默认拒绝。仅经确认允许排除时加`--missing exclude`，摘要保留名单与原因，不自动填零或均值。
@@ -452,8 +452,8 @@ python scripts/cluster_spaces.py --mode shell --dataset output/新批次/dataset
 同轮shell结果、数据集、成员特征和来源齐全后，显式接受矩形简化；不还原真实轮廓或自动设计开口：
 
 ```bash
-python scripts/export_prototypes.py --cluster-dir output/新批次/cluster/shell --features-root output/新批次/units --shape rectangle --validate-only
-python scripts/export_prototypes.py --cluster-dir output/新批次/cluster/shell --features-root output/新批次/units --shape rectangle --out output/新批次/prototypes
+python scripts/export_prototypes.py --cluster-dir output/北京/cluster/shell --features-root output/北京 --shape rectangle --validate-only
+python scripts/export_prototypes.py --cluster-dir output/北京/cluster/shell --features-root output/北京 --shape rectangle --out output/北京/prototypes
 ```
 
 输出目录必须尚不存在，产出`prototypes/index.json`及各`shell-编号/prototype_parameters.json`。核对成员统计、资料引用、假设与待确认项；保持`status=draft`及`ready_for_stage2=false`，交研究者与Codex讨论，不自动启动Blender。格式与限制见[候选接口](references/原型参数导出与阶段二衔接.md)。
@@ -538,7 +538,7 @@ python -m pip freeze > environment.local.txt
 | 理解JSON全为未知或解析失败 | 检查模型是否真实获得图像、输出是否完整、是否遵循模板；具体模型参数按所用环境处理 |
 | 尺度异常／没有DXF | 检查单位、比例、图层、净面域和独立复核记录；当前完整入口需要DXF记录，无DXF不能用照片补造几何 |
 | 未发现单元／没有照片 | 核对清单的`source_unit`、城市／项目／单元层级、`plan.png`及`photo_*.jpg`实际格式 |
-| 修改资料后结果没有更新 | 现行入口不覆盖完成或失败结果；重新核验观察与DXF，用新批次重算，不使用旧`--force`命令 |
+| 修改资料后结果没有更新 | 现行入口不覆盖完成或失败结果；重新核验观察与DXF，按项目归档约定保留旧结果后重算，不使用旧`--force`命令 |
 | 聚类缺文件／字段或样本不足 | 核对显式`--dataset`中的版本、来源及所选字段，至少3个合格单元；缺失默认拒绝，允许排除须显式指定 |
 | 候选导出一致性检查失败 | 聚类结果可能与成员特征不属同一轮；对照原文件与批次修正，不用手填簇心绕过校验 |
 | 中文图表方框／图例失败 | 检查Matplotlib中文字体；照片图例可设`CJK_FONT_PATH`，缺字体或overlay失败不能视为整轮成功 |

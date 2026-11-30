@@ -43,7 +43,7 @@ class PhotoAggregationTests(unittest.TestCase):
         self.assertEqual(len(result["features"]), 12)
         self.assertEqual(self.data, original)
         self.assertIsNone(self.data["height_resolution"])
-        self.assertNotIn("total_seats", result["features"])
+        self.assertNotIn("chair_count", result["features"])
         self.assertNotIn("color_1_hex", result["features"])
 
     def test_median_height_and_unrounded_derivatives(self):
@@ -140,7 +140,7 @@ class PhotoAggregationTests(unittest.TestCase):
     def test_geometry_cannot_take_photo_plan_defaults_or_invalid_values(self):
         from jsonschema.exceptions import ValidationError
         for geometry in ({"width_m": 0}, {"net_area_m2": -1}, {"width_m": True},
-                         {"width_m": "5"}, {"net_area_m2": float("inf")}, {"total_seats": 18}):
+                         {"width_m": "5"}, {"net_area_m2": float("inf")}, {"chair_count": 18}):
             with self.subTest(geometry=geometry), self.assertRaises((ValueError, ValidationError)):
                 summary.aggregate(self.data, geometry)
 

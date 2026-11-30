@@ -16,6 +16,17 @@ def unit_feature_files(root):
     return sorted([*Path(root).glob("*/*/features.json"), *Path(root).glob("*/*/*/features.json")])
 
 
+def source_unit_path(unit_dir, features_root, repo_root=ROOT):
+    root, repo_root = Path(features_root).resolve(), Path(repo_root).resolve()
+    relative = Path(unit_dir).resolve().relative_to(root)
+    # A direct city root omits the city from the relative project/unit path.
+    if root.parent == repo_root / "output" and root.name != "units":
+        require(len(relative.parts) == 2, "City output must contain project/unit directly.")
+        return Path("input") / root.name / relative
+    require(len(relative.parts) in (2, 3), "Expected [city/]project/unit output.")
+    return Path("input") / relative
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -72,7 +83,7 @@ def collect(features_root, repo_root=ROOT):
         audit = read_json(audit_path)
         meta, checks = audit["_meta"], audit["validation"]
         require(meta["case_name"] == name, f"Provenance identity mismatch: {name}")
-        source_unit = Path("input") / path.parent.relative_to(root)
+        source_unit = source_unit_path(path.parent, root, repo_root)
         require(meta["source_unit"] == source_unit.as_posix(), f"Source directory mismatch: {name}")
         require(checks["contract_passed"] is True and checks["pixel_execution_ok"] is True
                 and checks["status"] in ("completed", "completed_with_unknowns"), f"Incomplete extraction: {name}")

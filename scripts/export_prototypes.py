@@ -215,8 +215,8 @@ def build_packages(cluster_dir, features_root, repo_root, selected=None):
                             "tolerance": None})
         references = []
         for label, a in sorted(members.items()):
-            rel = a["path"].parent.relative_to(features_root)
-            input_dir = repo_root / "input" / rel
+            from aggregate_features import source_unit_path
+            input_dir = repo_root / source_unit_path(a["path"].parent, features_root, repo_root)
             refs = {"case_name": label, "features": file_ref(a["path"], repo_root),
                     "materials": [file_ref(p, repo_root) for p in sorted(input_dir.iterdir())
                                   if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".dxf")]

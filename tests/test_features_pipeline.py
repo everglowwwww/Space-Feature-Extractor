@@ -30,7 +30,7 @@ class AssemblyTests(unittest.TestCase):
         keys = set(sample) - set(photo_pixels.FIELDS) - set(photo_summary.FIELDS) - {"case_name", "space_type"}
         self.geometry = {"features":{key:sample[key] for key in keys},
                          "field_status":dict.fromkeys(keys, "computed"), "review_required":[]}
-        self.data["plan"]["seat_review"]["candidate_total"] = sample["total_seats"]
+        self.data["plan"]["seating_review"].update({k:sample[k] for k in ("chair_count", "sofa_count")})
 
     def assemble(self):
         return pipeline.assemble(self.data, self.geometry, self.photos, self.pixels)
@@ -79,18 +79,39 @@ class AssemblyTests(unittest.TestCase):
     def test_human_confirmed_type_is_preserved_without_plan_heuristics(self):
         self.data["plan"].update(image=None, purpose_source="human_confirmed")
         self.data["plan"]["space_type"].update(value="会议洽谈", evidence="Researcher confirmed meeting use")
-        self.data["plan"]["seat_review"]["candidate_total"] = None
+        review = self.data["plan"]["seating_review"]
+        review.update(chair_count=None, sofa_count=None,
+                      confirmed_partial={"chair_count":None, "sofa_count":None})
         features, audit = self.assemble()
         self.assertEqual(features["space_type"], "会议洽谈")
         self.assertEqual(audit["field_provenance"]["space_type"]["purpose_source"], "human_confirmed")
 
-    def test_seat_conflict_pauses_only_affected_fields(self):
-        self.data["plan"]["seat_review"]["candidate_total"] = 999
+    def test_furniture_conflict_pauses_only_affected_category(self):
+        for field, other in (("chair_count", "sofa_count"), ("sofa_count", "chair_count")):
+            with self.subTest(field=field):
+                old = self.data["plan"]["seating_review"][field]
+                self.data["plan"]["seating_review"][field] = 999
+                features, audit = self.assemble()
+                self.assertIsNone(features[field])
+                self.assertEqual(features[other], self.geometry["features"][other])
+                self.assertEqual(features["net_area_m2"], 40)
+                issue = next(i for i in audit["review_required"] if i["code"] == "plan_dxf_furniture_count_conflict")
+                self.assertEqual(issue["fields"], [field])
+                self.assertEqual(issue["png_candidate"], 999)
+                self.data["plan"]["seating_review"][field] = old
+
+    def test_unclassified_sofa_does_not_clear_known_chairs(self):
+        details = {"count_unit":"complete_furniture_object", "people_capacity_calculated":False}
+        self.geometry["field_provenance"] = {key:details for key in ("chair_count", "sofa_count")}
+        self.geometry["features"]["sofa_count"] = None
+        self.geometry["field_status"]["sofa_count"] = "needs_review"
+        self.data["plan"]["seating_review"].update(sofa_count=None)
         features, audit = self.assemble()
-        self.assertIsNone(features["total_seats"])
-        self.assertIsNone(features["seating_density_per_m2"])
-        self.assertEqual(features["net_area_m2"], 40)
-        self.assertIn("plan_dxf_seat_conflict", [i["code"] for i in audit["review_required"]])
+        self.assertEqual(features["chair_count"], 12)
+        self.assertIsNone(features["sofa_count"])
+        self.assertEqual(audit["field_provenance"]["chair_count"]["details"], details)
+        self.assertNotIn("total_seats", features)
+        self.assertNotIn("seating_density_per_m2", features)
 
     def test_default_height_still_derived_in_final(self):
         for photo in self.data["photos"]:
@@ -128,7 +149,7 @@ class PipelineFileTests(unittest.TestCase):
         self.geometry = self.geometry_record()
         # The fixture's repository contains source files only for hash provenance.
         for name in ("run_features.py", "aggregate_features.py", "photo_pixels.py", "photo_summary.py", "dxf_geometry.py",
-                     "llm_phase_a.py", "validate_contract.py"):
+                     "dxf_review_plot.py", "llm_phase_a.py", "validate_contract.py"):
             path = self.root / "scripts" / name; path.parent.mkdir(exist_ok=True)
             path.write_text("test fixture")
         for name in ("feature_dictionary.json", "llm_understanding.schema.json", "llm_prompt_template.md"):

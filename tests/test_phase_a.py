@@ -193,7 +193,7 @@ class PhaseATests(unittest.TestCase):
 
     def test_rejects_old_format_removed_fields_and_bad_labels(self):
         bad = [lambda d: d.update(空间绝对尺度={"ceiling_height_m": 3}),
-               lambda d: d["photos"][0]["observations"].update(total_seats=12),
+               lambda d: d["photos"][0]["observations"].update(chair_count=12),
                lambda d: d["plan"]["space_type"].update(value="通行过渡"),
                lambda d: d["photos"][0]["observations"]["openness_score"].update(value=0.6)]
         for change in bad:
@@ -243,10 +243,11 @@ class PhaseATests(unittest.TestCase):
         data["plan"]["image"] = None
         data["plan"]["space_type"].update(value=None, status="unknown")
         data["plan"]["purpose_source"] = None
-        data["plan"]["seat_review"]["candidate_total"] = None
-        with self.assertRaisesRegex(ValueError, "未提供平面图"):
+        review = data["plan"]["seating_review"]
+        review.update(chair_count=None, sofa_count=None)
+        with self.assertRaisesRegex(ValueError, "no planar|未提供平面图"):
             phase_a.validate_observations(data, self.meta, None, self.photos)
-        data["plan"]["seat_review"]["confirmed_partial"] = None
+        review["confirmed_partial"] = {"chair_count":None, "sofa_count":None}
         phase_a.validate_observations(data, self.meta, None, self.photos)
 
     def test_model_identifier_is_not_invented_or_empty(self):

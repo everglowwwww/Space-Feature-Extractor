@@ -27,7 +27,7 @@ PROMPT_TEMPLATE = SKILL_ROOT / "references" / "llm_prompt_template.md"
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 LLM_FIELDS = (
-    "case_name", "space_type", "total_seats", "ceiling_height_m", "floor_material",
+    "case_name", "space_type", "chair_count", "sofa_count", "ceiling_height_m", "floor_material",
     "wall_material", "ceiling_material", "color_scheme", "lighting_type",
     "num_visible_lights", "estimated_illuminance_lux", "openness_score", "privacy_score",
 )
@@ -243,10 +243,10 @@ def validate_observations(data, metadata, plan, photos):
     if data["plan"]["image"] != (plan.name if plan else None):
         raise ValueError("plan.image与本次平面图不一致")
     if plan is None:
-        seats = data["plan"]["seat_review"]
-        if (seats["candidate_total"] is not None or seats["confirmed_partial"] is not None
-                or seats["unresolved_objects"]):
-            raise ValueError("未提供平面图，不能填写图示座位候选、部分计数或平面对象")
+        seating = data["plan"]["seating_review"]
+        if (any(seating[k] is not None or seating["confirmed_partial"][k] is not None
+                for k in ("chair_count", "sofa_count")) or seating["unresolved_objects"]):
+            raise ValueError("未提供平面图，不能填写椅子／沙发候选、部分计数或平面对象")
     if sorted(p["image"] for p in data["photos"]) != sorted(p.name for p in photos):
         raise ValueError("photos须逐一对应全部输入照片，包含排除记录，不得缺漏或增加")
     if data["height_resolution"] is not None:

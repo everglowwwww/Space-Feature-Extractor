@@ -4,7 +4,9 @@
 
 **阅读入口**：人工了解工具读本页；让Agent执行任务读[SKILL.md](SKILL.md)；从零安装、换电脑或排错读[DEPLOYMENT.md](DEPLOYMENT.md)。
 
-**历史输出已归档（2026-11-27）**：此前全部output及13轮验证已移入[正式处理前输出归档](../历史归档/space-feature-extractor/2026-11-27_正式处理前输出归档/归档说明.md)，原文件内容不变。现行output仅留`.gitkeep`供新批次使用；下文历史样例按链接查阅，历史路径文字不作为当前执行位置。归档位于本仓库之外，单独克隆Skill不会包含这些本机样例；新素材处理不依赖它们。
+**最近更新**：[2026-11-30更新记录](CHANGELOG.md)汇总座具字段调整、城市目录、新版复核图及108个单元的本地处理情况。仓库同步代码和规范；input/output实际素材与结果按`.gitignore`保留在本地，换电脑须另行同步。
+
+**历史输出已归档（2026-11-27）**：此前全部output及13轮验证已移入[正式处理前输出归档](../历史归档/space-feature-extractor/2026-11-27_正式处理前输出归档/归档说明.md)，原文件内容不变。当时output仅留`.gitkeep`，正式输出现按城市组织；下文历史样例按链接查阅，历史路径文字不作为当前执行位置。归档位于本仓库之外，单独克隆Skill不会包含这些本机样例；新素材处理不依赖它们。
 
 ## 1. 功能与交付
 
@@ -36,23 +38,23 @@ space-feature-extractor/
 ├── SKILL.md              Agent执行步骤
 ├── DEPLOYMENT.md         完整部署、迁移与排错
 ├── requirements.txt      唯一的Python安装清单，文件内按用途分类
-├── scripts/              12个主流程与项目环境脚本
+├── scripts/              主流程、复核绘图与项目环境脚本
 ├── references/           现行字段、模板、格式和接口规范
 ├── config/               配置模板与本机配置
 ├── tests/                现行流程与保留兼容接口的回归检查
 ├── input/                人工整理的案例资料
-└── output/               新批次单元特征、汇总、聚类与候选参数
+└── output/               按城市保存单元特征及整合数据，后续按需聚类与导出
 ```
 
 本Skill内仅保留一份README。Python安装清单不变，不要求每次全量安装。12个主流程脚本、配置、Prompt模板及input／output根目录位置不变；旧工具与旧台账已归档，测试只移除对应退役实现的用例。
 
 毕业论文项目内的Python环境位于项目根`.venv/`，模型及缓存位于项目根`models/`；它们不放在本Skill目录，不上传Git。独立使用本仓库时，按部署说明准备自己的环境。
 
-输入单元使用`plan.png`、`photo_*.jpg`、`unit.dxf`，支持现有城市／项目／单元或项目／单元布局。新批次按以下结构保存；历史结果在归档中只读保留，详见[目录规范](references/输出文件与格式规范.md#2-输入目录与命名)。
+输入单元使用`plan.png`、`unit.dxf`和`photo_编号.jpg/png`，当前按城市／项目／单元组织，北京项目编号统一为BJ01至BJ18；仍兼容原项目／单元两层布局。项目整体素材、AI源文件及来源记录已于2026-11-30迁入项目级[案例原始与编辑资料](../../素材库/案例原始与编辑资料/README.md)，上海待拆分整体素材也存于该处。该素材目录不随独立Skill仓库同步。正式结果直接按城市保存，去掉日期批次和`units/`外层；历史结果在归档中只读保留，详见[目录规范](references/输出文件与格式规范.md#2-输入目录与命名)。
 
 ```text
-output/{新批次}/
-├── units/{城市}/{项目}/{单元}/
+output/{城市}/
+├── {项目}/{单元}/
 │   ├── features.json、features_provenance.json
 │   ├── process_data/
 │   │   ├── llm_understanding.json
@@ -106,9 +108,9 @@ python -m pip install numpy pandas scipy scikit-learn matplotlib jsonschema
 
 ```bash
 source scripts/project_env.sh
-U=output/新批次/units/北京/1-北京盈科中心/北京盈科中心-05
-python scripts/llm_phase_a.py --case-dir "input/北京/1-北京盈科中心/北京盈科中心-05" --name "北京-盈科中心-05" --dry-run
-python scripts/llm_phase_a.py --case-dir "input/北京/1-北京盈科中心/北京盈科中心-05" --name "北京-盈科中心-05" --import-json "output/observations.draft.json" --out "$U/process_data/llm_understanding.json"
+U=output/北京/BJ01-北京盈科中心/北京盈科中心-05
+python scripts/llm_phase_a.py --case-dir "input/北京/BJ01-北京盈科中心/北京盈科中心-05" --name "北京-盈科中心-05" --dry-run
+python scripts/llm_phase_a.py --case-dir "input/北京/BJ01-北京盈科中心/北京盈科中心-05" --name "北京-盈科中心-05" --import-json "../../.venv/cache/space-feature-extractor/observations.draft.json" --out "$U/process_data/llm_understanding.json"
 ```
 
 `--dry-run`只准备提示词；`--import-json`校验身份、全部照片及规则后另存，不读模型配置、不调用第二个模型、不覆盖旧文件。已有连接可选择辅助生成，详见部署附录。**新版可另行提取DXF，但不能进入旧阶段B**；旧编排仍阻止A/all串接。
@@ -116,9 +118,9 @@ python scripts/llm_phase_a.py --case-dir "input/北京/1-北京盈科中心/北�
 DXF按[几何复核约定](references/DXF几何提取与复核.md)先发现候选，再确认图层、净面域和家具对象；复核及几何保存到同一`process_data/`，不改写观察。历史模块验证见[2026-11-26记录](../历史归档/space-feature-extractor/2026-11-27_正式处理前输出归档/output/_validation/2026-11-26_dxf44_step2/验证说明.md)。
 
 ```bash
-python scripts/dxf_parser.py --dxf "input/北京/1-北京盈科中心/北京盈科中心-05/unit.dxf" --dry-run
+python scripts/dxf_parser.py --dxf "input/北京/BJ01-北京盈科中心/北京盈科中心-05/unit.dxf" --dry-run
 # 按review_template及同版PNG复核，保存为$U/process_data/dxf_review.json。
-python scripts/dxf_parser.py --dxf "input/北京/1-北京盈科中心/北京盈科中心-05/unit.dxf" \
+python scripts/dxf_parser.py --dxf "input/北京/BJ01-北京盈科中心/北京盈科中心-05/unit.dxf" \
   --review "$U/process_data/dxf_review.json" --out "$U/process_data/dxf_geometry.json"
 ```
 
@@ -144,13 +146,13 @@ python scripts/run_features.py --out "$U" --export-cn-csv
 
 ### 3.3 聚类与候选参数
 
-先在各单元`process_data/`准备观察和DXF记录，再按[批量执行约定](references/44项完整提取与验收.md#6-批量提取与下游衔接)填写清单。批处理支持已有准备文件的`units/`树，完成／失败结果不覆盖；聚类与候选输出须使用尚不存在的目录：
+先在各单元`process_data/`准备观察和DXF记录，再按[批量执行约定](references/44项完整提取与验收.md#6-批量提取与下游衔接)填写清单。批处理默认支持`output/{城市}/{项目}/{单元}/`准备树；历史批次使用`--layout legacy`，完成／失败结果不覆盖；聚类与候选输出须使用尚不存在的目录：
 
 ```bash
-python scripts/batch_features.py --manifest output/新批次/batch_inputs.json --out output/新批次
-python scripts/cluster_spaces.py --mode shell --dataset output/新批次/dataset/features_all.json --out output/新批次/cluster
-python scripts/export_prototypes.py --shape rectangle --cluster-dir output/新批次/cluster/shell --features-root output/新批次/units --validate-only
-python scripts/export_prototypes.py --shape rectangle --cluster-dir output/新批次/cluster/shell --features-root output/新批次/units --out output/新批次/prototypes
+python scripts/batch_features.py --manifest output/北京/batch_inputs.json --out output/北京
+python scripts/cluster_spaces.py --mode shell --dataset output/北京/dataset/features_all.json --out output/北京/cluster
+python scripts/export_prototypes.py --shape rectangle --cluster-dir output/北京/cluster/shell --features-root output/北京 --validate-only
+python scripts/export_prototypes.py --shape rectangle --cluster-dir output/北京/cluster/shell --features-root output/北京 --out output/北京/prototypes
 ```
 
 批处理串行复用一次加载的本地分割模型，不代替前置实际读图和DXF复核。已有单元结果可用`aggregate_features.py`单独汇总。聚类默认拒绝缺失所选字段；确认排除策略后加`--missing exclude`，摘要保留名单和原因。`rectangle`记录矩形简化假设；交付候选后另行确认建模方案。省略`--dataset`的聚类命令仍是历史入口，不用于新版数据。
@@ -164,6 +166,7 @@ python scripts/export_prototypes.py --shape rectangle --cluster-dir output/新�
 | 环境 | [project_env.sh](scripts/project_env.sh) | 激活项目环境，设置模型与缓存；仅当前终端生效，不安装依赖 |
 | 多模态观察 | [llm_phase_a.py](scripts/llm_phase_a.py) | 准备提示词、导入观察或可选生成；校验后保存原始观察 |
 | DXF | [dxf_parser.py](scripts/dxf_parser.py) → [dxf_geometry.py](scripts/dxf_geometry.py) | 发现／复核单位、图层、面域与对象，另存12项几何 |
+| DXF复核绘图 | [dxf_review_plot.py](scripts/dxf_review_plot.py)；[refresh_dxf_reviews.py](scripts/refresh_dxf_reviews.py) | 按最终分类着色、标号；可仅更新已完成批次的复核图及来源哈希 |
 | 照片汇总 | [photo_summary.py](scripts/photo_summary.py) | 逐图观察＋几何 → 12项子集及净高依据 |
 | 像素分析 | [photo_pixels.py](scripts/photo_pixels.py) | OpenCV＋本地Mask2Former → 18项子集及逐图统计 |
 | 单元提取 | [run_features.py](scripts/run_features.py) | 观察＋复核几何 → 最终44项、来源及图片 |

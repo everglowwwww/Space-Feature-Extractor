@@ -101,7 +101,6 @@ def _feature_errors(data, schema):
         "length_width_ratio": lambda a, b: a / b,
         "cv_compactness": lambda a, p: 4 * math.pi * a / p**2,
         "cv_rectangularity": lambda a, length, width: a / (length * width),
-        "seating_density_per_m2": lambda seats, area: seats / area,
         "volume_m3": lambda area, height: area * height,
         "height_width_ratio": lambda height, width: height / width,
     }
@@ -197,12 +196,20 @@ def _understanding_errors(data, schema):
         errors.append("space_type: human-confirmed purpose requires a selected label")
     if plan["space_type"]["value"] == "其他" and not (plan["space_type"].get("other_description") or "").strip():
         errors.append("space_type: 其他 requires the actual known purpose")
-    seats = plan["seat_review"]
-    if seats["candidate_total"] is not None:
-        if plan["image"] is None or seats["unresolved_objects"]:
-            errors.append("seat_review: candidate total requires a complete plan with no unresolved objects")
-        if seats["confirmed_partial"] is not None and seats["confirmed_partial"] > seats["candidate_total"]:
-            errors.append("seat_review: confirmed partial exceeds candidate total")
+    seating = plan["seating_review"]
+    for role in ("chair", "sofa"):
+        field = f"{role}_count"
+        total, partial = seating[field], seating["confirmed_partial"][field]
+        unresolved = any(role in item["possible_types"] for item in seating["unresolved_objects"])
+        if plan["image"] is None and (total is not None or partial is not None or seating["unresolved_objects"]):
+            errors.append(f"seating_review/{field}: no planar observations without a plan")
+        if total is not None and unresolved:
+            errors.append(f"seating_review/{field}: affected category still has unresolved objects")
+        if total is not None and partial is not None and partial > total:
+            errors.append(f"seating_review/{field}: confirmed partial exceeds candidate total")
+    object_refs = [item["object_ref"] for item in seating["unresolved_objects"]]
+    if len(object_refs) != len(set(object_refs)):
+        errors.append("seating_review: duplicate unresolved object reference")
 
     resolution = data["height_resolution"]
     if resolution is not None:

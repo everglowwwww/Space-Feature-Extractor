@@ -124,11 +124,12 @@ class FeatureContractTests(unittest.TestCase):
 
     def test_zero_seats_and_empty_lights_are_valid(self):
         data = self.features()
-        data.update(total_seats=0, seating_density_per_m2=0.0, lighting_type=[], num_visible_lights=0.0)
+        data.update(chair_count=0, sofa_count=0, lighting_type=[], num_visible_lights=0.0)
         contract.validate(data, "features")
 
     def test_invalid_types_ranges_and_legacy_sentinels(self):
-        pairs = [("total_seats", 1.5), ("total_seats", True), ("total_seats", -1),
+        pairs = [("chair_count", 1.5), ("chair_count", True), ("chair_count", -1),
+                 ("sofa_count", 1.5), ("sofa_count", True), ("sofa_count", -1),
                  ("floor_material", ""), ("lighting_type", "吊灯"), ("space_type", "通行过渡"),
                  ("space_type", None),
                  ("ceiling_height_m", None), ("ceiling_height_m", 0),
@@ -170,7 +171,7 @@ class FeatureContractTests(unittest.TestCase):
 
     def test_derived_fields_and_precision(self):
         for key in ("length_width_ratio", "cv_compactness", "cv_rectangularity",
-                    "seating_density_per_m2", "volume_m3", "height_width_ratio"):
+                    "volume_m3", "height_width_ratio"):
             for value in (None, 0.1234):
                 data = self.features()
                 data[key] = value
@@ -182,7 +183,7 @@ class FeatureContractTests(unittest.TestCase):
             contract.validate(data, "features")
 
     def test_missing_dependencies_do_not_produce_fake_derivatives(self):
-        for key in ("width_m", "net_area_m2", "total_seats"):
+        for key in ("width_m", "net_area_m2"):
             data = self.features()
             data[key] = None
             with self.subTest(key=key), self.assertRaises(ValueError):
@@ -201,7 +202,7 @@ class FeatureContractTests(unittest.TestCase):
                 contract.validate(data, "understanding")
 
     def test_photo_cannot_supply_plan_geometry_or_seats(self):
-        for key in ("net_area_m2", "total_seats", "color_1_pct"):
+        for key in ("net_area_m2", "chair_count", "sofa_count", "color_1_pct"):
             data = self.understanding()
             data["photos"][0]["observations"][key] = {"value": 12, "status": "usable", "evidence": "bad source", "limitations": ""}
             with self.subTest(key=key), self.assertRaises(ValueError):
@@ -270,20 +271,58 @@ class FeatureContractTests(unittest.TestCase):
     def test_human_confirmed_space_type_needs_a_label_not_a_plan(self):
         data = self.resolved()
         data["plan"].update(image=None, purpose_source="human_confirmed")
-        data["plan"]["seat_review"]["candidate_total"] = None
+        review = data["plan"]["seating_review"]
+        review.update(chair_count=None, sofa_count=None,
+                      confirmed_partial={"chair_count":None, "sofa_count":None})
         contract.validate(self.features(), "features", data)
         data["plan"]["space_type"].update(value=None, status="unknown")
         with self.assertRaisesRegex(ValueError, "human-confirmed purpose requires"):
             contract.validate(data, "understanding")
 
-    def test_seat_partial_is_not_a_total(self):
+    def test_binary_seating_partial_is_not_a_total(self):
         data = self.understanding()
-        seats = data["plan"]["seat_review"]
-        seats["unresolved_objects"] = [{"object_ref": "sofa_01", "reason": "Capacity unclear"}]
+        seats = data["plan"]["seating_review"]
+        seats["unresolved_objects"] = [{"object_ref": "seat_01", "possible_types":["chair","sofa"],
+                                        "reason": "Chair or non-chair seating not yet established"}]
         with self.assertRaises(ValueError):
             contract.validate(data, "understanding")
-        seats["candidate_total"] = None
+        seats["sofa_count"] = None
+        with self.assertRaises(ValueError): contract.validate(data, "understanding")
+        seats["chair_count"] = None
         contract.validate(data, "understanding")
+        self.assertEqual(seats["confirmed_partial"]["chair_count"],12)
+        seats["unresolved_objects"] = []
+        seats["chair_count"] = 12
+        seats["sofa_count"] = seats["confirmed_partial"]["sofa_count"] + 1
+        seats["confirmed_partial"]["sofa_count"] = seats["sofa_count"]
+        contract.validate(data, "understanding")
+        self.assertEqual(seats["chair_count"],12)
+        seats["confirmed_partial"]["chair_count"] = 13
+        with self.assertRaises(ValueError): contract.validate(data, "understanding")
+
+    def test_separate_bench_observation_category_is_rejected(self):
+        data = self.understanding()
+        data["plan"]["seating_review"]["unresolved_objects"] = [
+            {"object_ref":"long_01", "possible_types":["sofa","bench"],
+             "reason":"Obsolete separate category."}]
+        with self.assertRaises(ValueError): contract.validate(data, "understanding")
+
+    def test_counts_are_independent_of_area_and_of_each_other(self):
+        data = self.features()
+        data["chair_count"] = None
+        contract.validate(data, "features")
+        data["chair_count"] = 0
+        data["sofa_count"] = 100
+        contract.validate(data, "features")
+
+    def test_obsolete_capacity_fields_and_old_version_are_rejected(self):
+        for key in ("total_seats", "seating_density_per_m2"):
+            data = self.features()
+            data[key] = 10
+            with self.assertRaises(ValueError): contract.validate(data, "features")
+        data = self.understanding()
+        data["_meta"]["schema_version"] = "44-2026-11-26"
+        with self.assertRaises(ValueError): contract.validate(data, "understanding")
 
     def test_normal_height_resolution_and_pairing(self):
         data = self.resolved()

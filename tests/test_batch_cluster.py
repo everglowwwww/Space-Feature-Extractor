@@ -40,7 +40,6 @@ class DatasetTests(unittest.TestCase):
             row["net_area_m2"] *= scale ** 2
             row["volume_m3"] = row["net_area_m2"] * row["ceiling_height_m"]
             row["height_width_ratio"] = row["ceiling_height_m"] / row["width_m"]
-            row["seating_density_per_m2"] = row["total_seats"] / row["net_area_m2"]
             row["num_visible_lights"] = None
             path = self.features_root / "project" / f"unit-{i:02d}" / "features.json"
             path.parent.mkdir(parents=True)
@@ -224,6 +223,53 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(len(index["prototypes"]), 2)
         self.assertTrue(all((output / row["path"]).is_file() for row in index["prototypes"]))
 
+    def use_direct_city_output(self):
+        target = self.root / "output/北京"
+        self.features_root.rename(target)
+        self.features_root = target
+        (self.root / "input/北京").mkdir()
+        (self.root / "input/project").rename(self.root / "input/北京/project")
+        self.paths = [target / "project" / p.parent.name / p.name for p in self.paths]
+        for path in self.paths:
+            audit = read_json(path.with_name("features_provenance.json"))
+            source = Path("input/北京/project") / path.parent.name
+            material = source / "plan.png"
+            audit["_meta"].update(source_unit=source.as_posix(),
+                                  input_hashes={material.as_posix(): aggregate.digest(self.root / material)})
+            self.save(path.with_name("features_provenance.json"), audit)
+
+    def test_direct_city_output_aggregates_clusters_and_exports_materials(self):
+        self.use_direct_city_output()
+        _, data, directory = self.run_dataset_cluster()
+        self.assertEqual(data["_meta"]["features_root"], "output/北京")
+        packages = exporter.build_packages(directory, self.features_root, self.root)
+        members = [m for p in packages for m in p["references"]["members"]]
+        self.assertEqual(len(members), 4)
+        for member in members:
+            self.assertTrue(member["features"]["path"].startswith("output/北京/project/"))
+            self.assertEqual(len(member["materials"]), 1)
+            self.assertTrue(member["materials"][0]["path"].startswith("input/北京/project/"))
+
+    def test_city_identity_mismatch_is_rejected(self):
+        self.use_direct_city_output()
+        path = self.paths[0].with_name("features_provenance.json")
+        audit = read_json(path)
+        audit["_meta"]["source_unit"] = "input/深圳/project/unit-01"
+        self.save(path, audit)
+        with self.assertRaisesRegex(ValueError, "Source directory mismatch"):
+            self.collect()
+
+    def test_all_cities_direct_output_can_be_aggregated(self):
+        self.use_cross_city_layout()
+        previous = self.features_root
+        self.features_root = self.root / "output"
+        for city in ("甲市", "乙市"):
+            (previous / city).rename(self.features_root / city)
+        self.paths = [self.features_root / p.relative_to(previous) for p in self.paths]
+        data = self.collect()
+        self.assertEqual(data["_meta"]["unit_count"], 4)
+        self.assertEqual({s["source_unit"].split("/")[1] for s in data["sources"]}, {"甲市", "乙市"})
+
     def test_unique_legacy_aliases_still_export(self):
         labels = [f"{path.parent.parent.name} {path.parent.name}" for path in self.paths]
         directory = self.write_legacy_cluster(labels)
@@ -273,6 +319,38 @@ class DatasetTests(unittest.TestCase):
     def test_removed_style_fields_are_not_silently_zero_filled(self):
         with self.assertRaisesRegex(ValueError, "removed fields"):
             cluster.build_dataset_matrix(self.collect(), "style")
+
+    def test_current_furnishing_uses_independent_object_counts(self):
+        data = self.collect()
+        X, names, _, labels, excluded = cluster.build_dataset_matrix(data, "furnishing")
+        fields = cluster.MODES["furnishing"]["num_fields"]
+        self.assertIn("chair_count", fields)
+        self.assertIn("sofa_count", fields)
+        self.assertNotIn("total_seats", fields)
+        self.assertNotIn("seating_density_per_m2", fields)
+        self.assertEqual(X.shape, (4, 11))
+        self.assertEqual(X[0, fields.index("chair_count")], 12)
+        self.assertEqual(X[0, fields.index("sofa_count")], 2)
+        self.assertEqual(len(labels), 4)
+        self.assertEqual(excluded, [])
+        self.assertIn("椅子数量", names)
+        data["units"][0]["sofa_count"] = None
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            cluster.build_dataset_matrix(data, "furnishing")
+        X, _, _, labels, excluded = cluster.build_dataset_matrix(data, "furnishing", "exclude")
+        self.assertEqual(len(labels), 3)
+        self.assertEqual(excluded[0]["fields"], ["sofa_count"])
+
+    def test_legacy_matrix_retains_capacity_field_semantics(self):
+        fields = cluster.LEGACY_MODES["furnishing"]["num_fields"]
+        self.assertIn("total_seats", fields)
+        self.assertIn("seating_density_per_m2", fields)
+        row = {field:1 for field in fields}
+        row.update(total_seats=58, seating_density_per_m2=.28)
+        with patch.object(cluster, "load_features", return_value=row):
+            X, names, _, _ = cluster.build_matrix([("project", "unit")], "furnishing")
+        self.assertEqual(X[0, fields.index("total_seats")], 58)
+        self.assertIn("总座位数", names)
 
     def test_small_or_identical_samples_do_not_invent_clusters(self):
         with self.assertRaises(ValueError):
@@ -336,9 +414,81 @@ class BatchTests(unittest.TestCase):
         name = read_json(raw)["_meta"]["case_name"]
         return {"case_name": name, "status": "preflight_only" if kwargs.get("dry_run") else "completed"}
 
+    def prepare_city_manifest(self):
+        self.out = self.root / "output/北京"
+        data = read_json(self.manifest)
+        for unit in data["units"]:
+            unit["source_unit"] = unit["source_unit"].replace("input/project", "input/北京/project")
+            target = self.out / Path(*Path(unit["source_unit"]).parts[2:]) / "process_data"
+            target.mkdir(parents=True)
+            raw = target / "llm_understanding.json"
+            raw.write_text(json.dumps({"_meta": {"case_name": unit["case_name"],
+                                                  "source_unit": unit["source_unit"]}}))
+            unit["understanding"] = raw.relative_to(self.root).as_posix()
+        self.manifest = self.out / "batch_inputs.json"
+        self.manifest.write_text(json.dumps(data))
+
+    def test_default_city_batch_targets_projects_directly_and_collects_city(self):
+        self.prepare_city_manifest()
+        before = self.manifest.read_bytes()
+        with patch.object(batch, "run", side_effect=self.fake_run) as run, \
+                patch.object(batch, "LocalSegmenter") as model, \
+                patch.object(batch, "collect", return_value={"units": []}) as collect, \
+                patch.object(batch, "write_dataset") as writer:
+            result = batch.execute(self.manifest, self.out, self.root)
+        self.assertEqual(result["completed_units"], 2)
+        self.assertEqual(result["output_layout"], "city")
+        self.assertEqual(self.manifest.read_bytes(), before)
+        self.assertFalse((self.out / "units").exists())
+        self.assertFalse((self.out / "北京").exists())
+        for call in run.call_args_list:
+            self.assertIn(call.args[2], [(self.out / "project/unit-01").resolve(),
+                                         (self.out / "project/unit-02").resolve()])
+        model.assert_called_once()
+        collect.assert_called_once_with(self.out.resolve())
+        writer.assert_called_once_with({"units": []}, self.out.resolve() / "dataset")
+
+    def test_height_region_is_forwarded_to_preflight_and_execution(self):
+        self.prepare_city_manifest()
+        data = read_json(self.manifest)
+        data['units'][0]['height_selection'] = {'region': 'main', 'basis': 'Reviewed main activity zone.'}
+        self.manifest.write_text(json.dumps(data))
+        with patch.object(batch, 'run', side_effect=self.fake_run) as run, \
+                patch.object(batch, 'LocalSegmenter'), \
+                patch.object(batch, 'collect', return_value={'units': []}), \
+                patch.object(batch, 'write_dataset'):
+            result = batch.execute(self.manifest, self.out, self.root)
+        self.assertEqual(result['completed_units'], 2)
+        calls = [c for c in run.call_args_list if c.args[2].name == 'unit-01']
+        self.assertEqual(len(calls), 2)
+        self.assertEqual({c.kwargs.get('dry_run', False) for c in calls}, {True, False})
+        for c in calls:
+            self.assertEqual(c.kwargs['height_region'], 'main')
+            self.assertEqual(c.kwargs['height_basis'], 'Reviewed main activity zone.')
+        for bad in ({'region': 'main'}, {'region': 'main', 'basis': ''}, ['main'],
+                    {'region': 'main', 'basis': 'ok', 'extra': True}):
+            with self.assertRaises(ValueError):
+                batch.height_options({'height_selection': bad})
+
+    def test_city_batch_rejects_other_city_or_extra_wrapper(self):
+        self.prepare_city_manifest()
+        for out in (self.root / "output/深圳", self.root / "output/batch/北京", self.root / "output"):
+            with self.subTest(out=out), patch.object(batch, "LocalSegmenter") as model:
+                with self.assertRaisesRegex(ValueError, "City output"):
+                    batch.execute(self.manifest, out, self.root)
+                model.assert_not_called()
+
+    def test_city_batch_rejects_unlisted_units(self):
+        self.prepare_city_manifest()
+        (self.out / "project/unlisted/process_data").mkdir(parents=True)
+        with patch.object(batch, "run", side_effect=self.fake_run), patch.object(batch, "LocalSegmenter") as model:
+            with self.assertRaisesRegex(ValueError, "already contains"):
+                batch.execute(self.manifest, self.out, self.root)
+            model.assert_not_called()
+
     def test_dry_run_no_model_and_no_write(self):
         with patch.object(batch, "run", side_effect=self.fake_run), patch.object(batch, "LocalSegmenter") as model:
-            result = batch.execute(self.manifest, self.out, self.root, dry_run=True)
+            result = batch.execute(self.manifest, self.out, self.root, layout="legacy", dry_run=True)
             self.assertEqual(result["unit_count"], 2)
             model.assert_not_called()
             self.assertFalse(self.out.exists())
@@ -346,7 +496,7 @@ class BatchTests(unittest.TestCase):
     def test_batch_shares_one_model_and_writes_aggregate_once(self):
         with patch.object(batch, "run", side_effect=self.fake_run), patch.object(batch, "LocalSegmenter") as model, \
                 patch.object(batch, "collect", return_value={"units": []}), patch.object(batch, "write_dataset") as writer:
-            result = batch.execute(self.manifest, self.out, self.root)
+            result = batch.execute(self.manifest, self.out, self.root, layout="legacy")
             self.assertEqual(result["completed_units"], 2)
             model.assert_called_once()
             writer.assert_called_once()
@@ -357,7 +507,7 @@ class BatchTests(unittest.TestCase):
         self.manifest.write_text(json.dumps(value))
         with patch.object(batch, "run", side_effect=self.fake_run), patch.object(batch, "LocalSegmenter") as model:
             with self.assertRaisesRegex(ValueError, "Duplicate"):
-                batch.execute(self.manifest, self.out, self.root)
+                batch.execute(self.manifest, self.out, self.root, layout="legacy")
             model.assert_not_called()
             self.assertFalse(self.out.exists())
 
@@ -374,7 +524,7 @@ class BatchTests(unittest.TestCase):
         before = internal_manifest.read_bytes()
         with patch.object(batch, "run", side_effect=self.fake_run), patch.object(batch, "LocalSegmenter") as model, \
                 patch.object(batch, "collect", return_value={"units": []}), patch.object(batch, "write_dataset"):
-            result = batch.execute(internal_manifest, self.out, self.root)
+            result = batch.execute(internal_manifest, self.out, self.root, layout="legacy")
         self.assertEqual(result["completed_units"], 2)
         self.assertEqual(internal_manifest.read_bytes(), before)
         model.assert_called_once()
@@ -387,7 +537,7 @@ class BatchTests(unittest.TestCase):
             target.write_text("{}")
             with patch.object(batch, "run", side_effect=self.fake_run), patch.object(batch, "LocalSegmenter") as model:
                 with self.assertRaisesRegex(ValueError, "already contains"):
-                    batch.execute(self.manifest, self.out, self.root)
+                    batch.execute(self.manifest, self.out, self.root, layout="legacy")
                 model.assert_not_called()
             target.unlink()
 
@@ -398,7 +548,7 @@ class BatchTests(unittest.TestCase):
             return self.fake_run(raw, geometry, out, model_dir, **kwargs)
         with patch.object(batch, "run", side_effect=fail), patch.object(batch, "LocalSegmenter"), \
                 patch.object(batch, "write_dataset") as writer:
-            result = batch.execute(self.manifest, self.out, self.root)
+            result = batch.execute(self.manifest, self.out, self.root, layout="legacy")
             self.assertEqual(result["status"], "partial_execution")
             self.assertEqual(result["completed_units"], 1)
             writer.assert_not_called()

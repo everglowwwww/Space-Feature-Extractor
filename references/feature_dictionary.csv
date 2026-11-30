@@ -10,9 +10,9 @@ F08,cv_rectangularity,平面矩形度,number/null,无量纲,DXF+reviewed_PNG_fal
 F09,cv_convexity,平面凸度,number/null,无量纲,DXF+reviewed_PNG_fallback,Python,formula,,net_area_m2 / convex_hull_area_m2,4,凸包面积须有效且大于0；净面积扣除也会降低值，不能全部解释为外轮廓凹陷。几何未确认时null。
 F10,space_type,空间类型,string,分类,PNG+human_confirmed_purpose,多模态LLM,single_primary_label,共享工位、独立办公、会议洽谈、休闲协作、其他,,,必须输出一个主要用途，人工确认优先；有可读完整平面时，结合标注、布局及家具组织选择证据最充分的标签，不因缺少用途文字或存在其他可能而留空。歧义保留needs_review及依据，不删除标签。其他须说明实际用途，不代表未知。缺图或无法读取时只保留失败观察，不能发布用途为空的最终结果；局部照片不能改写类型。
 F11,enclosure_ratio,物理围合度,number/null,无量纲,DXF+PNG_assistance,ezdxf+Python,formula,,physical_exterior_length_m / perimeter_m,4,按已确认图层含义，实体墙与玻璃计入，重叠一次，排除内部隔断。本项目虚线表示无实体墙分隔，不计入围护长度但计入完整外周长；不区分门或开放出口，不推算门窗数量。仅未分类或冲突段待复核，不把未知段按0处理，其他有效几何可继续。
-F12,total_seats,图示座位总数,integer/null,座,DXF+PNG_assistance,ezdxf+多模态LLM+Python,confirmed_complete_objects,,,0,完整座位符号或明确标注计数；不把多条线当多座。沙发长椅容量不明时总数null，已识别部分仅作中间记录；不按长度或照片补齐，确认零座位可为0。
-F13,furniture_density,图示家具占地率,number/null,无量纲,DXF+PNG_assistance,ezdxf+Python,formula,,clipped_union_furniture_area_m2 / net_area_m2,4,桌椅沙发长椅柜体完整投影裁剪至净面域后取并集，不计墙柱，不累加外包矩形；识别明显不完整时null。
-F14,seating_density_per_m2,图示座位密度,number/null,座/m²,derived,Python,formula,,total_seats / net_area_m2,4,完整座位总数已确认且净面积有效时计算；部分座位数不计算总密度；确认零座位的密度为0。
+F12,chair_count,椅子数量,integer/null,件,DXF+PNG_assistance,ezdxf+多模态LLM+Python,reviewed_complete_object_count,,,0,按完整椅子对象计件，不估算可坐人数。座具只分椅子和沙发两类：普通椅子记chair，其他座具（含长椅、连排及U形座具）统一记sofa，不另设长椅类别。此归类仅针对座具，不将桌柜等非座具归入沙发，也不要求确认软包构造。混合椅子图层结合DXF与同版完整PNG逐件分类，不按尺寸硬阈值分类。无法判断椅子或非椅子时保留待分类，不能冒充完整总数；确认完整覆盖且该类不存在时为0，局部照片不补平面数量。
+F13,furniture_density,图示家具占地率,number/null,无量纲,DXF+PNG_assistance,ezdxf+Python,formula,,clipped_union_furniture_area_m2 / net_area_m2,4,桌、椅、沙发类座具及柜体完整投影裁剪至净面域后取并集，不计墙柱，不累加外包矩形；识别明显不完整时null。
+F14,sofa_count,沙发数量,integer/null,件,DXF+PNG_assistance,ezdxf+多模态LLM+Python,reviewed_complete_object_count,,,0,按完整沙发类座具对象计件；一整件U形或转角座具计1件，不按座垫或可坐人数拆分。座具只分椅子和沙发两类：普通椅子记chair，其他座具（含长椅、连排及U形座具）统一记sofa，不另设长椅类别。此归类仅针对座具，不将桌柜等非座具归入沙发，也不要求确认软包构造。混合椅子图层结合DXF与同版完整PNG逐件分类，不按尺寸硬阈值分类。无法判断椅子或非椅子时保留待分类，不能冒充完整总数；确认完整覆盖且该类不存在时为0，局部照片不补平面数量。
 F15,ceiling_height_m,净高估计值,number,m,photos+explicit_default_assumption,多模态LLM+Python,median_then_conditional_fallback,,,2,正常照片估计优先，同一近似等高区域有效值取中位数。仅无法正常提取或明显错误偏移时最终3.0m兜底，保留原估计、依据、适用区域、来源及原因；默认值不混入逐图中位数，不覆盖可靠估计。最终F15有值，不以Schema的default自动填充。
 F16,volume_m3,体积估计值,number/null,m³,derived,Python,formula,,net_area_m2 * ceiling_height_m,2,净面积与最终净高有效时必须计算；默认净高同样参与，中间记录标注基于默认净高计算，不额外审批；非多高度空间实测体积。
 F17,height_width_ratio,高宽比估计值,number/null,无量纲,derived,Python,formula,,ceiling_height_m / width_m,4,最终净高与宽度有效时必须计算；默认净高同样参与并保留默认来源，宽度未知或无效时null。
@@ -34,7 +34,7 @@ F32,privacy_score,私密性评分,number/null,0～1,photos,多模态LLM+Python,p
 F33,sem_shell_pct,围护结构可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,墙、天花、柱预测像素占整图有效像素比例，再取有效图均值；不含地面和门窗，不能修正物理围合。
 F34,sem_floor_pct,地面可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,地面、地毯预测像素占整图有效像素比例，再取有效图均值；不是实际地面面积，不反推净面积。
 F35,sem_window_door_pct,门窗可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,窗、门、纱门，不含窗帘与百叶帘；glass不自动解释为玻璃墙。不计算完整门窗数或窗墙比，不修正DXF。
-F36,sem_seating_pct,座椅可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,座椅类预测像素占整图有效像素比例，再取有效图均值；不是座位数，不补齐平面座位统计。
+F36,sem_seating_pct,座椅可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,座椅类预测像素占整图有效像素比例，再取有效图均值；不是座位数，不补齐平面座位统计。 模型原始标签bench等仍归入座椅像素组，不构成独立的平面家具计件类别。
 F37,sem_work_surface_pct,桌台类可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,桌台类预测像素，不限于顶面，与储物组互斥；不是物理桌面面积或家具占地率。
 F38,sem_storage_pct,储物可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,储物类预测像素占整图有效像素比例；不因嵌墙重复计入，不推断柜体数量或容量。
 F39,sem_plant_deco_pct,植物与装饰可见像素占比,number/null,%,photos,Mask2Former+Python,per_photo_mean,,,2,只统计列出的植物、花卉和装饰类别；不将剩余对象全部归为装饰，未映射类别仍留分母。

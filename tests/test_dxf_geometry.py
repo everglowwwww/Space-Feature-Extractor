@@ -48,10 +48,9 @@ class GeometryTests(unittest.TestCase):
         for name, rule in rules["layers"].items():
             role = (roles or {}).get(name, name)
             rule.update(role=role, confirmed=True, basis="Synthetic known role.",
-                        objects_confirmed=role in geo.FURNITURE,
-                        seats_per_object=1 if role == "chair" else None)
+                        objects_confirmed=role in geo.FURNITURE)
         rules["furniture_complete"] = {"confirmed": True, "basis": "All synthetic objects supplied."}
-        rules["seats_complete"] = {"confirmed": True, "basis": "All synthetic seat symbols supplied."}
+        rules["seating_complete"] = {"confirmed": True, "basis": "All synthetic seat symbols supplied."}
         interim = geo.analyze(self.path, rules)
         self.assertEqual(len(interim["boundary_candidates"]), 1)
         rules["boundary"] = {"candidate_id": interim["boundary_candidates"][0]["id"],
@@ -65,6 +64,20 @@ class GeometryTests(unittest.TestCase):
         self.assertTrue(all(v is None for v in result["features"].values()))
         self.assertFalse(result["_meta"]["units_confirmed"])
 
+    def test_ignored_details_and_points_do_not_block_seating(self):
+        self.rectangle()
+        self.rectangle(1, 1, .5, .5, 'chair')
+        self.rectangle(1.1, 1.1, .3, .3, 'detail')
+        self.msp.add_point((2, 2), dxfattribs={'layer': 'detail'})
+        r = self.review({'detail': 'ignore'})
+        result = geo.analyze(self.path, r)
+        self.assertEqual(result['features']['chair_count'], 1)
+        self.assertEqual(result['features']['sofa_count'], 0)
+        self.assertAlmostEqual(result['features']['furniture_density'], .25 / 40)
+        self.assertEqual(len(result['furniture_objects']), 1)
+        r['layers']['detail']['confirmed'] = False
+        self.assertIsNone(geo.analyze(self.path, r)['features']['chair_count'])
+
     def test_rotated_rectangle_and_metric_units(self):
         for unit, scale in ((6,1), (4,1000), (1,1/.0254), (2,1/.3048)):
             with self.subTest(unit=unit):
@@ -75,7 +88,7 @@ class GeometryTests(unittest.TestCase):
                 for key, expected in (("length_m",8), ("width_m",5), ("net_area_m2",40), ("perimeter_m",26)):
                     self.assertAlmostEqual(result[key], expected, places=8)
                 self.assertAlmostEqual(result["cv_rectangularity"], 1)
-                self.assertEqual(result["total_seats"], 0)
+                self.assertEqual(result["chair_count"], 0)
                 self.assertEqual(result["furniture_density"], 0)
 
     def test_concavity_column_and_exterior_only_perimeter(self):
@@ -172,42 +185,155 @@ class GeometryTests(unittest.TestCase):
         for i in range(3): self.rectangle(i,3,.4,.4,"chair")
         f=geo.analyze(self.path,self.review())["features"]
         self.assertAlmostEqual(f["furniture_density"],3.48/40)
-        self.assertEqual(f["total_seats"],3)
-        self.assertEqual(f["seating_density_per_m2"],3/40)
+        self.assertEqual(f["chair_count"],3)
+        self.assertEqual(f["sofa_count"],0)
 
-    def test_sofa_capacity_unknown_then_explicit_group(self):
+    def test_sofa_is_one_object_not_people_capacity(self):
         self.rectangle(); self.rectangle(1,1,.4,.4,"chair")
         sofa=self.rectangle(3,1,2,1,"sofa")
         r=self.review(); result=geo.analyze(self.path,r)
-        self.assertEqual(result["known_partial_seats"],1)
-        self.assertIsNone(result["features"]["total_seats"])
+        self.assertEqual(result["features"]["chair_count"],1)
+        self.assertEqual(result["features"]["sofa_count"],1)
+        self.assertFalse(result["seating_summary"]["people_capacity_calculated"])
+        self.assertEqual(result["field_status"]["chair_count"],"computed")
+        self.assertEqual(result["field_status"]["sofa_count"],"computed")
         self.assertIsNotNone(result["features"]["furniture_density"])
-        r["objects"]=[{"id":"sofa-1","handles":[sofa.dxf.handle],"role":"sofa","seats":3,
-                       "basis":"Three explicit cushions in complete synthetic symbol."}]
-        self.assertEqual(geo.analyze(self.path,r)["features"]["total_seats"],4)
+        r["objects"]=[{"id":"sofa-1","handles":[sofa.dxf.handle],"role":"sofa",
+                       "basis":"One complete sofa; cushion divisions are not objects."}]
+        explicit=geo.analyze(self.path,r)
+        self.assertEqual(explicit["features"]["chair_count"],1)
+        self.assertEqual(explicit["features"]["sofa_count"],1)
+        self.assertEqual(explicit["field_status"]["chair_count"],"computed")
+
+    def test_non_chair_seating_is_counted_as_sofa(self):
+        self.rectangle()
+        seat=self.rectangle(2,2,1.8,.65,"长椅")
+        seat.transform(Matrix44.z_rotate(.2))
+        result=geo.analyze(self.path,self.review({"长椅":"sofa"}))
+        self.assertEqual(result["features"]["chair_count"],0)
+        self.assertEqual(result["features"]["sofa_count"],1)
+        self.assertGreater(result["features"]["furniture_density"],0)
+        self.assertEqual(result["seating_summary"]["classification_policy"],
+                         "chair_or_non_chair_seating_as_sofa")
+
+    def test_layer_suggestions_do_not_create_a_third_seating_class(self):
+        for name in ("长椅", "bench", "沙发"):
+            self.assertEqual(geo.suggested_role(name), "sofa")
+        self.assertEqual(geo.suggested_role("椅子"), "seating")
+        self.assertNotIn("bench", geo.ROLES)
+
+    def test_separate_bench_review_category_is_rejected(self):
+        self.rectangle(); seat=self.rectangle(1,1,2,.6,"sofa"); r=self.review()
+        r["objects"]=[{"id":"seat","handles":[seat.dxf.handle],"role":"bench",
+                       "basis":"Obsolete separate category."}]
+        with self.assertRaises(ValidationError): geo.analyze(self.path,r)
+        r["objects"][0].update(role="seating", possible_types=["sofa","bench"])
+        with self.assertRaises(ValidationError): geo.analyze(self.path,r)
+
+    def u_sofa(self):
+        return self.polygon([(1,1),(1,3),(5,3),(5,1),(4.4,1),(4.4,2.4),(1.6,2.4),(1.6,1)],"sofa")
+
+    def test_u_sofa_counts_one_without_length_estimation(self):
+        self.rectangle(); sofa=self.u_sofa(); r=self.review()
+        self.assertEqual(geo.analyze(self.path,r)["features"]["sofa_count"],1)
+        r["objects"]=[{"id":"u-seat","handles":[sofa.dxf.handle],"role":"sofa",
+                       "basis":"One complete U-shaped sofa."}]
+        result=geo.analyze(self.path,r)
+        self.assertEqual(result["features"]["chair_count"],0)
+        self.assertEqual(result["features"]["sofa_count"],1)
+        self.assertFalse(result["seating_summary"]["people_capacity_calculated"])
+
+    def test_object_counts_do_not_require_area_or_metric_scale(self):
+        self.rectangle(); self.rectangle(1,1,1.8,.65,"sofa"); r=self.review()
+        for mutate in (lambda x:x.update(unit=None),lambda x:x.update(boundary=None)):
+            changed=copy.deepcopy(r); mutate(changed)
+            self.assertEqual(geo.analyze(self.path,changed)["features"]["sofa_count"],1)
+        r["seating_complete"]["confirmed"]=False
+        self.assertIsNone(geo.analyze(self.path,r)["features"]["sofa_count"])
+
+    def test_sofa_duplicates_and_outside_are_not_summed(self):
+        self.rectangle(); self.rectangle(1,1,1.8,.65,"sofa"); self.rectangle(1,1,1.8,.65,"sofa")
+        result=geo.analyze(self.path,self.review())
+        self.assertIsNone(result["features"]["sofa_count"])
+        self.assertEqual(result["features"]["chair_count"],0)
+        self.assertIn("duplicate_seating_geometry",[i["code"] for i in result["review_required"]])
+        self.msp.delete_entity(list(self.msp)[-1])
+        self.rectangle(10,1,1.8,.65,"sofa")
+        result=geo.analyze(self.path,self.review())
+        self.assertIsNone(result["features"]["sofa_count"])
+        self.assertIn("seating_outside_unit",[i["code"] for i in result["review_required"]])
+
+    def test_dimensions_alone_never_classify_mixed_seating(self):
+        self.rectangle(); self.rectangle(1,1,.5,.4,"椅子"); self.rectangle(2,1,3,.8,"椅子")
+        r=self.review({"椅子":"seating"})
+        result=geo.analyze(self.path,r)
+        self.assertIsNone(result["features"]["chair_count"])
+        self.assertIsNone(result["features"]["sofa_count"])
+        self.assertEqual(len(result["seating_summary"]["unclassified_objects"]),2)
+        self.assertIsNotNone(result["features"]["furniture_density"])
+
+    def test_unknown_chair_or_non_chair_is_resolved_to_binary_class(self):
+        self.rectangle(); chair=self.rectangle(1,1,.4,.4,"椅子")
+        long=self.rectangle(2,1,3,.8,"椅子")
+        r=self.review({"椅子":"seating"})
+        r["objects"]=[{"id":"chair","handles":[chair.dxf.handle],"role":"chair","basis":"DXF and complete PNG show a single chair."},
+                      {"id":"long","handles":[long.dxf.handle],"role":"seating",
+                       "possible_types":["chair","sofa"],"basis":"Symbol cannot yet be classified as chair or non-chair seating."}]
+        result=geo.analyze(self.path,r)
+        self.assertIsNone(result["features"]["chair_count"])
+        self.assertIsNone(result["features"]["sofa_count"])
+        self.assertEqual(result["seating_summary"]["categories"]["chair"]["confirmed_partial"],1)
+        self.assertEqual(result["seating_summary"]["categories"]["sofa"]["confirmed_partial"],0)
+        r["objects"][1].pop("possible_types")
+        r["objects"][1]["role"]="sofa"
+        result=geo.analyze(self.path,r)
+        self.assertEqual(result["features"]["chair_count"],1)
+        self.assertEqual(result["features"]["sofa_count"],1)
+
+    def test_non_seating_furniture_is_not_a_sofa(self):
+        self.rectangle(); self.rectangle(1,1,2,1,"table"); self.rectangle(4,1,1,1,"cabinet")
+        result=geo.analyze(self.path,self.review())
+        self.assertEqual(result["features"]["chair_count"],0)
+        self.assertEqual(result["features"]["sofa_count"],0)
+        self.assertGreater(result["features"]["furniture_density"],0)
+
+    def test_coincident_different_classes_require_review_of_both(self):
+        self.rectangle(); self.rectangle(1,1,.4,.4,"chair"); self.rectangle(1,1,.4,.4,"sofa")
+        f=geo.analyze(self.path,self.review())["features"]
+        self.assertIsNone(f["chair_count"])
+        self.assertIsNone(f["sofa_count"])
+
+    def test_old_capacity_payload_is_rejected_not_silently_converted(self):
+        self.rectangle(); r=self.review()
+        r["seats_complete"]={"confirmed":True,"basis":"Obsolete capacity semantics."}
+        with self.assertRaises(ValidationError): geo.analyze(self.path,r)
+
+    def test_old_seat_policy_cannot_silently_change(self):
+        self.rectangle(); r=self.review(); r["schema_version"]="dxf-44-2"
+        with self.assertRaises(ValidationError): geo.analyze(self.path,r)
 
     def test_duplicate_seats_need_grouping(self):
         self.rectangle(); a=self.rectangle(1,1,.4,.4,"chair"); b=self.rectangle(1,1,.4,.4,"chair")
-        r=self.review(); self.assertIsNone(geo.analyze(self.path,r)["features"]["total_seats"])
+        r=self.review(); self.assertIsNone(geo.analyze(self.path,r)["features"]["chair_count"])
         r["objects"]=[{"id":"one-chair","handles":[a.dxf.handle,b.dxf.handle],
-                       "role":"chair","seats":1,"basis":"Duplicate traces of one symbol."}]
-        self.assertEqual(geo.analyze(self.path,r)["features"]["total_seats"],1)
+                       "role":"chair","basis":"Duplicate traces of one symbol."}]
+        self.assertEqual(geo.analyze(self.path,r)["features"]["chair_count"],1)
 
     def test_lines_group_to_one_chair_not_four(self):
         self.rectangle(); refs=[]
         for a,b in (((1,1),(2,1)),((2,1),(2,2)),((2,2),(1,2)),((1,2),(1,1))):
             refs.append(self.msp.add_line(a,b,dxfattribs={"layer":"chair"}).dxf.handle)
-        r=self.review(); r["layers"]["chair"].update(objects_confirmed=False,seats_per_object=None)
-        self.assertIsNone(geo.analyze(self.path,r)["features"]["total_seats"])
-        r["objects"]=[{"id":"chair-1","handles":refs,"role":"chair","seats":1,"basis":"One symbol."}]
+        r=self.review(); r["layers"]["chair"].update(objects_confirmed=False)
+        self.assertIsNone(geo.analyze(self.path,r)["features"]["chair_count"])
+        r["objects"]=[{"id":"chair-1","handles":refs,"role":"chair","basis":"One symbol."}]
         f=geo.analyze(self.path,r)["features"]
-        self.assertEqual(f["total_seats"],1); self.assertEqual(f["furniture_density"],1/40)
+        self.assertEqual(f["chair_count"],1); self.assertEqual(f["furniture_density"],1/40)
 
     def test_unsupported_furniture_does_not_block_net_area(self):
         self.rectangle(); self.msp.add_text("symbol",dxfattribs={"layer":"chair"})
         f=geo.analyze(self.path,self.review())["features"]
         self.assertEqual(f["net_area_m2"],40)
-        self.assertIsNone(f["total_seats"]); self.assertIsNone(f["furniture_density"])
+        self.assertIsNone(f["chair_count"]); self.assertIsNone(f["furniture_density"])
 
     def test_circular_and_bulged_footprints(self):
         self.rectangle(); self.msp.add_circle((2,2),1,dxfattribs={"layer":"table"})
@@ -221,26 +347,26 @@ class GeometryTests(unittest.TestCase):
         parent=self.doc.blocks.new("parent"); parent.add_blockref("child",(0,0))
         self.msp.add_blockref("parent",(2,2),dxfattribs={"layer":"chair","rotation":30,"xscale":2,"yscale":2})
         f=geo.analyze(self.path,self.review())["features"]
-        self.assertEqual(f["total_seats"],1)
+        self.assertEqual(f["chair_count"],1)
         self.assertAlmostEqual(f["furniture_density"],.64/40)
 
     def test_multi_insert_not_one_seat(self):
         self.rectangle(); block=self.doc.blocks.new("seat")
         self.rectangle(0,0,.4,.4,"0",layout=block)
         self.msp.add_blockref("seat",(1,1),dxfattribs={"layer":"chair","column_count":2,"column_spacing":1})
-        r=self.review(); self.assertIsNone(geo.analyze(self.path,r)["features"]["total_seats"])
+        r=self.review(); self.assertIsNone(geo.analyze(self.path,r)["features"]["chair_count"])
 
     def test_unknown_unit_blocks_geometry_not_reviewed_seats(self):
         self.rectangle(); self.rectangle(1,1,.4,.4,"chair")
         r=self.review(); r["unit"]=None
         f=geo.analyze(self.path,r)["features"]
-        self.assertIsNone(f["length_m"]); self.assertEqual(f["total_seats"],1)
+        self.assertIsNone(f["length_m"]); self.assertEqual(f["chair_count"],1)
 
     def test_seat_outside_selected_unit_requires_review(self):
         self.rectangle(); self.rectangle(10,1,.4,.4,"chair")
         result=geo.analyze(self.path,self.review())
-        self.assertIsNone(result["features"]["total_seats"])
-        self.assertIn("seat_outside_unit",[i["code"] for i in result["review_required"]])
+        self.assertIsNone(result["features"]["chair_count"])
+        self.assertIn("seating_outside_unit",[i["code"] for i in result["review_required"]])
 
     def test_internal_wall_line_requires_fixed_area_review(self):
         self.rectangle()
@@ -317,7 +443,7 @@ class GeometryTests(unittest.TestCase):
 
     def test_duplicate_group_handles_rejected(self):
         self.rectangle(); chair=self.rectangle(1,1,.4,.4,"chair"); r=self.review()
-        item={"id":"1","handles":[chair.dxf.handle],"role":"chair","seats":1,"basis":"test"}
+        item={"id":"1","handles":[chair.dxf.handle],"role":"chair","basis":"test"}
         r["objects"]=[item,dict(item,id="2")]
         with self.assertRaises(ValueError): geo.analyze(self.path,r)
 

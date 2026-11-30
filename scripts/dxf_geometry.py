@@ -25,16 +25,17 @@ from shapely.ops import polygonize, snap, unary_union
 from validate_contract import load_contracts, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "dxf-44-2"
-ALGORITHM_VERSION = "dxf-topology-2026-11-27"
+VERSION = "dxf-44-5"
+ALGORITHM_VERSION = "dxf-seating-binary-2026-11-30-ignore-fix"
 NUMERICAL_TOLERANCE_M = 1e-9
 FIELDS = (
     "length_m", "width_m", "net_area_m2", "perimeter_m", "length_width_ratio",
     "cv_compactness", "cv_rectangularity", "cv_convexity", "enclosure_ratio",
-    "total_seats", "furniture_density", "seating_density_per_m2",
+    "chair_count", "furniture_density", "sofa_count",
 )
-FURNITURE = {"table", "chair", "sofa", "bench", "cabinet"}
-SEATING = {"chair", "sofa", "bench"}
+FURNITURE = {"table", "chair", "sofa", "seating", "cabinet"}
+SEATING = {"chair", "sofa", "seating"}
+COUNT_FIELDS = {"chair": "chair_count", "sofa": "sofa_count"}
 BOUNDARY = {"wall", "glass", "virtual", "open_boundary", "boundary"}
 SOLIDS = {"wall", "glass", "column", "fixed"}
 ROLES = sorted(FURNITURE | BOUNDARY | SOLIDS | {"unknown", "ignore"})
@@ -47,13 +48,11 @@ def obj(properties):
 
 TEXT = {"type": "string", "minLength": 1, "pattern": r"\S"}
 BOOL = {"type": "boolean"}
-SEATS = {"type": ["integer", "null"], "minimum": 0}
 CONFIRMATION = obj({"confirmed": BOOL, "basis": {"type": "string"}})
 LAYER_SCHEMA = obj({
     "role": {"enum": ROLES},
     "confirmed": BOOL,
     "objects_confirmed": BOOL,
-    "seats_per_object": SEATS,
     "basis": {"type": "string"},
 })
 REVIEW_SCHEMA = obj({
@@ -69,11 +68,10 @@ REVIEW_SCHEMA = obj({
         "id": TEXT,
         "handles": {"type": "array", "minItems": 1, "uniqueItems": True, "items": TEXT},
         "role": {"enum": sorted(FURNITURE | {"ignore"})},
-        "seats": SEATS,
         "basis": TEXT,
     })},
     "furniture_complete": CONFIRMATION,
-    "seats_complete": CONFIRMATION,
+    "seating_complete": CONFIRMATION,
 })
 # Optional for drawings that mix exterior walls and fixed interior partitions
 # on one layer. Each override refers to one complete top-level entity.
@@ -86,12 +84,15 @@ REVIEW_SCHEMA["properties"]["boundary_bands"] = {
         "handles": {"type": "array", "minItems": 1, "uniqueItems": True, "items": TEXT},
         "basis": TEXT,
     })}
+REVIEW_SCHEMA["properties"]["objects"]["items"]["properties"]["possible_types"] = {
+    "type": "array", "minItems": 2, "uniqueItems": True,
+    "items": {"enum": ["chair", "sofa"]}}
 
 
 def suggested_role(name):
     for word, role in (("玻璃", "glass"), ("虚", "virtual"), ("墙", "wall"),
-                       ("柱", "column"), ("沙发", "sofa"), ("长椅", "bench"),
-                       ("椅", "chair"), ("桌", "table"), ("柜", "cabinet")):
+                       ("柱", "column"), ("沙发", "sofa"), ("长椅", "sofa"), ("bench", "sofa"),
+                       ("椅", "seating"), ("桌", "table"), ("柜", "cabinet")):
         if word in name:
             return role
     return "unknown"
@@ -104,14 +105,14 @@ def review_template(digest, layer_names):
         "unit": None,
         "curve_tolerance_m": 0.001,
         "layers": {name: {"role": suggested_role(name), "confirmed": False,
-                          "objects_confirmed": False, "seats_per_object": None, "basis": ""}
+                          "objects_confirmed": False, "basis": ""}
                    for name in sorted(layer_names)},
         "boundary": None,
         "objects": [],
         "role_overrides": {},
         "boundary_bands": [],
         "furniture_complete": {"confirmed": False, "basis": ""},
-        "seats_complete": {"confirmed": False, "basis": ""},
+        "seating_complete": {"confirmed": False, "basis": ""},
     }
 
 
@@ -139,20 +140,17 @@ def validate_review(review, digest, layer_names, handles):
             raise ValueError(f"Layer {name}: confirmed mapping requires a known role and basis.")
         if rule["objects_confirmed"] and not (rule["confirmed"] and rule["role"] in FURNITURE):
             raise ValueError(f"Layer {name}: object confirmation requires a confirmed furniture role.")
-        if rule["seats_per_object"] is not None and not (
-                rule["objects_confirmed"] and rule["role"] in SEATING):
-            raise ValueError(f"Layer {name}: seats require confirmed complete seating objects.")
     seen, ids = set(), set()
     for item in review["objects"]:
         if item["id"] in ids or seen.intersection(item["handles"]):
             raise ValueError("Duplicate object id or reused handle in object groups.")
         if not set(item["handles"]) <= set(handles):
             raise ValueError("Object group contains a missing top-level handle.")
-        if item["seats"] is not None and item["role"] not in SEATING:
-            raise ValueError("Only seating objects may specify seats.")
+        if "possible_types" in item and item["role"] != "seating":
+            raise ValueError("Only unclassified seating may specify possible_types.")
         ids.add(item["id"])
         seen.update(item["handles"])
-    for key in ("furniture_complete", "seats_complete"):
+    for key in ("furniture_complete", "seating_complete"):
         if review[key]["confirmed"] and not review[key]["basis"].strip():
             raise ValueError(f"{key}: confirmation requires a basis.")
 
@@ -344,7 +342,7 @@ def analyze(dxf_path, review=None):
                        "references": refs or []})
 
     if not confirmed_units:
-        issue("unit_unconfirmed", [k for k in FIELDS if k != "total_seats"],
+        issue("unit_unconfirmed", [k for k in FIELDS if k not in COUNT_FIELDS.values()],
               "Confirm drawing units before computing metric geometry; header units alone are not review.")
     unknown_layers = [name for name, rule in rules["layers"].items() if not rule["confirmed"]]
     if unknown_layers:
@@ -358,8 +356,9 @@ def analyze(dxf_path, review=None):
                                      "geometry": mapping(g)} for layer, g in paths]})
         if handle in failures:
             role = entity_rule(rules, handle, entity.dxf.layer)["role"]
-            affected = (["furniture_density", "total_seats", "seating_density_per_m2"]
-                        if role in SEATING else ["furniture_density"] if role in FURNITURE else list(FIELDS))
+            affected = (["furniture_density"] + [COUNT_FIELDS[r] for r in COUNT_FIELDS
+                         if role == r or role == "seating"]
+                        if role in FURNITURE else list(FIELDS))
             if role != "ignore":
                 issue("entity_unresolved", affected, failures[handle], [handle])
         for layer, geometry in paths:
@@ -433,10 +432,10 @@ def analyze(dxf_path, review=None):
                                 cv_convexity=area / chosen.convex_hull.area)
             else:
                 issue("net_area_unconfirmed", ["net_area_m2", "cv_compactness", "cv_rectangularity", "cv_convexity",
-                                               "furniture_density", "seating_density_per_m2"],
+                                               "furniture_density"],
                       "Confirm all fixed exclusions and unresolved geometry; no bounding-box fallback.")
     else:
-        issue("boundary_unconfirmed", [k for k in FIELDS if k != "total_seats"],
+        issue("boundary_unconfirmed", [k for k in FIELDS if k not in COUNT_FIELDS.values()],
               "Select the actual unit boundary; do not auto-select the largest polygon.", list(candidates))
 
     enclosure = {"physical_length_m": None, "open_length_m": None, "unknown_boundary": None}
@@ -463,7 +462,7 @@ def analyze(dxf_path, review=None):
                for h in group["handles"]
                for layer in {handles[h].dxf.layer} | {name for name, _ in raw_paths[h]}):
             raise ValueError("Furniture overrides cannot consume boundary/fixed geometry.")
-        groups.append((group["id"], group["handles"], group["role"], group["seats"], True, paths))
+        groups.append((group["id"], group["handles"], group["role"], True, paths))
         used.update(group["handles"])
     for handle, entity in handles.items():
         if handle in used:
@@ -472,67 +471,77 @@ def analyze(dxf_path, review=None):
         names = {layer for layer, _ in paths} | {entity.dxf.layer}
         applicable = [entity_rule(rules, handle, name) for name in names]
         roles = {r["role"] for r in applicable if r["role"] != "ignore"}
+        if not roles:
+            # Explicitly ignored detail/annotation entities are not unknown
+            # furniture. Unconfirmed layers remain guarded by unknown_layers.
+            continue
         role = next(iter(roles)) if len(roles) == 1 else "unknown"
         if role in FURNITURE or role == "unknown":
             object_ok = all(r["objects_confirmed"] for r in applicable)
-            capacities = {r["seats_per_object"] for r in applicable}
-            seats = next(iter(capacities)) if len(capacities) == 1 else None
             # An array is many instances, never silently one seat symbol.
             if entity.dxftype() == "INSERT" and entity.mcount > 1:
                 object_ok = False
-            groups.append((handle, [handle], role, seats, object_ok, paths))
+            groups.append((handle, [handle], role, object_ok, paths))
 
     objects, footprint_polys = [], []
+    object_reviews = {item["id"]: item for item in rules["objects"]}
     furniture_ok = not unknown_layers
-    seats_ok = not unknown_layers
-    known_seats = 0
-    seat_geometries = set()
-    for object_id, refs, role, seats, confirmed, paths in groups:
+    count_ok = {role: not unknown_layers for role in COUNT_FIELDS}
+    known_counts = dict.fromkeys(COUNT_FIELDS, 0)
+    seating_geometries = {}
+    for object_id, refs, role, confirmed, paths in groups:
         if role == "ignore":
             continue
         valid = bool(paths) and not any(h in failures for h in refs)
         footprint = _footprint(paths) if valid else None
         if role == "unknown" or not confirmed or footprint is None:
             furniture_ok = False
-        # Explicit symbol/annotation capacity remains independent of area/scale.
-        seat_confirmed = confirmed and valid and role in SEATING and seats is not None
-        if seat_confirmed and chosen is not None and footprint is not None:
+        possible = (object_reviews.get(object_id, {}).get("possible_types", ["chair", "sofa"])
+                    if role == "seating" else [role] if role in SEATING else list(COUNT_FIELDS) if role == "unknown" else [])
+        affected_roles = set(possible) & set(COUNT_FIELDS)
+        countable = confirmed and valid and footprint is not None
+        if any(handles[h].dxftype() == "INSERT" and handles[h].mcount > 1 for h in refs):
+            countable = False
+        if countable and role in SEATING and chosen is not None:
             if footprint.difference(chosen).area > max(1e-10, footprint.area * 1e-10):
-                seat_confirmed = False
-                issue("seat_outside_unit", ["total_seats", "seating_density_per_m2"],
+                countable = False
+                issue("seating_outside_unit", [COUNT_FIELDS[r] for r in sorted(affected_roles)],
                       "A seating footprint lies outside/crosses the selected net unit; review its scope.", refs)
-        if seat_confirmed and footprint is not None:
+        if countable and role in SEATING:
             fingerprint = footprint.normalize().wkb
-            if fingerprint in seat_geometries:
-                seat_confirmed = False
-                issue("duplicate_seat_geometry", ["total_seats", "seating_density_per_m2"],
+            if fingerprint in seating_geometries:
+                countable = False
+                for prior_role in seating_geometries[fingerprint]:
+                    count_ok[prior_role] = False
+                issue("duplicate_seating_geometry", [COUNT_FIELDS[r] for r in sorted(affected_roles | seating_geometries[fingerprint])],
                       "Coincident seating symbols need explicit object grouping, not double counting.", refs)
-            seat_geometries.add(fingerprint)
-        if role in SEATING:
-            if seat_confirmed:
-                known_seats += seats
-            else:
-                seats_ok = False
-        elif role == "unknown":
-            seats_ok = False
+            seating_geometries.setdefault(fingerprint, set()).update(affected_roles)
+        if role in COUNT_FIELDS and countable:
+            known_counts[role] += 1
+        if role in {"seating", "unknown"} or not countable:
+            for candidate in affected_roles:
+                count_ok[candidate] = False
         if confirmed and footprint is not None and role in FURNITURE:
             footprint_polys.append(footprint)
         objects.append({"id": object_id, "handles": refs, "role": role,
-                        "object_confirmed": confirmed, "seats": seats if seat_confirmed else None,
+                        "object_confirmed": confirmed, "classification_confirmed": confirmed and role not in {"seating", "unknown"},
+                        "possible_types": possible,
+                        "counted_as": role if role in COUNT_FIELDS and countable else None,
+                        "basis": object_reviews.get(object_id, {}).get("basis") or
+                                 entity_rule(rules, refs[0], handles[refs[0]].dxf.layer)["basis"],
                         "footprint": mapping(footprint) if footprint is not None else None})
     # Unsupported geometry on a furniture layer cannot disappear from totals.
     for handle in failures:
         role = entity_rule(rules, handle, handles[handle].dxf.layer)["role"]
         if role in FURNITURE or role == "unknown":
             furniture_ok = False
-        if role in SEATING or role == "unknown":
-            seats_ok = False
-    if rules["seats_complete"]["confirmed"] and seats_ok:
-        features["total_seats"] = known_seats
-    else:
-        issue("seats_incomplete", ["total_seats", "seating_density_per_m2"],
-              "Known partial seats are not a total; confirm symbol grouping and all sofa/bench capacities.",
-              [o["id"] for o in objects if o["role"] in SEATING and o["seats"] is None])
+    for role, field in COUNT_FIELDS.items():
+        if rules["seating_complete"]["confirmed"] and count_ok[role]:
+            features[field] = known_counts[role]
+        else:
+            issue("seating_class_incomplete", [field],
+                  "Confirm complete seating coverage and classify all objects that could belong to this category; no length-to-people conversion.",
+                  [o["id"] for o in objects if role in o["possible_types"] and o["counted_as"] != role])
     area = features["net_area_m2"]
     footprint_area = None
     if area is not None and furniture_ok and rules["furniture_complete"]["confirmed"]:
@@ -541,8 +550,6 @@ def analyze(dxf_path, review=None):
     else:
         issue("footprints_incomplete", ["furniture_density"],
               "Need complete object footprints and reviewed net area; do not sum bounding boxes.")
-    if area is not None and features["total_seats"] is not None:
-        features["seating_density_per_m2"] = features["total_seats"] / area
 
     numerical_adjustments = []
     # A few floating-point ulps may exceed 1 for a mathematically exact ratio.
@@ -555,6 +562,14 @@ def analyze(dxf_path, review=None):
     schemas, _ = load_contracts()
     for key, value in features.items():
         Draft202012Validator(schemas["features"]["properties"][key]).validate(value)
+    field_status = {key: "computed" if value is not None else "needs_review" for key, value in features.items()}
+    seating_summary = {"count_unit": "complete_furniture_object", "people_capacity_calculated": False,
+                       "classification_policy": "chair_or_non_chair_seating_as_sofa",
+                       "coverage_confirmed": rules["seating_complete"]["confirmed"],
+                       "categories": {role: {"confirmed_partial": known_counts[role],
+                                             "complete": features[field] is not None}
+                                      for role, field in COUNT_FIELDS.items()},
+                       "unclassified_objects": [o for o in objects if o["role"] == "seating"]}
     result = {
         "_meta": {"schema_version": VERSION, "algorithm_version": ALGORITHM_VERSION,
                   "feature_version": schemas["features"]["version"],
@@ -570,7 +585,9 @@ def analyze(dxf_path, review=None):
                                        "adjustments": topology_adjustments},
                   "measurement_accuracy": "drawing_scale_not_site_measurement"},
         "features": features,
-        "field_status": {key: "computed" if value is not None else "needs_review" for key, value in features.items()},
+        "field_status": field_status,
+        "field_provenance": {field: dict(seating_summary, category=role)
+                             for role, field in COUNT_FIELDS.items()},
         "review": review,
         "review_template": draft,
         "layer_counts": {name: dict(Counter(e.dxftype() for e in entities if e.dxf.layer == name))
@@ -585,7 +602,7 @@ def analyze(dxf_path, review=None):
         "exterior_boundary": mapping(exterior) if exterior is not None else None,
         "enclosure": enclosure,
         "furniture_objects": objects,
-        "known_partial_seats": known_seats,
+        "seating_summary": seating_summary,
         "furniture_union_area_m2": footprint_area,
         "review_required": issues,
     }
@@ -612,50 +629,9 @@ def save_result(result, out):
 
 
 def preview_bytes(result):
-    """Diagnostic plot only: no PNG-based inference or photo geometry fusion."""
-    from matplotlib.figure import Figure
-    from matplotlib.backends.backend_agg import FigureCanvasAgg
-    figure = Figure(figsize=(7, 9), layout="constrained")
-    FigureCanvasAgg(figure)
-    ax = figure.subplots()
-    rules = result["review"] or result["review_template"]
-    colors = {"wall": "#333333", "glass": "#117CA3", "virtual": "#AE6500",
-              "open_boundary": "#AE6500"}
-
-    def draw(g, **kwargs):
-        if g.is_empty:
-            return
-        if g.geom_type == "Polygon":
-            draw(g.boundary, **kwargs)
-        elif g.geom_type in {"LineString", "LinearRing"}:
-            x, y = g.xy
-            ax.plot(x, y, **kwargs)
-        else:
-            for part in getattr(g, "geoms", []):
-                draw(part, **kwargs)
-
-    for entity in result["entities"]:
-        for part in entity["parts"]:
-            role = part["role"]
-            draw(shape(part["geometry"]), color=colors.get(role, "#929292"),
-                 linewidth=1, linestyle="--" if role in {"virtual", "open_boundary"} else "-")
-    for candidate in result["boundary_candidates"]:
-        g = shape(candidate["geometry"])
-        draw(g, color="#128348", linewidth=1.3)
-        p = g.representative_point()
-        ax.annotate(candidate["id"], (p.x, p.y), fontsize=7, ha="center",
-                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": .85})
-    unknown = result["enclosure"]["unknown_boundary"]
-    if unknown is not None:
-        draw(shape(unknown), color="#C63138", linewidth=2, linestyle=":")
-    ax.set_aspect("equal", adjustable="box")
-    ax.margins(.05)
-    ax.set_title("DXF review: green=candidate; red=unresolved enclosure", fontsize=10)
-    ax.set_xlabel(result["_meta"]["geometry_coordinate_unit"])
-    ax.set_ylabel(result["_meta"]["geometry_coordinate_unit"])
-    data = io.BytesIO()
-    figure.savefig(data, format="png", dpi=160)
-    return data.getvalue()
+    """Render object classes and identifiers from the saved review only."""
+    from dxf_review_plot import render
+    return render(result)
 
 
 def main(argv=None):
