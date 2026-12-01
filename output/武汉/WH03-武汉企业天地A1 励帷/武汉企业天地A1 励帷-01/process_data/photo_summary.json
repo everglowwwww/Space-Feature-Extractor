@@ -1,0 +1,323 @@
+{
+  "_meta": {
+    "schema_version": "photo-44-2",
+    "feature_version": "44-2026-11-30",
+    "rule_revision": "2026-11-30-seating-binary-counts",
+    "case_name": "武汉-企业天地A1 励帷-01",
+    "source_unit": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01",
+    "is_example": false,
+    "scope": "photo_observations_and_height_derivatives_only",
+    "inputs": {
+      "understanding": {
+        "path": "output/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/process_data/llm_understanding.json",
+        "sha256": "a7a61fe7b981f9e560419231122c5f584c0de06b79a14243c621f702fc239129"
+      },
+      "images": {
+        "plan.png": {
+          "path": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/plan.png",
+          "sha256": "2d57f25c025d07795379a615e7b13b501a0fb48d0b887f33c7ecc213f1055da9"
+        },
+        "photo_01.png": {
+          "path": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/photo_01.png",
+          "sha256": "894bbd683688dde81c948ccd5fef7f5d1fe41ef6c1717f0ce79d9f2e3493cdda"
+        },
+        "photo_02.png": {
+          "path": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/photo_02.png",
+          "sha256": "dfc24f5b0689791734aba4382ad7604f1d17da38b7571c4a19799d98b570a7a5"
+        },
+        "photo_03.png": {
+          "path": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/photo_03.png",
+          "sha256": "fe167bedfd924ce1f24126055f85b3b0aa5393623cd6a46bd30d5eea689bad9e"
+        },
+        "photo_04.png": {
+          "path": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/photo_04.png",
+          "sha256": "09a6e6e52a8934ba9bc709ecab285148773b7591fd3430b08d138f0d3b9572e7"
+        }
+      },
+      "geometry": {
+        "record": {
+          "path": "output/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/process_data/dxf_geometry.json",
+          "sha256": "a53bcefa40f1a4458b1268beaf9facaf3cce22922f3d5d3f87088b002bdde5a1"
+        },
+        "source_dxf": {
+          "path": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/unit.dxf",
+          "sha256": "afcc84e6eb0e92489c80a4d38b3ba4a1139c0ca76908b45c588f67ead2409ee1"
+        },
+        "schema_version": "dxf-44-5"
+      },
+      "binding_note": "当前文件哈希快照；阶段A记录未含生成时图像哈希，不据此证明历史观察与当前图像版本一致。"
+    }
+  },
+  "features": {
+    "ceiling_height_m": 3.0,
+    "volume_m3": 250.14000000000007,
+    "height_width_ratio": 0.320855614973262,
+    "floor_material": "地毯",
+    "wall_material": "涂饰墙面+玻璃",
+    "ceiling_material": "涂饰表面+金属质感",
+    "color_scheme": "冷暖混合",
+    "lighting_type": [
+      "筒灯",
+      "灯带",
+      "台灯"
+    ],
+    "num_visible_lights": null,
+    "estimated_illuminance_lux": 350.0,
+    "openness_score": 0.5625,
+    "privacy_score": 0.375
+  },
+  "field_status": {
+    "ceiling_height_m": "aggregated",
+    "volume_m3": "derived",
+    "height_width_ratio": "derived",
+    "floor_material": "aggregated",
+    "wall_material": "aggregated",
+    "ceiling_material": "aggregated",
+    "color_scheme": "aggregated",
+    "lighting_type": "aggregated",
+    "num_visible_lights": "needs_review",
+    "estimated_illuminance_lux": "subjective_estimate",
+    "openness_score": "aggregated",
+    "privacy_score": "aggregated"
+  },
+  "field_provenance": {
+    "floor_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "excluded": []
+    },
+    "wall_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "excluded": []
+    },
+    "ceiling_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "excluded": []
+    },
+    "lighting_type": {
+      "method": "ordered_union",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "excluded": []
+    },
+    "num_visible_lights": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 0,
+      "image_inputs": [],
+      "excluded": [
+        {
+          "image": "photo_01.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；灰毯与蓝色局部毯，深色皮沙发，白灰条格栅天花与边缘灯带；前部吧区抬高，窗光和筒灯，开放主厅有柜体部分遮挡。"
+        },
+        {
+          "image": "photo_02.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；橙椅黑沙发和高书架，灰毯格栅顶；右侧书架遮挡明显，吧区日光与筒灯均匀照明。"
+        },
+        {
+          "image": "photo_03.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；灰毯主厅、皮沙发和对面接待台，白灰格栅顶加周边灯带，玻璃门可作假设参照；柜墙形成部分遮蔽。"
+        },
+        {
+          "image": "photo_04.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；抬高的靠窗吧座，蓝色涂饰顶墙，橙色高椅和台灯；窗光强，局部净高比主厅低，按吧台假设高度估计。"
+        }
+      ]
+    },
+    "openness_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "excluded": []
+    },
+    "privacy_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "excluded": []
+    },
+    "estimated_illuminance_lux": {
+      "method": "per_photo_median",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "excluded": [],
+      "source_type": "llm_subjective_estimate",
+      "measurement_verified": false,
+      "scope": "visible_activity_surfaces_only",
+      "observations": [
+        {
+          "image": "photo_01.png",
+          "observation": {
+            "value": 350,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；灰毯与蓝色局部毯，深色皮沙发，白灰条格栅天花与边缘灯带；前部吧区抬高，窗光和筒灯，开放主厅有柜体部分遮挡。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_02.png",
+          "observation": {
+            "value": 350,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；橙椅黑沙发和高书架，灰毯格栅顶；右侧书架遮挡明显，吧区日光与筒灯均匀照明。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_03.png",
+          "observation": {
+            "value": 350,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；灰毯主厅、皮沙发和对面接待台，白灰格栅顶加周边灯带，玻璃门可作假设参照；柜墙形成部分遮蔽。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_04.png",
+          "observation": {
+            "value": 500,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；抬高的靠窗吧座，蓝色涂饰顶墙，橙色高椅和台灯；窗光强，局部净高比主厅低，按吧台假设高度估计。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        }
+      ],
+      "note": "主观照度粗估的照片中位数，非实测、未经光度校准，不代表全空间平均照度。"
+    },
+    "color_scheme": {
+      "method": "collection_assessment",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "status": "usable",
+      "computed_colors_ref": null
+    },
+    "ceiling_height_m": {
+      "method": "median_then_conditional_fallback",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": [
+        {
+          "image": "photo_04.png",
+          "status": "usable",
+          "reason": "不同高度区域：bar；未与main混合。"
+        }
+      ]
+    },
+    "volume_m3": {
+      "method": "net_area_m2 * ceiling_height_m",
+      "geometry_input": {
+        "net_area_m2": 83.38000000000002
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    },
+    "height_width_ratio": {
+      "method": "ceiling_height_m / width_m",
+      "geometry_input": {
+        "width_m": 9.350000000000001
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    }
+  },
+  "height_resolution": {
+    "value_m": 3.0,
+    "source_type": "photo_estimate",
+    "image_inputs": [
+      "photo_01.png",
+      "photo_02.png",
+      "photo_03.png"
+    ],
+    "height_region": "main",
+    "reason": "照片4是靠窗抬高吧座的较低顶区，主厅照片1至3占主要休闲活动范围，选main作为简化代表高度，不跨高差平均。",
+    "fallback_reason": null,
+    "derived_fields_note": null
+  },
+  "height_regions": {
+    "bar": {
+      "image_inputs": [
+        "photo_04.png"
+      ],
+      "values_m": [
+        2.6
+      ],
+      "median_m": 2.6
+    },
+    "main": {
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "values_m": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "median_m": 3.0
+    }
+  },
+  "review_required": [
+    {
+      "code": "no_usable_observation",
+      "fields": [
+        "num_visible_lights"
+      ],
+      "reason": "无有效照片观察，不以0或空列表替代未知。"
+    }
+  ]
+}

@@ -1,0 +1,1535 @@
+{
+  "_meta": {
+    "schema_version": "dxf-44-5",
+    "algorithm_version": "dxf-seating-binary-2026-11-30-ignore-fix",
+    "feature_version": "44-2026-11-30",
+    "source_dxf": "input/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-02/unit.dxf",
+    "dxf_sha256": "142b6628f01233ac07f1ef8e34c354d79e4baeb19caacd56ee52d4fa1edee9b2",
+    "header_insunits": 6,
+    "used_insunits": 6,
+    "meters_per_unit": 1.0,
+    "geometry_coordinate_unit": "m",
+    "units_confirmed": true,
+    "curve_tolerance_m": 0.001,
+    "gap_closing": "none",
+    "numerical_adjustments": [],
+    "numerical_noding": {
+      "enabled": true,
+      "tolerance_m": 1e-09,
+      "adjustments": [
+        {
+          "handle": "97",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 9
+        },
+        {
+          "handle": "A4",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 2,
+          "vertices_after": 4
+        },
+        {
+          "handle": "A5",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 2,
+          "vertices_after": 6
+        },
+        {
+          "handle": "A6",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 2,
+          "vertices_after": 4
+        },
+        {
+          "handle": "A7",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 9
+        }
+      ]
+    },
+    "measurement_accuracy": "drawing_scale_not_site_measurement"
+  },
+  "features": {
+    "length_m": 3.3000000000000007,
+    "width_m": 2.8999999999999986,
+    "net_area_m2": 9.569999999999997,
+    "perimeter_m": 12.399999999999999,
+    "length_width_ratio": 1.1379310344827593,
+    "cv_compactness": 0.7821290763489677,
+    "cv_rectangularity": 1.0,
+    "cv_convexity": 1.0,
+    "enclosure_ratio": 1.0,
+    "chair_count": 6,
+    "furniture_density": 0.3575019199870537,
+    "sofa_count": 0
+  },
+  "field_status": {
+    "length_m": "computed",
+    "width_m": "computed",
+    "net_area_m2": "computed",
+    "perimeter_m": "computed",
+    "length_width_ratio": "computed",
+    "cv_compactness": "computed",
+    "cv_rectangularity": "computed",
+    "cv_convexity": "computed",
+    "enclosure_ratio": "computed",
+    "chair_count": "computed",
+    "furniture_density": "computed",
+    "sofa_count": "computed"
+  },
+  "field_provenance": {
+    "chair_count": {
+      "count_unit": "complete_furniture_object",
+      "people_capacity_calculated": false,
+      "classification_policy": "chair_or_non_chair_seating_as_sofa",
+      "coverage_confirmed": true,
+      "categories": {
+        "chair": {
+          "confirmed_partial": 6,
+          "complete": true
+        },
+        "sofa": {
+          "confirmed_partial": 0,
+          "complete": true
+        }
+      },
+      "unclassified_objects": [],
+      "category": "chair"
+    },
+    "sofa_count": {
+      "count_unit": "complete_furniture_object",
+      "people_capacity_calculated": false,
+      "classification_policy": "chair_or_non_chair_seating_as_sofa",
+      "coverage_confirmed": true,
+      "categories": {
+        "chair": {
+          "confirmed_partial": 6,
+          "complete": true
+        },
+        "sofa": {
+          "confirmed_partial": 0,
+          "complete": true
+        }
+      },
+      "unclassified_objects": [],
+      "category": "sofa"
+    }
+  },
+  "review": {
+    "schema_version": "dxf-44-5",
+    "dxf_sha256": "142b6628f01233ac07f1ef8e34c354d79e4baeb19caacd56ee52d4fa1edee9b2",
+    "unit": {
+      "insunits": 6,
+      "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+    },
+    "curve_tolerance_m": 0.001,
+    "layers": {
+      "墙体": {
+        "role": "wall",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：墙体；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      "桌子": {
+        "role": "table",
+        "confirmed": true,
+        "objects_confirmed": true,
+        "basis": "完整PNG对照DXF图层：桌子；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      "椅子": {
+        "role": "seating",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：椅子；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      "玻璃": {
+        "role": "glass",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：玻璃；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      }
+    },
+    "boundary": {
+      "candidate_id": "21a12585579a7f62",
+      "fixed_exclusions_complete": true,
+      "basis": "对照完整PNG选择净区，不选墙带小面域；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    "objects": [
+      {
+        "id": "chair-67",
+        "handles": [
+          "67"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      {
+        "id": "chair-6D",
+        "handles": [
+          "6D"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      {
+        "id": "chair-73",
+        "handles": [
+          "73"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      {
+        "id": "chair-79",
+        "handles": [
+          "79"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      {
+        "id": "chair-7F",
+        "handles": [
+          "7F"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      },
+      {
+        "id": "chair-85",
+        "handles": [
+          "85"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+      }
+    ],
+    "role_overrides": {},
+    "boundary_bands": [
+      {
+        "id": "band-A3",
+        "handles": [
+          "A3",
+          "A4",
+          "A6",
+          "A5"
+        ],
+        "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。"
+      },
+      {
+        "id": "band-8C",
+        "handles": [
+          "8C",
+          "8D",
+          "8F",
+          "8E"
+        ],
+        "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。"
+      }
+    ],
+    "furniture_complete": {
+      "confirmed": true,
+      "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+    },
+    "seating_complete": {
+      "confirmed": true,
+      "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+    }
+  },
+  "review_template": {
+    "schema_version": "dxf-44-5",
+    "dxf_sha256": "142b6628f01233ac07f1ef8e34c354d79e4baeb19caacd56ee52d4fa1edee9b2",
+    "unit": null,
+    "curve_tolerance_m": 0.001,
+    "layers": {
+      "墙体": {
+        "role": "wall",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "桌子": {
+        "role": "table",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "椅子": {
+        "role": "seating",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "玻璃": {
+        "role": "glass",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      }
+    },
+    "boundary": null,
+    "objects": [],
+    "role_overrides": {},
+    "boundary_bands": [],
+    "furniture_complete": {
+      "confirmed": false,
+      "basis": ""
+    },
+    "seating_complete": {
+      "confirmed": false,
+      "basis": ""
+    }
+  },
+  "layer_counts": {
+    "墙体": {
+      "POLYLINE": 3,
+      "LINE": 4
+    },
+    "桌子": {
+      "POLYLINE": 1
+    },
+    "椅子": {
+      "POLYLINE": 6
+    },
+    "玻璃": {
+      "LINE": 4,
+      "POLYLINE": 1
+    }
+  },
+  "entities": [
+    {
+      "handle": "60",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  16.48581285262199,
+                  8.753604502170095
+                ],
+                [
+                  16.48581285262199,
+                  10.8536045021701
+                ],
+                [
+                  15.49741525001045,
+                  10.8536045021701
+                ],
+                [
+                  15.49741525001045,
+                  8.753604502170095
+                ],
+                [
+                  16.48581285262199,
+                  8.753604502170095
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "67",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  15.40997411078267,
+                  8.819631687371325
+                ],
+                [
+                  15.40997411078267,
+                  9.339631687371327
+                ],
+                [
+                  14.978673338734,
+                  9.339631687371327
+                ],
+                [
+                  14.978673338734,
+                  8.819631687371325
+                ],
+                [
+                  15.40997411078267,
+                  8.819631687371325
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "6D",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  15.40997411078267,
+                  9.503102462507133
+                ],
+                [
+                  15.40997411078267,
+                  10.02310246250713
+                ],
+                [
+                  14.978673338734,
+                  10.02310246250713
+                ],
+                [
+                  14.978673338734,
+                  9.503102462507133
+                ],
+                [
+                  15.40997411078267,
+                  9.503102462507133
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "73",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  15.40997411078267,
+                  10.20896263395429
+                ],
+                [
+                  15.40997411078267,
+                  10.72896263395429
+                ],
+                [
+                  14.978673338734,
+                  10.72896263395429
+                ],
+                [
+                  14.978673338734,
+                  10.20896263395429
+                ],
+                [
+                  15.40997411078267,
+                  10.20896263395429
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "79",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  16.57325399184976,
+                  8.819631687371325
+                ],
+                [
+                  16.57325399184976,
+                  9.339631687371327
+                ],
+                [
+                  17.00455476389844,
+                  9.339631687371327
+                ],
+                [
+                  17.00455476389844,
+                  8.819631687371325
+                ],
+                [
+                  16.57325399184976,
+                  8.819631687371325
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "7F",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  16.57325399184976,
+                  9.503102462507133
+                ],
+                [
+                  16.57325399184976,
+                  10.02310246250713
+                ],
+                [
+                  17.00455476389844,
+                  10.02310246250713
+                ],
+                [
+                  17.00455476389844,
+                  9.503102462507133
+                ],
+                [
+                  16.57325399184976,
+                  9.503102462507133
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "85",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  16.57325399184976,
+                  10.20896263395429
+                ],
+                [
+                  16.57325399184976,
+                  10.72896263395429
+                ],
+                [
+                  17.00455476389844,
+                  10.72896263395429
+                ],
+                [
+                  17.00455476389844,
+                  10.20896263395429
+                ],
+                [
+                  16.57325399184976,
+                  10.20896263395429
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "8C",
+      "layer": "玻璃",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "玻璃",
+          "role": "glass",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                14.3,
+                8.075
+              ],
+              [
+                17.6,
+                8.075
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "8D",
+      "layer": "玻璃",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "玻璃",
+          "role": "glass",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                17.6,
+                8.075
+              ],
+              [
+                17.6,
+                8.125
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "8E",
+      "layer": "玻璃",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "玻璃",
+          "role": "glass",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                17.6,
+                8.125
+              ],
+              [
+                14.3,
+                8.125
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "8F",
+      "layer": "玻璃",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "玻璃",
+          "role": "glass",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                14.3,
+                8.125
+              ],
+              [
+                14.3,
+                8.075
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "90",
+      "layer": "玻璃",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "玻璃",
+          "role": "glass",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  14.425,
+                  8.2
+                ],
+                [
+                  14.425,
+                  11.5
+                ],
+                [
+                  14.375,
+                  11.5
+                ],
+                [
+                  14.375,
+                  8.2
+                ],
+                [
+                  14.425,
+                  8.2
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "97",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  14.3,
+                  11.5
+                ],
+                [
+                  14.375,
+                  11.5
+                ],
+                [
+                  14.425,
+                  11.5
+                ],
+                [
+                  14.5,
+                  11.5
+                ],
+                [
+                  17.4,
+                  11.5
+                ],
+                [
+                  17.6,
+                  11.5
+                ],
+                [
+                  17.6,
+                  11.7
+                ],
+                [
+                  14.3,
+                  11.7
+                ],
+                [
+                  14.3,
+                  11.5
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "9D",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  17.6,
+                  8.2
+                ],
+                [
+                  17.6,
+                  11.5
+                ],
+                [
+                  17.4,
+                  11.5
+                ],
+                [
+                  17.4,
+                  8.2
+                ],
+                [
+                  17.6,
+                  8.2
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A3",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                14.3,
+                8.0
+              ],
+              [
+                17.6,
+                8.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A4",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                17.6,
+                8.0
+              ],
+              [
+                17.6,
+                8.075
+              ],
+              [
+                17.6,
+                8.125
+              ],
+              [
+                17.6,
+                8.2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A5",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                17.6,
+                8.2
+              ],
+              [
+                17.4,
+                8.2
+              ],
+              [
+                14.5,
+                8.2
+              ],
+              [
+                14.425,
+                8.2
+              ],
+              [
+                14.375,
+                8.2
+              ],
+              [
+                14.3,
+                8.2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A6",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                14.3,
+                8.2
+              ],
+              [
+                14.3,
+                8.125
+              ],
+              [
+                14.3,
+                8.075
+              ],
+              [
+                14.3,
+                8.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A7",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  14.5,
+                  8.2
+                ],
+                [
+                  14.5,
+                  11.5
+                ],
+                [
+                  14.425,
+                  11.5
+                ],
+                [
+                  14.375,
+                  11.5
+                ],
+                [
+                  14.3,
+                  11.5
+                ],
+                [
+                  14.3,
+                  8.2
+                ],
+                [
+                  14.375,
+                  8.2
+                ],
+                [
+                  14.425,
+                  8.2
+                ],
+                [
+                  14.5,
+                  8.2
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "boundary_band_objects": [
+    {
+      "id": "band-A3",
+      "handles": [
+        "A3",
+        "A4",
+        "A6",
+        "A5"
+      ],
+      "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。",
+      "role": "wall",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.6,
+              8.0
+            ],
+            [
+              14.3,
+              8.0
+            ],
+            [
+              14.3,
+              8.075
+            ],
+            [
+              14.3,
+              8.125
+            ],
+            [
+              14.3,
+              8.2
+            ],
+            [
+              14.375,
+              8.2
+            ],
+            [
+              14.425,
+              8.2
+            ],
+            [
+              14.5,
+              8.2
+            ],
+            [
+              17.4,
+              8.2
+            ],
+            [
+              17.6,
+              8.2
+            ],
+            [
+              17.6,
+              8.125
+            ],
+            [
+              17.6,
+              8.075
+            ],
+            [
+              17.6,
+              8.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "band-8C",
+      "handles": [
+        "8C",
+        "8D",
+        "8F",
+        "8E"
+      ],
+      "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。",
+      "role": "glass",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.6,
+              8.075
+            ],
+            [
+              14.3,
+              8.075
+            ],
+            [
+              14.3,
+              8.125
+            ],
+            [
+              17.6,
+              8.125
+            ],
+            [
+              17.6,
+              8.075
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "boundary_candidates": [
+    {
+      "id": "21a12585579a7f62",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.4,
+              8.2
+            ],
+            [
+              14.5,
+              8.2
+            ],
+            [
+              14.5,
+              11.5
+            ],
+            [
+              17.4,
+              11.5
+            ],
+            [
+              17.4,
+              8.2
+            ]
+          ]
+        ]
+      },
+      "exterior_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            17.4,
+            11.5
+          ],
+          [
+            17.4,
+            8.2
+          ],
+          [
+            14.5,
+            8.2
+          ],
+          [
+            14.5,
+            11.5
+          ],
+          [
+            17.4,
+            11.5
+          ]
+        ]
+      },
+      "area_drawing_units_or_m2": 9.569999999999997
+    }
+  ],
+  "net_polygon": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          17.4,
+          8.2
+        ],
+        [
+          14.5,
+          8.2
+        ],
+        [
+          14.5,
+          11.5
+        ],
+        [
+          17.4,
+          11.5
+        ],
+        [
+          17.4,
+          8.2
+        ]
+      ]
+    ]
+  },
+  "exterior_boundary": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        17.4,
+        11.5
+      ],
+      [
+        17.4,
+        8.2
+      ],
+      [
+        14.5,
+        8.2
+      ],
+      [
+        14.5,
+        11.5
+      ],
+      [
+        17.4,
+        11.5
+      ]
+    ]
+  },
+  "enclosure": {
+    "physical_length_m": 12.399999999999999,
+    "open_length_m": 0.0,
+    "unknown_boundary": {
+      "type": "LineString",
+      "coordinates": []
+    }
+  },
+  "furniture_objects": [
+    {
+      "id": "chair-67",
+      "handles": [
+        "67"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15.40997411078267,
+              8.819631687371325
+            ],
+            [
+              14.978673338734,
+              8.819631687371325
+            ],
+            [
+              14.978673338734,
+              9.339631687371327
+            ],
+            [
+              15.40997411078267,
+              9.339631687371327
+            ],
+            [
+              15.40997411078267,
+              8.819631687371325
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-6D",
+      "handles": [
+        "6D"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15.40997411078267,
+              9.503102462507133
+            ],
+            [
+              14.978673338734,
+              9.503102462507133
+            ],
+            [
+              14.978673338734,
+              10.02310246250713
+            ],
+            [
+              15.40997411078267,
+              10.02310246250713
+            ],
+            [
+              15.40997411078267,
+              9.503102462507133
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-73",
+      "handles": [
+        "73"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15.40997411078267,
+              10.20896263395429
+            ],
+            [
+              14.978673338734,
+              10.20896263395429
+            ],
+            [
+              14.978673338734,
+              10.72896263395429
+            ],
+            [
+              15.40997411078267,
+              10.72896263395429
+            ],
+            [
+              15.40997411078267,
+              10.20896263395429
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-79",
+      "handles": [
+        "79"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.57325399184976,
+              9.339631687371327
+            ],
+            [
+              17.00455476389844,
+              9.339631687371327
+            ],
+            [
+              17.00455476389844,
+              8.819631687371325
+            ],
+            [
+              16.57325399184976,
+              8.819631687371325
+            ],
+            [
+              16.57325399184976,
+              9.339631687371327
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-7F",
+      "handles": [
+        "7F"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.57325399184976,
+              10.02310246250713
+            ],
+            [
+              17.00455476389844,
+              10.02310246250713
+            ],
+            [
+              17.00455476389844,
+              9.503102462507133
+            ],
+            [
+              16.57325399184976,
+              9.503102462507133
+            ],
+            [
+              16.57325399184976,
+              10.02310246250713
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-85",
+      "handles": [
+        "85"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.57325399184976,
+              10.72896263395429
+            ],
+            [
+              17.00455476389844,
+              10.72896263395429
+            ],
+            [
+              17.00455476389844,
+              10.20896263395429
+            ],
+            [
+              16.57325399184976,
+              10.20896263395429
+            ],
+            [
+              16.57325399184976,
+              10.72896263395429
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "60",
+      "handles": [
+        "60"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.48581285262199,
+              8.753604502170095
+            ],
+            [
+              15.49741525001045,
+              8.753604502170095
+            ],
+            [
+              15.49741525001045,
+              10.8536045021701
+            ],
+            [
+              16.48581285262199,
+              10.8536045021701
+            ],
+            [
+              16.48581285262199,
+              8.753604502170095
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "seating_summary": {
+    "count_unit": "complete_furniture_object",
+    "people_capacity_calculated": false,
+    "classification_policy": "chair_or_non_chair_seating_as_sofa",
+    "coverage_confirmed": true,
+    "categories": {
+      "chair": {
+        "confirmed_partial": 6,
+        "complete": true
+      },
+      "sofa": {
+        "confirmed_partial": 0,
+        "complete": true
+      }
+    },
+    "unclassified_objects": []
+  },
+  "furniture_union_area_m2": 3.421293374276103,
+  "review_required": []
+}

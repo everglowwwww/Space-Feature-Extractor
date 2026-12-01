@@ -1,0 +1,51 @@
+{
+  "schema_version": "batch-input-44-1",
+  "units": [
+    {
+      "case_name": "武汉-光谷新发展国际中心-01",
+      "source_unit": "input/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-01",
+      "understanding": "output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "武汉-光谷新发展国际中心-02",
+      "source_unit": "input/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-02",
+      "understanding": "output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "武汉-光谷新发展国际中心-03",
+      "source_unit": "input/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-03",
+      "understanding": "output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "武汉-企业天地A1-01",
+      "source_unit": "input/武汉/WH02-武汉企业天地A1/武汉企业天地A1-01",
+      "understanding": "output/武汉/WH02-武汉企业天地A1/武汉企业天地A1-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/武汉/WH02-武汉企业天地A1/武汉企业天地A1-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "武汉-企业天地A1-02",
+      "source_unit": "input/武汉/WH02-武汉企业天地A1/武汉企业天地A1-02",
+      "understanding": "output/武汉/WH02-武汉企业天地A1/武汉企业天地A1-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/武汉/WH02-武汉企业天地A1/武汉企业天地A1-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "武汉-企业天地A1 励帷-01",
+      "source_unit": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01",
+      "understanding": "output/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/process_data/dxf_geometry.json",
+      "height_selection": {
+        "region": "main",
+        "basis": "照片4是靠窗抬高吧座的较低顶区，主厅照片1至3占主要休闲活动范围，选main作为简化代表高度，不跨高差平均。"
+      }
+    },
+    {
+      "case_name": "武汉-企业天地A1 41F 励帷-01",
+      "source_unit": "input/武汉/WH04-武汉企业天地A1 41F 励帷/武汉企业天地A1 41F 励帷-01",
+      "understanding": "output/武汉/WH04-武汉企业天地A1 41F 励帷/武汉企业天地A1 41F 励帷-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/武汉/WH04-武汉企业天地A1 41F 励帷/武汉企业天地A1 41F 励帷-01/process_data/dxf_geometry.json"
+    }
+  ]
+}

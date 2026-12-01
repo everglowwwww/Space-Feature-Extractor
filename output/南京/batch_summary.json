@@ -1,0 +1,46 @@
+{
+  "schema_version": "batch-44-1",
+  "manifest": "output/南京/batch_inputs.json",
+  "manifest_sha256": "fb1950307d0f5b36d968260ac0ed288301401722276d85d63f0d913e3fd986a6",
+  "device": "cpu",
+  "requested_units": 2,
+  "output_layout": "city",
+  "units": [
+    {
+      "case_name": "南京-金鹰河西-01",
+      "source_unit": "input/南京/NJ01-南京金鹰河西/南京金鹰河西-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/南京/NJ01-南京金鹰河西/南京金鹰河西-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.9873886670102365
+    },
+    {
+      "case_name": "南京-金鹰国际中心-01",
+      "source_unit": "input/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.183785125002032
+    }
+  ],
+  "completed_units": 2,
+  "status": "completed",
+  "dataset": "output/南京/dataset/features_all.json",
+  "elapsed_seconds": 13.666337791015394
+}

@@ -1,0 +1,358 @@
+{
+  "_meta": {
+    "schema_version": "44-2026-11-30",
+    "case_name": "杭州-延安路292号-03",
+    "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-03",
+    "is_example": false,
+    "model": null
+  },
+  "plan": {
+    "image": "plan.png",
+    "purpose_source": "plan",
+    "layout_notes": "矩形开敞厅，左侧中央沙发茶几、上侧长卡座/隔屏座组，右侧圆桌与共享长桌，下侧吧桌；柱体扣除，零散线表达的座具须组合复核。",
+    "space_type": {
+      "value": "休闲协作",
+      "status": "usable",
+      "evidence": "矩形开敞厅，左侧中央沙发茶几、上侧长卡座/隔屏座组，右侧圆桌与共享长桌，下侧吧桌；柱体扣除，零散线表达的座具须组合复核。",
+      "limitations": "依据完整平面的主要组织推断；混合配置的次要用途未单列，非运营用途认证。"
+    },
+    "seating_review": {
+      "chair_count": 35,
+      "sofa_count": 8,
+      "confirmed_partial": {
+        "chair_count": 35,
+        "sofa_count": 8
+      },
+      "unresolved_objects": [],
+      "evidence": "完整PNG与DXF逐对象联合复核，按整件椅子/非椅子座具分类；这不是独立栅格检测结果。矩形开敞厅，左侧中央沙发茶几、上侧长卡座/隔屏座组，右侧圆桌与共享长桌，下侧吧桌；柱体扣除，零散线表达的座具须组合复核。"
+    }
+  },
+  "photos": [
+    {
+      "image": "photo_01.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "桌面",
+            "reference_dimension_m": 0.75,
+            "dimension_is_assumed": true,
+            "reasoning": "参照桌面采用常见约0.75m假定尺度，结合图中竖向比例粗估净高3.1m；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.1,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.1m；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹+地毯",
+          "status": "usable",
+          "evidence": "可见外观判读；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+木质或木纹饰面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "吊灯",
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 350,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.75,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.25,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    },
+    {
+      "image": "photo_02.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "桌面",
+            "reference_dimension_m": 0.75,
+            "dimension_is_assumed": true,
+            "reasoning": "参照桌面采用常见约0.75m假定尺度，结合图中竖向比例粗估净高3.1m；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.1,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.1m；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹+地毯",
+          "status": "usable",
+          "evidence": "可见外观判读；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+木质或木纹饰面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "吊灯",
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 350,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.5,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.5,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    },
+    {
+      "image": "photo_03.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "桌面",
+            "reference_dimension_m": 0.75,
+            "dimension_is_assumed": true,
+            "reasoning": "参照桌面采用常见约0.75m假定尺度，结合图中竖向比例粗估净高3.1m；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.1,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.1m；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹",
+          "status": "usable",
+          "evidence": "可见外观判读；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+木质或木纹饰面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 350,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.75,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.25,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    },
+    {
+      "image": "photo_04.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "桌面",
+            "reference_dimension_m": 0.75,
+            "dimension_is_assumed": true,
+            "reasoning": "参照桌面采用常见约0.75m假定尺度，结合图中竖向比例粗估净高3.1m；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.1,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.1m；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹",
+          "status": "usable",
+          "evidence": "可见外观判读；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+木质或木纹饰面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 350,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.75,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.25,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    }
+  ],
+  "unit_assessments": {
+    "color_scheme": {
+      "value": "冷暖混合",
+      "status": "usable",
+      "evidence": "综合本单元已查看照片中的墙地顶与陈设配色：蓝沙发与浅木地，白色梁管顶，背部木饰面卡座及画作；黑吊灯和筒灯照亮活动面，柱体部分挡视线。；近景蓝长沙发与黑扶手椅，背景隔屏卡座有局部视觉遮蔽；临窗光和黑吊灯/白筒灯，茶几中等明亮。；木地上的白色网椅圆桌，后方玻璃会议室，白柱及裸顶；大量筒灯照地面和桌面，长视线部分被柱遮挡。；前方木桌蓝椅、圆桌网椅和壁面彩画，左侧长走廊；白顶筒灯均匀分布，局部柜台遮挡下部视线。",
+      "limitations": "仅已有视角，受光照与白平衡影响；尚未用程序主色结果校准，非全空间面积主导色。"
+    },
+    "image_inputs": [
+      "photo_01.png",
+      "photo_02.png",
+      "photo_03.png",
+      "photo_04.png"
+    ],
+    "computed_colors_ref": null
+  },
+  "height_resolution": null
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "batch-input-44-1",
+  "units": [
+    {
+      "case_name": "广州-越秀金融大厦-01",
+      "source_unit": "input/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-01",
+      "understanding": "output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "广州-越秀金融大厦-02",
+      "source_unit": "input/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-02",
+      "understanding": "output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "广州-越秀金融大厦-03",
+      "source_unit": "input/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-03",
+      "understanding": "output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-03/process_data/dxf_geometry.json"
+    }
+  ]
+}

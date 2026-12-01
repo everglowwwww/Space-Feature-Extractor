@@ -1,0 +1,118 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "752d3686ab692ececfc8f5bb22ca353164d3a037b5f1458cc672bb7b1bc8e3bd",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "图形细节": {
+      "role": "ignore",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：图形细节；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    "绿植": {
+      "role": "ignore",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：绿植；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "94128d7e42e26569",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+  },
+  "objects": [
+    {
+      "id": "sofa-154",
+      "handles": [
+        "154"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.43, 3.0]m；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    {
+      "id": "sofa-15A",
+      "handles": [
+        "15A"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.43, 3.0]m；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    {
+      "id": "sofa-16C",
+      "handles": [
+        "16C"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 1.12]m；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    {
+      "id": "sofa-172",
+      "handles": [
+        "172"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 1.12]m；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    {
+      "id": "sofa-17E",
+      "handles": [
+        "17E"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 1.12]m；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    },
+    {
+      "id": "sofa-184",
+      "handles": [
+        "184"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 1.12]m；中心长桌两件长条座具、左下4件卡座；均归沙发6件，含下端小突出入口。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

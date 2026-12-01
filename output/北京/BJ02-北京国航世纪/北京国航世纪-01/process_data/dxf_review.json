@@ -1,0 +1,133 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "d9aa6f9412a8bb8f3d9d29481fdfbf30588ecfde9ed8830b3fe1296d1c15cb22",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "49d2fb0ca49e3e18",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+  },
+  "objects": [
+    {
+      "id": "chair-84",
+      "handles": [
+        "84"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    {
+      "id": "chair-8A",
+      "handles": [
+        "8A"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    {
+      "id": "chair-90",
+      "handles": [
+        "90"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    {
+      "id": "chair-96",
+      "handles": [
+        "96"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    {
+      "id": "chair-9C",
+      "handles": [
+        "9C"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    {
+      "id": "chair-A2",
+      "handles": [
+        "A2"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    {
+      "id": "chair-A8",
+      "handles": [
+        "A8"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    },
+    {
+      "id": "chair-AE",
+      "handles": [
+        "AE"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；斜边多边形，中心桌8椅，左及底侧玻璃、左下虚线；墙带小候选不属于净区。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [
+    {
+      "id": "band-7F",
+      "handles": [
+        "7F",
+        "80",
+        "82",
+        "81"
+      ],
+      "basis": "逐图核对的四段独立线构成窄边界带，与PNG外缘双线对应；非整个房间投影。虚线不计围护。"
+    }
+  ],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "3b86d9c9a2f281d2ba09a897ccf59fbb3d863bff012ba573001c5b996e6a3970",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "2dd58e15aee3eb81",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+  },
+  "objects": [
+    {
+      "id": "chair-62",
+      "handles": [
+        "62"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    },
+    {
+      "id": "chair-6B",
+      "handles": [
+        "6B"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    },
+    {
+      "id": "chair-71",
+      "handles": [
+        "71"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    },
+    {
+      "id": "chair-77",
+      "handles": [
+        "77"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；矩形圆桌4椅，左/上玻璃与顶侧虚线。"
+    }
+  ],
+  "role_overrides": {
+    "6A": {
+      "role": "ignore",
+      "basis": "DXF独立POINT辅助定位点，不是有面积的家具或边界线段；完整PNG无对应单独实体。"
+    }
+  },
+  "boundary_bands": [],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

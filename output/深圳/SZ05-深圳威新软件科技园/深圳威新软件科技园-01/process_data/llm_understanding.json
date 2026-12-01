@@ -1,0 +1,358 @@
+{
+  "_meta": {
+    "schema_version": "44-2026-11-30",
+    "case_name": "深圳-威新软件科技园-01",
+    "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-01",
+    "is_example": false,
+    "model": null
+  },
+  "plan": {
+    "image": "plan.png",
+    "purpose_source": "plan",
+    "layout_notes": "环绕中央凹折空区的共享厅，中央55平方米空区无家具，按完整PNG保留内圈轮廓，不与外侧有家具的192平方米面域合并；外围长座、半圆座、单体软座计沙发，圆凳和独立椅计椅。 当前解析器仍把内圈玻璃/墙带接点411、43D、817、81A、81B、81C识别为净区内部线，净面积及派生体积/占地率保留待复核；不将中央空区填入以消除报错。",
+    "space_type": {
+      "value": "休闲协作",
+      "status": "usable",
+      "evidence": "环绕中央凹折空区的共享厅，中央55平方米空区无家具，按完整PNG保留内圈轮廓，不与外侧有家具的192平方米面域合并；外围长座、半圆座、单体软座计沙发，圆凳和独立椅计椅。 当前解析器仍把内圈玻璃/墙带接点411、43D、817、81A、81B、81C识别为净区内部线，净面积及派生体积/占地率保留待复核；不将中央空区填入以消除报错。",
+      "limitations": "依据完整平面的主要组织推断；混合配置的次要用途未单列，非运营用途认证。"
+    },
+    "seating_review": {
+      "chair_count": 24,
+      "sofa_count": 8,
+      "confirmed_partial": {
+        "chair_count": 24,
+        "sofa_count": 8
+      },
+      "unresolved_objects": [],
+      "evidence": "完整PNG与DXF逐对象联合复核，按整件椅子/非椅子座具分类；这不是独立栅格检测结果。环绕中央凹折空区的共享厅，中央55平方米空区无家具，按完整PNG保留内圈轮廓，不与外侧有家具的192平方米面域合并；外围长座、半圆座、单体软座计沙发，圆凳和独立椅计椅。 当前解析器仍把内圈玻璃/墙带接点411、43D、817、81A、81B、81C识别为净区内部线，净面积及派生体积/占地率保留待复核；不将中央空区填入以消除报错。"
+    }
+  },
+  "photos": [
+    {
+      "image": "photo_01.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "桌面",
+            "reference_dimension_m": 0.75,
+            "dimension_is_assumed": true,
+            "reasoning": "参照桌面采用常见约0.75m假定尺度，结合图中竖向比例粗估净高3.5m；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.5,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.5m；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹",
+          "status": "usable",
+          "evidence": "可见外观判读；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "吊灯",
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 450,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估450lux；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.75,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.25,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    },
+    {
+      "image": "photo_02.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "高桌",
+            "reference_dimension_m": 1.05,
+            "dimension_is_assumed": true,
+            "reasoning": "参照高桌采用常见约1.05m假定尺度，结合图中竖向比例粗估净高3.5m；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.5,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.5m；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹",
+          "status": "usable",
+          "evidence": "可见外观判读；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 500,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.75,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.25,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    },
+    {
+      "image": "photo_03.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "高桌",
+            "reference_dimension_m": 1.05,
+            "dimension_is_assumed": true,
+            "reasoning": "参照高桌采用常见约1.05m假定尺度，结合图中竖向比例粗估净高3.5m；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.5,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.5m；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹",
+          "status": "usable",
+          "evidence": "可见外观判读；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 500,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.75,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.25,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    },
+    {
+      "image": "photo_04.png",
+      "included": true,
+      "exclusion_reason": null,
+      "height_region": "main",
+      "height_basis": {
+        "source_type": "photo_estimate",
+        "target": "floor_to_ceiling",
+        "method": "依据可见参照物与地面至天花底面关系进行视觉比例粗估；未做透视标定或像素测量。",
+        "references": [
+          {
+            "object": "桌面",
+            "reference_dimension_m": 0.75,
+            "dimension_is_assumed": true,
+            "reasoning": "参照桌面采用常见约0.75m假定尺度，结合图中竖向比例粗估净高3.5m；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。"
+          }
+        ]
+      },
+      "observations": {
+        "ceiling_height_m": {
+          "value": 3.5,
+          "status": "usable",
+          "evidence": "净高视觉粗估3.5m；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "参照尺度是假设，广角/透视/遮挡及梁管线均可能造成偏差；低置信，非实测；不外推未拍区域。"
+        },
+        "floor_material": {
+          "value": "木质或木纹",
+          "status": "usable",
+          "evidence": "可见外观判读；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "wall_material": {
+          "value": "涂饰墙面+玻璃",
+          "status": "usable",
+          "evidence": "可见外观判读；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "ceiling_material": {
+          "value": "涂饰表面",
+          "status": "usable",
+          "evidence": "可见外观判读；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "lighting_type": {
+          "value": [
+            "吊灯",
+            "筒灯"
+          ],
+          "status": "usable",
+          "evidence": "可见外观判读；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "只描述该图可见内容；材质为外观分类，不鉴定成分，不推断未见面积或全单元数量。"
+        },
+        "num_visible_lights": {
+          "value": null,
+          "status": "unknown",
+          "evidence": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "不统计灯泡，不补全画外灯数，不由密度推算；未知保持null。"
+        },
+        "estimated_illuminance_lux": {
+          "value": 500,
+          "status": "usable",
+          "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+        },
+        "openness_score": {
+          "value": 0.75,
+          "status": "usable",
+          "evidence": "按可见空间视线延伸与遮挡程度评分；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "只评价该图局部观察；不单凭广角判开阔，不反推全平面。"
+        },
+        "privacy_score": {
+          "value": 0.25,
+          "status": "usable",
+          "evidence": "按实体/隔屏遮蔽及对外可见程度独立评分；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+          "limitations": "仅视觉私密性，不推断隔声；不是1减开阔感，不以无人判私密。"
+        }
+      }
+    }
+  ],
+  "unit_assessments": {
+    "color_scheme": {
+      "value": "暖色主导",
+      "status": "usable",
+      "evidence": "综合本单元已查看照片中的墙地顶与陈设配色：白色梁管高顶、木地与茶水台，窗光明亮、筒灯和线形吊灯；右侧玻璃栏杆。；圆柱吧台与玻璃栏杆，落地窗绿景强光，白露顶筒灯；中部楼梯空区可见，仅作照片局部描述。；楼梯上口及环形玻璃栏杆，木地窗边吧座，白梁管顶筒灯和强窗光；高度仅估当前楼面到上方顶。；窗边长座与前景桌、玻璃护栏，白露顶管道筒灯线灯，明亮窗光；不向下层外推净高。",
+      "limitations": "仅已有视角，受光照与白平衡影响；尚未用程序主色结果校准，非全空间面积主导色。"
+    },
+    "image_inputs": [
+      "photo_01.png",
+      "photo_02.png",
+      "photo_03.png",
+      "photo_04.png"
+    ],
+    "computed_colors_ref": null
+  },
+  "height_resolution": null
+}

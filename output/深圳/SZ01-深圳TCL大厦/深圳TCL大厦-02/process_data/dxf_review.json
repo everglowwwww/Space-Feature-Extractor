@@ -1,0 +1,121 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "142b6628f01233ac07f1ef8e34c354d79e4baeb19caacd56ee52d4fa1edee9b2",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "21a12585579a7f62",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+  },
+  "objects": [
+    {
+      "id": "chair-67",
+      "handles": [
+        "67"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    {
+      "id": "chair-6D",
+      "handles": [
+        "6D"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    {
+      "id": "chair-73",
+      "handles": [
+        "73"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    {
+      "id": "chair-79",
+      "handles": [
+        "79"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    {
+      "id": "chair-7F",
+      "handles": [
+        "7F"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    },
+    {
+      "id": "chair-85",
+      "handles": [
+        "85"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.431, 0.52]m；矩形会议室长桌两侧各三把椅共6椅，二侧玻璃；图纸未单画门，不凭照片补门窗数。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [
+    {
+      "id": "band-A3",
+      "handles": [
+        "A3",
+        "A4",
+        "A6",
+        "A5"
+      ],
+      "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。"
+    },
+    {
+      "id": "band-8C",
+      "handles": [
+        "8C",
+        "8D",
+        "8F",
+        "8E"
+      ],
+      "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。"
+    }
+  ],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

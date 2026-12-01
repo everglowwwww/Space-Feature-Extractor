@@ -1,0 +1,116 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "623db22d54c5449a1713cb77ce1582f08e70dd55ffab935e385b3d2ffc43fc33",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "3e97cb4ecb1ec842",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+  },
+  "objects": [
+    {
+      "id": "sofa-B1",
+      "handles": [
+        "B1"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.3]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    {
+      "id": "sofa-BE",
+      "handles": [
+        "BE"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.3]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    {
+      "id": "sofa-C4",
+      "handles": [
+        "C4"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.3]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    {
+      "id": "sofa-D0",
+      "handles": [
+        "D0"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.3]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    {
+      "id": "sofa-DC",
+      "handles": [
+        "DC"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.1]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    {
+      "id": "sofa-E8",
+      "handles": [
+        "E8"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.1]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    {
+      "id": "sofa-EE",
+      "handles": [
+        "EE"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.1]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    },
+    {
+      "id": "sofa-FA",
+      "handles": [
+        "FA"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.583, 1.1]m；上下两排共4组对坐卡座、8件长方座具，中间通道；所有长座具按沙发计件。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

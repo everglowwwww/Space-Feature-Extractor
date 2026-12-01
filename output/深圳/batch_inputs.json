@@ -1,0 +1,65 @@
+{
+  "schema_version": "batch-input-44-1",
+  "units": [
+    {
+      "case_name": "深圳-TCL大厦-01",
+      "source_unit": "input/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-01",
+      "understanding": "output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-TCL大厦-02",
+      "source_unit": "input/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-02",
+      "understanding": "output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-TCL大厦-03",
+      "source_unit": "input/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-03",
+      "understanding": "output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-华润置地大厦D座-01",
+      "source_unit": "input/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-01",
+      "understanding": "output/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-华润置地大厦D座-02",
+      "source_unit": "input/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-02",
+      "understanding": "output/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-深业上城Loft-01",
+      "source_unit": "input/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-01",
+      "understanding": "output/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-深业上城Loft-02",
+      "source_unit": "input/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-02",
+      "understanding": "output/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-威新软件科技园-01",
+      "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-01",
+      "understanding": "output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-威新软件科技园-02",
+      "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-02",
+      "understanding": "output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "深圳-威新软件科技园-03",
+      "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-03",
+      "understanding": "output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-03/process_data/dxf_geometry.json"
+    }
+  ]
+}

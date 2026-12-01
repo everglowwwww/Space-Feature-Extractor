@@ -1,0 +1,295 @@
+{
+  "_meta": {
+    "schema_version": "photo-44-2",
+    "feature_version": "44-2026-11-30",
+    "rule_revision": "2026-11-30-seating-binary-counts",
+    "case_name": "北京-中航产融大厦-01",
+    "source_unit": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01",
+    "is_example": false,
+    "scope": "photo_observations_and_height_derivatives_only",
+    "inputs": {
+      "understanding": {
+        "path": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/process_data/llm_understanding.json",
+        "sha256": "9f7f0557c58030fc3ba9c1f45becf408c0c1e6722657d92cd1c3245e7e34b1e2"
+      },
+      "images": {
+        "plan.png": {
+          "path": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/plan.png",
+          "sha256": "bc37cac1f088de665dbe94e97e1bfa9f42cde60bc3ad05f70bd5f8f452eb76ef"
+        },
+        "photo_01.png": {
+          "path": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/photo_01.png",
+          "sha256": "64b10a43e73b6aade57c24736a31d5537f94be2d5bb1171efe906eb3f68690d6"
+        },
+        "photo_02.png": {
+          "path": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/photo_02.png",
+          "sha256": "eb77110801a5836a7a3a3b518da0c84a3ca82502b63c0e15b5fa97e203621680"
+        },
+        "photo_03.png": {
+          "path": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/photo_03.png",
+          "sha256": "f7851fcfc9b0872c5a4a76b61056866485cfe845e6f507d17b38c78dbe02f9cf"
+        }
+      },
+      "geometry": {
+        "record": {
+          "path": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/process_data/dxf_geometry.json",
+          "sha256": "9c1155797d777b7755cf0aab94da0991ed6aefb1f073749375ae97baa6ad677e"
+        },
+        "source_dxf": {
+          "path": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/unit.dxf",
+          "sha256": "1aff1bcd393e63876787f9794e9d7ec7034e5ebb3765c801eb0acf561d273af7"
+        },
+        "schema_version": "dxf-44-5"
+      },
+      "binding_note": "当前文件哈希快照；阶段A记录未含生成时图像哈希，不据此证明历史观察与当前图像版本一致。"
+    }
+  },
+  "features": {
+    "ceiling_height_m": 3.6,
+    "volume_m3": null,
+    "height_width_ratio": null,
+    "floor_material": "瓷砖",
+    "wall_material": "涂饰墙面+木质或木纹饰面+玻璃",
+    "ceiling_material": "涂饰表面+金属质感",
+    "color_scheme": "中性色主导",
+    "lighting_type": [
+      "吊灯",
+      "筒灯"
+    ],
+    "num_visible_lights": null,
+    "estimated_illuminance_lux": 500,
+    "openness_score": 0.75,
+    "privacy_score": 0.25
+  },
+  "field_status": {
+    "ceiling_height_m": "aggregated",
+    "volume_m3": "needs_review",
+    "height_width_ratio": "needs_review",
+    "floor_material": "aggregated",
+    "wall_material": "aggregated",
+    "ceiling_material": "aggregated",
+    "color_scheme": "aggregated",
+    "lighting_type": "aggregated",
+    "num_visible_lights": "needs_review",
+    "estimated_illuminance_lux": "subjective_estimate",
+    "openness_score": "aggregated",
+    "privacy_score": "aggregated"
+  },
+  "field_provenance": {
+    "floor_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": []
+    },
+    "wall_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": []
+    },
+    "ceiling_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": []
+    },
+    "lighting_type": {
+      "method": "ordered_union",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": []
+    },
+    "num_visible_lights": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 0,
+      "image_inputs": [],
+      "excluded": [
+        {
+          "image": "photo_01.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；灰色大砖地面、白色管线顶、环形吧台灯饰和筒状吊灯，弧窗日光较强。"
+        },
+        {
+          "image": "photo_02.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；环形台与玻璃砖底座，灰砖、白管线顶、雕塑吊灯，窗光照台面。"
+        },
+        {
+          "image": "photo_03.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；弧形落地窗近景、棕色单椅、灰砖地面，日光主导，白管线顶。"
+        }
+      ]
+    },
+    "openness_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": []
+    },
+    "privacy_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": []
+    },
+    "estimated_illuminance_lux": {
+      "method": "per_photo_median",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": [],
+      "source_type": "llm_subjective_estimate",
+      "measurement_verified": false,
+      "scope": "visible_activity_surfaces_only",
+      "observations": [
+        {
+          "image": "photo_01.png",
+          "observation": {
+            "value": 500,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；灰色大砖地面、白色管线顶、环形吧台灯饰和筒状吊灯，弧窗日光较强。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_02.png",
+          "observation": {
+            "value": 500,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；环形台与玻璃砖底座，灰砖、白管线顶、雕塑吊灯，窗光照台面。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_03.png",
+          "observation": {
+            "value": 650,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估650lux；弧形落地窗近景、棕色单椅、灰砖地面，日光主导，白管线顶。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        }
+      ],
+      "note": "主观照度粗估的照片中位数，非实测、未经光度校准，不代表全空间平均照度。"
+    },
+    "color_scheme": {
+      "method": "collection_assessment",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "status": "usable",
+      "computed_colors_ref": null
+    },
+    "ceiling_height_m": {
+      "method": "median_then_conditional_fallback",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "excluded": []
+    },
+    "volume_m3": {
+      "method": "net_area_m2 * ceiling_height_m",
+      "geometry_input": {
+        "net_area_m2": null
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    },
+    "height_width_ratio": {
+      "method": "ceiling_height_m / width_m",
+      "geometry_input": {
+        "width_m": null
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    }
+  },
+  "height_resolution": {
+    "value_m": 3.6,
+    "source_type": "photo_estimate",
+    "image_inputs": [
+      "photo_01.png",
+      "photo_02.png",
+      "photo_03.png"
+    ],
+    "height_region": "main",
+    "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+    "fallback_reason": null,
+    "derived_fields_note": null
+  },
+  "height_regions": {
+    "main": {
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png"
+      ],
+      "values_m": [
+        3.6,
+        3.6,
+        3.6
+      ],
+      "median_m": 3.6
+    }
+  },
+  "review_required": [
+    {
+      "code": "no_usable_observation",
+      "fields": [
+        "num_visible_lights"
+      ],
+      "reason": "无有效照片观察，不以0或空列表替代未知。"
+    },
+    {
+      "code": "missing_prerequisite",
+      "fields": [
+        "volume_m3"
+      ],
+      "reason": "缺少已确认的net_area_m2或最终净高，仅暂停受影响派生项。"
+    },
+    {
+      "code": "missing_prerequisite",
+      "fields": [
+        "height_width_ratio"
+      ],
+      "reason": "缺少已确认的width_m或最终净高，仅暂停受影响派生项。"
+    }
+  ]
+}

@@ -1,0 +1,8244 @@
+{
+  "_meta": {
+    "schema_version": "dxf-44-5",
+    "algorithm_version": "dxf-seating-binary-2026-11-30-ignore-fix",
+    "feature_version": "44-2026-11-30",
+    "source_dxf": "input/北京/BJ10-北京好世界商业广场/北京好世界商业广场-01/unit.dxf",
+    "dxf_sha256": "c0b82a93324ad7df3b4df77c2dd5d420c29f3e4e4ce2f32013663e9ddfa9e030",
+    "header_insunits": 6,
+    "used_insunits": 6,
+    "meters_per_unit": 1.0,
+    "geometry_coordinate_unit": "m",
+    "units_confirmed": true,
+    "curve_tolerance_m": 0.001,
+    "gap_closing": "none",
+    "numerical_adjustments": [],
+    "numerical_noding": {
+      "enabled": true,
+      "tolerance_m": 1e-09,
+      "adjustments": [
+        {
+          "handle": "68",
+          "layer": "虚线",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 6
+        },
+        {
+          "handle": "74",
+          "layer": "虚线",
+          "boundary_displacement_m": 1.1370071466249427e-13,
+          "vertices_before": 5,
+          "vertices_after": 5
+        },
+        {
+          "handle": "7A",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 7
+        },
+        {
+          "handle": "80",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 6
+        },
+        {
+          "handle": "86",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 6
+        },
+        {
+          "handle": "8C",
+          "layer": "墙体",
+          "boundary_displacement_m": 3.1086244689504383e-15,
+          "vertices_before": 5,
+          "vertices_after": 6
+        },
+        {
+          "handle": "9C",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 2,
+          "vertices_after": 3
+        },
+        {
+          "handle": "A8",
+          "layer": "虚线",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 7
+        },
+        {
+          "handle": "B5",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 9
+        },
+        {
+          "handle": "11E",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 5,
+          "vertices_after": 6
+        },
+        {
+          "handle": "12A",
+          "layer": "墙体",
+          "boundary_displacement_m": 0.0,
+          "vertices_before": 11,
+          "vertices_after": 12
+        },
+        {
+          "handle": "136",
+          "layer": "墙体",
+          "boundary_displacement_m": 1.7763568394002505e-15,
+          "vertices_before": 5,
+          "vertices_after": 8
+        },
+        {
+          "handle": "13C",
+          "layer": "墙体",
+          "boundary_displacement_m": 2.6645352591003757e-15,
+          "vertices_before": 5,
+          "vertices_after": 7
+        }
+      ]
+    },
+    "measurement_accuracy": "drawing_scale_not_site_measurement"
+  },
+  "features": {
+    "length_m": 18.05,
+    "width_m": 14.309999999999945,
+    "net_area_m2": 194.16149999999945,
+    "perimeter_m": 72.61999999999969,
+    "length_width_ratio": 1.2613556953179643,
+    "cv_compactness": 0.4626584444849984,
+    "cv_rectangularity": 0.7517029913413132,
+    "cv_convexity": 0.8547213790947938,
+    "enclosure_ratio": 0.6736116146014678,
+    "chair_count": 23,
+    "furniture_density": 0.19062789027441207,
+    "sofa_count": 3
+  },
+  "field_status": {
+    "length_m": "computed",
+    "width_m": "computed",
+    "net_area_m2": "computed",
+    "perimeter_m": "computed",
+    "length_width_ratio": "computed",
+    "cv_compactness": "computed",
+    "cv_rectangularity": "computed",
+    "cv_convexity": "computed",
+    "enclosure_ratio": "computed",
+    "chair_count": "computed",
+    "furniture_density": "computed",
+    "sofa_count": "computed"
+  },
+  "field_provenance": {
+    "chair_count": {
+      "count_unit": "complete_furniture_object",
+      "people_capacity_calculated": false,
+      "classification_policy": "chair_or_non_chair_seating_as_sofa",
+      "coverage_confirmed": true,
+      "categories": {
+        "chair": {
+          "confirmed_partial": 23,
+          "complete": true
+        },
+        "sofa": {
+          "confirmed_partial": 3,
+          "complete": true
+        }
+      },
+      "unclassified_objects": [],
+      "category": "chair"
+    },
+    "sofa_count": {
+      "count_unit": "complete_furniture_object",
+      "people_capacity_calculated": false,
+      "classification_policy": "chair_or_non_chair_seating_as_sofa",
+      "coverage_confirmed": true,
+      "categories": {
+        "chair": {
+          "confirmed_partial": 23,
+          "complete": true
+        },
+        "sofa": {
+          "confirmed_partial": 3,
+          "complete": true
+        }
+      },
+      "unclassified_objects": [],
+      "category": "sofa"
+    }
+  },
+  "review": {
+    "schema_version": "dxf-44-5",
+    "dxf_sha256": "c0b82a93324ad7df3b4df77c2dd5d420c29f3e4e4ce2f32013663e9ddfa9e030",
+    "unit": {
+      "insunits": 6,
+      "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+    },
+    "curve_tolerance_m": 0.001,
+    "layers": {
+      "图形细节": {
+        "role": "ignore",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：图形细节；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "墙体": {
+        "role": "wall",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：墙体；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "扫描范围": {
+        "role": "ignore",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：扫描范围；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "柜子": {
+        "role": "cabinet",
+        "confirmed": true,
+        "objects_confirmed": true,
+        "basis": "完整PNG对照DXF图层：柜子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "桌子": {
+        "role": "table",
+        "confirmed": true,
+        "objects_confirmed": true,
+        "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "椅子": {
+        "role": "seating",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：椅子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "玻璃": {
+        "role": "glass",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：玻璃；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "绿植": {
+        "role": "ignore",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "完整PNG对照DXF图层：绿植；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      "虚线": {
+        "role": "virtual",
+        "confirmed": true,
+        "objects_confirmed": false,
+        "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+      }
+    },
+    "boundary": {
+      "candidate_id": "e409006442e19a65",
+      "fixed_exclusions_complete": true,
+      "basis": "对照完整PNG选择净区，不选墙带小面域；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+    },
+    "objects": [
+      {
+        "id": "chair-C3",
+        "handles": [
+          "C3"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-D0",
+        "handles": [
+          "D0"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-DC",
+        "handles": [
+          "DC"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-EE",
+        "handles": [
+          "EE"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-FA",
+        "handles": [
+          "FA"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-100",
+        "handles": [
+          "100"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-106",
+        "handles": [
+          "106"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-10C",
+        "handles": [
+          "10C"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-1E6",
+        "handles": [
+          "1E6"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-1F2",
+        "handles": [
+          "1F2"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-204",
+        "handles": [
+          "204"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-20A",
+        "handles": [
+          "20A"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-210",
+        "handles": [
+          "210"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-216",
+        "handles": [
+          "216"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-222",
+        "handles": [
+          "222"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-22E",
+        "handles": [
+          "22E"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-23A",
+        "handles": [
+          "23A"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-246",
+        "handles": [
+          "246"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-252",
+        "handles": [
+          "252"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-25E",
+        "handles": [
+          "25E"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-271",
+        "handles": [
+          "271"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.55, 0.55]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-27D",
+        "handles": [
+          "27D"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.55, 0.55]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "chair-289",
+        "handles": [
+          "289"
+        ],
+        "role": "chair",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.55, 0.55]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "sofa-295",
+        "handles": [
+          "295"
+        ],
+        "role": "sofa",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.6, 2.35]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "sofa-2A1",
+        "handles": [
+          "2A1"
+        ],
+        "role": "sofa",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[2.0, 2.85]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      },
+      {
+        "id": "sofa-2B3",
+        "handles": [
+          "2B3"
+        ],
+        "role": "sofa",
+        "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[2.2, 2.425]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。"
+      }
+    ],
+    "role_overrides": {},
+    "boundary_bands": [],
+    "furniture_complete": {
+      "confirmed": true,
+      "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+    },
+    "seating_complete": {
+      "confirmed": true,
+      "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+    }
+  },
+  "review_template": {
+    "schema_version": "dxf-44-5",
+    "dxf_sha256": "c0b82a93324ad7df3b4df77c2dd5d420c29f3e4e4ce2f32013663e9ddfa9e030",
+    "unit": null,
+    "curve_tolerance_m": 0.001,
+    "layers": {
+      "图形细节": {
+        "role": "unknown",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "墙体": {
+        "role": "wall",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "扫描范围": {
+        "role": "unknown",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "柜子": {
+        "role": "cabinet",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "桌子": {
+        "role": "table",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "椅子": {
+        "role": "seating",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "玻璃": {
+        "role": "glass",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "绿植": {
+        "role": "unknown",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      },
+      "虚线": {
+        "role": "virtual",
+        "confirmed": false,
+        "objects_confirmed": false,
+        "basis": ""
+      }
+    },
+    "boundary": null,
+    "objects": [],
+    "role_overrides": {},
+    "boundary_bands": [],
+    "furniture_complete": {
+      "confirmed": false,
+      "basis": ""
+    },
+    "seating_complete": {
+      "confirmed": false,
+      "basis": ""
+    }
+  },
+  "layer_counts": {
+    "图形细节": {
+      "POLYLINE": 18
+    },
+    "墙体": {
+      "POLYLINE": 11,
+      "LINE": 6
+    },
+    "扫描范围": {
+      "LINE": 2
+    },
+    "柜子": {
+      "POLYLINE": 1
+    },
+    "桌子": {
+      "POLYLINE": 7
+    },
+    "椅子": {
+      "POLYLINE": 26
+    },
+    "玻璃": {
+      "POLYLINE": 1
+    },
+    "绿植": {
+      "POLYLINE": 4
+    },
+    "虚线": {
+      "POLYLINE": 7
+    }
+  },
+  "entities": [
+    {
+      "handle": "60",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  284.2804884979394,
+                  -3.175
+                ],
+                [
+                  284.4304884979394,
+                  -3.175000000000001
+                ],
+                [
+                  284.4304884979393,
+                  -8.675000000000002
+                ],
+                [
+                  284.2804884979394,
+                  -8.675
+                ],
+                [
+                  284.2804884979394,
+                  -3.175
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "68",
+      "layer": "虚线",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "虚线",
+          "role": "virtual",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  284.2804884979394,
+                  -3.175
+                ],
+                [
+                  284.2804884979395,
+                  3.3
+                ],
+                [
+                  284.2804884979395,
+                  3.5
+                ],
+                [
+                  284.4304884979395,
+                  3.499999999999999
+                ],
+                [
+                  284.4304884979394,
+                  -3.175000000000001
+                ],
+                [
+                  284.2804884979394,
+                  -3.175
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "6E",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  283.3054884979395,
+                  3.3
+                ],
+                [
+                  284.2804884979395,
+                  3.3
+                ],
+                [
+                  284.2804884979395,
+                  3.5
+                ],
+                [
+                  283.3054884979395,
+                  3.5
+                ],
+                [
+                  283.3054884979395,
+                  3.3
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "74",
+      "layer": "虚线",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "虚线",
+          "role": "virtual",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  284.2804884979394,
+                  -8.675
+                ],
+                [
+                  284.2804884979394,
+                  -10.25
+                ],
+                [
+                  284.4304884979394,
+                  -10.25
+                ],
+                [
+                  284.4304884979393,
+                  -8.675000000000002
+                ],
+                [
+                  284.2804884979394,
+                  -8.675
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "7A",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  283.1054884979395,
+                  4.850000000000001
+                ],
+                [
+                  283.1054884979395,
+                  4.65
+                ],
+                [
+                  283.1054884979395,
+                  3.3
+                ],
+                [
+                  283.3054884979395,
+                  3.3
+                ],
+                [
+                  283.3054884979395,
+                  3.5
+                ],
+                [
+                  283.3054884979395,
+                  4.850000000000001
+                ],
+                [
+                  283.1054884979395,
+                  4.850000000000001
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "80",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  276.8054884979395,
+                  4.65
+                ],
+                [
+                  277.0054884979394,
+                  4.65
+                ],
+                [
+                  283.1054884979395,
+                  4.65
+                ],
+                [
+                  283.1054884979395,
+                  4.850000000000001
+                ],
+                [
+                  276.8054884979395,
+                  4.850000000000001
+                ],
+                [
+                  276.8054884979395,
+                  4.65
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "86",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  276.8054884979395,
+                  0.8
+                ],
+                [
+                  276.8054884979395,
+                  1.0
+                ],
+                [
+                  276.8054884979395,
+                  4.65
+                ],
+                [
+                  277.0054884979394,
+                  4.65
+                ],
+                [
+                  277.0054884979394,
+                  0.8
+                ],
+                [
+                  276.8054884979395,
+                  0.8
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "8C",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  275.9804884979394,
+                  0.7999999999999998
+                ],
+                [
+                  276.1804884979394,
+                  0.8000000000000029
+                ],
+                [
+                  276.8054884979395,
+                  0.8
+                ],
+                [
+                  276.8054884979395,
+                  1.0
+                ],
+                [
+                  275.9804884979394,
+                  0.9999999999999998
+                ],
+                [
+                  275.9804884979394,
+                  0.7999999999999998
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "93",
+      "layer": "柜子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "柜子",
+          "role": "cabinet",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  284.0804884979394,
+                  -8.45
+                ],
+                [
+                  284.0804884979394,
+                  -3.45
+                ],
+                [
+                  283.4304884979394,
+                  -3.45
+                ],
+                [
+                  283.4304884979394,
+                  -8.45
+                ],
+                [
+                  284.0804884979394,
+                  -8.45
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "99",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                281.6554884979395,
+                -12.6
+              ],
+              [
+                281.6554884979395,
+                -12.8
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "9A",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                281.6554884979395,
+                -12.8
+              ],
+              [
+                284.4804884979395,
+                -12.8
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "9B",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                284.4804884979395,
+                -12.8
+              ],
+              [
+                284.4804884979395,
+                -10.25
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "9C",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                284.4804884979395,
+                -10.25
+              ],
+              [
+                284.4304884979394,
+                -10.25
+              ],
+              [
+                284.2804884979394,
+                -10.25
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "9D",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                284.2804884979394,
+                -10.25
+              ],
+              [
+                284.2804884979394,
+                -12.6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "9E",
+      "layer": "墙体",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                284.2804884979394,
+                -12.6
+              ],
+              [
+                281.6554884979395,
+                -12.6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "9F",
+      "layer": "虚线",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "虚线",
+          "role": "virtual",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  280.5054884979394,
+                  -12.6
+                ],
+                [
+                  281.6554884979395,
+                  -12.6
+                ],
+                [
+                  281.6554884979395,
+                  -12.8
+                ],
+                [
+                  280.5054884979394,
+                  -12.8
+                ],
+                [
+                  280.5054884979394,
+                  -12.6
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A6",
+      "layer": "扫描范围",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "扫描范围",
+          "role": "ignore",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                277.5054884979394,
+                -12.6
+              ],
+              [
+                277.5054884979394,
+                -10.5
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A7",
+      "layer": "扫描范围",
+      "type": "LINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "扫描范围",
+          "role": "ignore",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                277.5054884979394,
+                -10.5
+              ],
+              [
+                275.7054884979394,
+                -10.5
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "A8",
+      "layer": "虚线",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "虚线",
+          "role": "virtual",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  272.8131639502982,
+                  -13.6
+                ],
+                [
+                  275.7054884979394,
+                  -13.6
+                ],
+                [
+                  275.7054884979394,
+                  -13.4
+                ],
+                [
+                  272.8131639502982,
+                  -13.4
+                ],
+                [
+                  272.8131639502982,
+                  -13.475
+                ],
+                [
+                  272.8131639502982,
+                  -13.525
+                ],
+                [
+                  272.8131639502982,
+                  -13.6
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "AF",
+      "layer": "玻璃",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "玻璃",
+          "role": "glass",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  269.9704884979395,
+                  -13.525
+                ],
+                [
+                  272.8131639502982,
+                  -13.525
+                ],
+                [
+                  272.8131639502982,
+                  -13.475
+                ],
+                [
+                  269.9704884979395,
+                  -13.475
+                ],
+                [
+                  269.9704884979395,
+                  -13.525
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "B5",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  269.9704884979395,
+                  -13.6
+                ],
+                [
+                  272.8131639502982,
+                  -13.6
+                ],
+                [
+                  272.8131639502982,
+                  -13.525
+                ],
+                [
+                  272.8131639502982,
+                  -13.475
+                ],
+                [
+                  272.8131639502982,
+                  -13.4
+                ],
+                [
+                  269.9704884979395,
+                  -13.4
+                ],
+                [
+                  269.9704884979395,
+                  -13.475
+                ],
+                [
+                  269.9704884979395,
+                  -13.525
+                ],
+                [
+                  269.9704884979395,
+                  -13.6
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "BC",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  272.2281639793746,
+                  -11.27140507626193
+                ],
+                [
+                  272.7381639089743,
+                  -11.27140510428845
+                ],
+                [
+                  272.7381639370009,
+                  -10.76140517468875
+                ],
+                [
+                  272.2281640074012,
+                  -10.76140514666223
+                ],
+                [
+                  272.2281639793746,
+                  -11.27140507626193
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "C3",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  272.1531639660774,
+                  -11.34640511758559
+                ],
+                [
+                  272.1531639660774,
+                  -10.68640513336499
+                ],
+                [
+                  272.8131639502981,
+                  -10.68640513336508
+                ],
+                [
+                  272.813163950298,
+                  -11.34640511758569
+                ],
+                [
+                  272.1531639660774,
+                  -11.34640511758559
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "CA",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  271.8804884979394,
+                  -11.90541257629665
+                ],
+                [
+                  271.8804884979394,
+                  -11.10541257629665
+                ],
+                [
+                  271.1304884979394,
+                  -11.10541257629665
+                ],
+                [
+                  271.1304884979394,
+                  -11.90541257629665
+                ],
+                [
+                  271.8804884979394,
+                  -11.90541257629665
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "D0",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  272.1531639660776,
+                  -12.26554953065259
+                ],
+                [
+                  272.1531639660774,
+                  -11.60554954643198
+                ],
+                [
+                  272.8131639502981,
+                  -11.60554954643189
+                ],
+                [
+                  272.8131639502982,
+                  -12.26554953065249
+                ],
+                [
+                  272.1531639660776,
+                  -12.26554953065259
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "D6",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  272.2281639793748,
+                  -12.1905494893289
+                ],
+                [
+                  272.7381639089745,
+                  -12.19054951735527
+                ],
+                [
+                  272.7381639370009,
+                  -11.68054958775557
+                ],
+                [
+                  272.2281640074012,
+                  -11.6805495597292
+                ],
+                [
+                  272.2281639793748,
+                  -12.1905494893289
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "DC",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.8578130298015,
+                  -12.26554953065268
+                ],
+                [
+                  270.8578130298015,
+                  -11.60554954643207
+                ],
+                [
+                  270.1978130455809,
+                  -11.60554954643207
+                ],
+                [
+                  270.1978130455809,
+                  -12.26554953065268
+                ],
+                [
+                  270.8578130298015,
+                  -12.26554953065268
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "E2",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.7828130165042,
+                  -12.190549489329
+                ],
+                [
+                  270.2728130869045,
+                  -12.19054951735545
+                ],
+                [
+                  270.2728130588781,
+                  -11.68054958775575
+                ],
+                [
+                  270.7828129884778,
+                  -11.6805495597293
+                ],
+                [
+                  270.7828130165042,
+                  -12.190549489329
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "E8",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.7828130165042,
+                  -11.27140507626182
+                ],
+                [
+                  270.2728130869045,
+                  -11.27140510428827
+                ],
+                [
+                  270.2728130588781,
+                  -10.76140517468857
+                ],
+                [
+                  270.7828129884778,
+                  -10.76140514666212
+                ],
+                [
+                  270.7828130165042,
+                  -11.27140507626182
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "EE",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.8578130298015,
+                  -11.3464051175855
+                ],
+                [
+                  270.8578130298015,
+                  -10.6864051333649
+                ],
+                [
+                  270.1978130455809,
+                  -10.6864051333649
+                ],
+                [
+                  270.1978130455809,
+                  -11.3464051175855
+                ],
+                [
+                  270.8578130298015,
+                  -11.3464051175855
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "F4",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  275.1978699491559,
+                  -11.47842414185123
+                ],
+                [
+                  275.1978699491559,
+                  -10.67842414185123
+                ],
+                [
+                  274.4478699491559,
+                  -10.67842414185123
+                ],
+                [
+                  274.4478699491559,
+                  -11.47842414185123
+                ],
+                [
+                  275.1978699491559,
+                  -11.47842414185123
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "FA",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  281.8754884979395,
+                  -4.17
+                ],
+                [
+                  282.3354884979395,
+                  -4.17
+                ],
+                [
+                  282.3354884979395,
+                  -4.63
+                ],
+                [
+                  281.8754884979395,
+                  -4.63
+                ],
+                [
+                  281.8754884979395,
+                  -4.17
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "100",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  281.8754884979395,
+                  -5.07
+                ],
+                [
+                  282.3354884979395,
+                  -5.07
+                ],
+                [
+                  282.3354884979395,
+                  -5.53
+                ],
+                [
+                  281.8754884979395,
+                  -5.53
+                ],
+                [
+                  281.8754884979395,
+                  -5.07
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "106",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  281.8754884979395,
+                  -5.97
+                ],
+                [
+                  282.3354884979395,
+                  -5.97
+                ],
+                [
+                  282.3354884979395,
+                  -6.43
+                ],
+                [
+                  281.8754884979395,
+                  -6.43
+                ],
+                [
+                  281.8754884979395,
+                  -5.97
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "10C",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  281.8754884979395,
+                  -6.87
+                ],
+                [
+                  282.3354884979395,
+                  -6.87
+                ],
+                [
+                  282.3354884979395,
+                  -7.33
+                ],
+                [
+                  281.8754884979395,
+                  -7.33
+                ],
+                [
+                  281.8754884979395,
+                  -6.87
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "112",
+      "layer": "虚线",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "虚线",
+          "role": "virtual",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  275.9804884979395,
+                  -2.8
+                ],
+                [
+                  275.9804884979394,
+                  0.7999999999999998
+                ],
+                [
+                  276.1804884979394,
+                  0.8000000000000029
+                ],
+                [
+                  276.1804884979395,
+                  -2.799999999999997
+                ],
+                [
+                  275.9804884979395,
+                  -2.8
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "118",
+      "layer": "虚线",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "虚线",
+          "role": "virtual",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  269.9704884979395,
+                  -2.8
+                ],
+                [
+                  275.9804884979395,
+                  -2.8
+                ],
+                [
+                  275.9804884979395,
+                  -3.0
+                ],
+                [
+                  269.9704884979395,
+                  -3.0
+                ],
+                [
+                  269.9704884979395,
+                  -2.8
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "11E",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  269.8404884979395,
+                  -3.5
+                ],
+                [
+                  269.8404884979395,
+                  -2.8
+                ],
+                [
+                  269.9704884979395,
+                  -2.8
+                ],
+                [
+                  269.9704884979395,
+                  -3.0
+                ],
+                [
+                  269.9704884979395,
+                  -3.5
+                ],
+                [
+                  269.8404884979395,
+                  -3.5
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "124",
+      "layer": "虚线",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "虚线",
+          "role": "virtual",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  269.8404884979395,
+                  -5.5
+                ],
+                [
+                  269.9704884979395,
+                  -5.5
+                ],
+                [
+                  269.9704884979395,
+                  -3.5
+                ],
+                [
+                  269.8404884979395,
+                  -3.5
+                ],
+                [
+                  269.8404884979395,
+                  -5.5
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "12A",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  280.5054884979394,
+                  -12.8
+                ],
+                [
+                  277.3054884979395,
+                  -12.8
+                ],
+                [
+                  277.3054884979395,
+                  -10.7
+                ],
+                [
+                  275.9054884979394,
+                  -10.7
+                ],
+                [
+                  275.9054884979394,
+                  -13.6
+                ],
+                [
+                  275.7054884979394,
+                  -13.6
+                ],
+                [
+                  275.7054884979394,
+                  -13.4
+                ],
+                [
+                  275.7054884979394,
+                  -10.5
+                ],
+                [
+                  277.5054884979394,
+                  -10.5
+                ],
+                [
+                  277.5054884979394,
+                  -12.6
+                ],
+                [
+                  280.5054884979394,
+                  -12.6
+                ],
+                [
+                  280.5054884979394,
+                  -12.8
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "136",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  269.8404884979395,
+                  -13.6
+                ],
+                [
+                  269.8404884979395,
+                  -5.5
+                ],
+                [
+                  269.9704884979395,
+                  -5.5
+                ],
+                [
+                  269.9704884979395,
+                  -13.4
+                ],
+                [
+                  269.9704884979395,
+                  -13.475
+                ],
+                [
+                  269.9704884979395,
+                  -13.525
+                ],
+                [
+                  269.9704884979395,
+                  -13.6
+                ],
+                [
+                  269.8404884979395,
+                  -13.6
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "13C",
+      "layer": "墙体",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "墙体",
+          "role": "wall",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  277.1304884979394,
+                  -3.9
+                ],
+                [
+                  275.9804884979395,
+                  -3.9
+                ],
+                [
+                  275.9804884979395,
+                  -3.0
+                ],
+                [
+                  275.9804884979395,
+                  -2.8
+                ],
+                [
+                  276.1804884979395,
+                  -2.799999999999997
+                ],
+                [
+                  277.1304884979394,
+                  -2.8
+                ],
+                [
+                  277.1304884979394,
+                  -3.9
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "142",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  276.6570893979394,
+                  -5.5535989
+                ],
+                [
+                  276.5945479979395,
+                  -5.4700361
+                ],
+                [
+                  276.5268483979394,
+                  -5.3905948
+                ],
+                [
+                  276.4542614979395,
+                  -5.3155927
+                ],
+                [
+                  276.3770777979395,
+                  -5.2453302
+                ],
+                [
+                  276.2956059979394,
+                  -5.1800882
+                ],
+                [
+                  276.2101722979394,
+                  -5.1201278
+                ],
+                [
+                  276.1211184979394,
+                  -5.0656891
+                ],
+                [
+                  276.0288008979394,
+                  -5.0169898
+                ],
+                [
+                  275.9335888979394,
+                  -4.9742248
+                ],
+                [
+                  275.8358635979395,
+                  -4.9375653
+                ],
+                [
+                  275.7360159979394,
+                  -4.9071579
+                ],
+                [
+                  275.6344455979395,
+                  -4.8831242
+                ],
+                [
+                  275.5315588979395,
+                  -4.8655606
+                ],
+                [
+                  275.4277674979394,
+                  -4.8545372
+                ],
+                [
+                  275.3234868979395,
+                  -4.8500982
+                ],
+                [
+                  275.2191341979395,
+                  -4.8522613
+                ],
+                [
+                  275.1151269979395,
+                  -4.8610178
+                ],
+                [
+                  275.0118815979395,
+                  -4.8763328
+                ],
+                [
+                  274.9098110979394,
+                  -4.898145
+                ],
+                [
+                  274.8093238979395,
+                  -4.926367
+                ],
+                [
+                  274.7108220979395,
+                  -4.960886
+                ],
+                [
+                  274.6146998979394,
+                  -5.0015638
+                ],
+                [
+                  274.5213418979395,
+                  -5.0482376
+                ],
+                [
+                  274.4311216979394,
+                  -5.1007206
+                ],
+                [
+                  274.3444002979394,
+                  -5.158803
+                ],
+                [
+                  274.2615246979395,
+                  -5.2222521
+                ],
+                [
+                  274.1828265979394,
+                  -5.2908142
+                ],
+                [
+                  274.1086207979395,
+                  -5.364215
+                ],
+                [
+                  274.0392042979395,
+                  -5.4421605
+                ],
+                [
+                  273.9748548979395,
+                  -5.5243391
+                ],
+                [
+                  273.9158300979395,
+                  -5.6104218
+                ],
+                [
+                  273.8623659979394,
+                  -5.7000641
+                ],
+                [
+                  273.8146765979395,
+                  -5.7929075
+                ],
+                [
+                  273.7729526979394,
+                  -5.8885802
+                ],
+                [
+                  273.7373613979394,
+                  -5.9866996
+                ],
+                [
+                  273.7080448979394,
+                  -6.086873
+                ],
+                [
+                  273.6851205979394,
+                  -6.1886995
+                ],
+                [
+                  273.6686802979394,
+                  -6.2917717
+                ],
+                [
+                  273.6587897979394,
+                  -6.3956771
+                ],
+                [
+                  273.6554884979395,
+                  -6.5
+                ],
+                [
+                  273.6587897979394,
+                  -6.6043229
+                ],
+                [
+                  273.6686802979394,
+                  -6.7082283
+                ],
+                [
+                  273.6851205979394,
+                  -6.8113005
+                ],
+                [
+                  273.7080448979394,
+                  -6.913127
+                ],
+                [
+                  273.7373613979394,
+                  -7.0133004
+                ],
+                [
+                  273.7729526979394,
+                  -7.1114198
+                ],
+                [
+                  273.8146765979395,
+                  -7.2070925
+                ],
+                [
+                  273.8623659979394,
+                  -7.2999359
+                ],
+                [
+                  273.9158300979395,
+                  -7.3895782
+                ],
+                [
+                  273.9748548979395,
+                  -7.4756609
+                ],
+                [
+                  274.0392042979395,
+                  -7.5578395
+                ],
+                [
+                  274.1086207979395,
+                  -7.635785
+                ],
+                [
+                  274.1828265979394,
+                  -7.7091858
+                ],
+                [
+                  274.2615246979395,
+                  -7.7777479
+                ],
+                [
+                  274.3444002979394,
+                  -7.841197
+                ],
+                [
+                  274.4311216979394,
+                  -7.8992794
+                ],
+                [
+                  274.5213418979395,
+                  -7.9517624
+                ],
+                [
+                  274.6146998979394,
+                  -7.9984362
+                ],
+                [
+                  274.7108220979395,
+                  -8.039114
+                ],
+                [
+                  274.8093238979395,
+                  -8.073633
+                ],
+                [
+                  274.9098110979394,
+                  -8.101855
+                ],
+                [
+                  275.0118815979395,
+                  -8.1236672
+                ],
+                [
+                  275.1151269979395,
+                  -8.1389822
+                ],
+                [
+                  275.2191341979395,
+                  -8.1477387
+                ],
+                [
+                  275.3234868979395,
+                  -8.1499018
+                ],
+                [
+                  275.4277674979394,
+                  -8.1454628
+                ],
+                [
+                  275.5315588979395,
+                  -8.1344394
+                ],
+                [
+                  275.6344455979395,
+                  -8.1168758
+                ],
+                [
+                  275.7360159979394,
+                  -8.0928421
+                ],
+                [
+                  275.8358635979395,
+                  -8.0624347
+                ],
+                [
+                  275.9335888979394,
+                  -8.0257752
+                ],
+                [
+                  276.0288008979394,
+                  -7.9830102
+                ],
+                [
+                  276.1211184979394,
+                  -7.9343109
+                ],
+                [
+                  276.2101722979394,
+                  -7.8798722
+                ],
+                [
+                  276.2956059979394,
+                  -7.8199118
+                ],
+                [
+                  276.3770777979395,
+                  -7.7546698
+                ],
+                [
+                  276.4542614979395,
+                  -7.6844073
+                ],
+                [
+                  276.5268483979394,
+                  -7.6094052
+                ],
+                [
+                  276.5945479979395,
+                  -7.5299639
+                ],
+                [
+                  276.6570893979394,
+                  -7.4464011
+                ],
+                [
+                  276.1410235979395,
+                  -7.085048
+                ],
+                [
+                  276.1023615979395,
+                  -7.136705
+                ],
+                [
+                  276.0605109979394,
+                  -7.1858141
+                ],
+                [
+                  276.0156390979395,
+                  -7.232179
+                ],
+                [
+                  275.9679254979395,
+                  -7.2756141
+                ],
+                [
+                  275.9175611979394,
+                  -7.3159455
+                ],
+                [
+                  275.8647475979395,
+                  -7.3530119
+                ],
+                [
+                  275.8096960979394,
+                  -7.3866649
+                ],
+                [
+                  275.7526270979395,
+                  -7.4167699
+                ],
+                [
+                  275.6937687979395,
+                  -7.4432065
+                ],
+                [
+                  275.6333567979394,
+                  -7.4658687
+                ],
+                [
+                  275.5716327979395,
+                  -7.484666
+                ],
+                [
+                  275.5088437979394,
+                  -7.4995232
+                ],
+                [
+                  275.4452410979395,
+                  -7.5103807
+                ],
+                [
+                  275.3810791979395,
+                  -7.5171952
+                ],
+                [
+                  275.3166147979395,
+                  -7.5199393
+                ],
+                [
+                  275.2521057979395,
+                  -7.5186021
+                ],
+                [
+                  275.1878104979394,
+                  -7.513189
+                ],
+                [
+                  275.1239860979395,
+                  -7.5037215
+                ],
+                [
+                  275.0608878979394,
+                  -7.4902376
+                ],
+                [
+                  274.9987685979394,
+                  -7.4727913
+                ],
+                [
+                  274.9378765979395,
+                  -7.4514523
+                ],
+                [
+                  274.8784555979395,
+                  -7.426306
+                ],
+                [
+                  274.8207432979394,
+                  -7.3974531
+                ],
+                [
+                  274.7649708979395,
+                  -7.3650091
+                ],
+                [
+                  274.7113611979394,
+                  -7.3291036
+                ],
+                [
+                  274.6601290979394,
+                  -7.2898805
+                ],
+                [
+                  274.6114792979395,
+                  -7.2474966
+                ],
+                [
+                  274.5656065979394,
+                  -7.2021217
+                ],
+                [
+                  274.5226945979394,
+                  -7.1539371
+                ],
+                [
+                  274.4829149979395,
+                  -7.1031358
+                ],
+                [
+                  274.4464268979394,
+                  -7.0499211
+                ],
+                [
+                  274.4133763979394,
+                  -6.9945058
+                ],
+                [
+                  274.3838956979395,
+                  -6.9371118
+                ],
+                [
+                  274.3581027979395,
+                  -6.8779686
+                ],
+                [
+                  274.3361007979394,
+                  -6.817313
+                ],
+                [
+                  274.3179778979394,
+                  -6.7553876
+                ],
+                [
+                  274.3038064979394,
+                  -6.6924403
+                ],
+                [
+                  274.2936434979395,
+                  -6.6287229
+                ],
+                [
+                  274.2875292979394,
+                  -6.5644905
+                ],
+                [
+                  274.2854884979395,
+                  -6.5
+                ],
+                [
+                  274.2875292979394,
+                  -6.4355095
+                ],
+                [
+                  274.2936434979395,
+                  -6.3712771
+                ],
+                [
+                  274.3038064979394,
+                  -6.3075597
+                ],
+                [
+                  274.3179778979394,
+                  -6.2446124
+                ],
+                [
+                  274.3361007979394,
+                  -6.182687
+                ],
+                [
+                  274.3581027979395,
+                  -6.1220314
+                ],
+                [
+                  274.3838956979395,
+                  -6.0628882
+                ],
+                [
+                  274.4133763979394,
+                  -6.0054942
+                ],
+                [
+                  274.4464268979394,
+                  -5.9500789
+                ],
+                [
+                  274.4829149979395,
+                  -5.8968642
+                ],
+                [
+                  274.5226945979394,
+                  -5.8460629
+                ],
+                [
+                  274.5656065979394,
+                  -5.7978783
+                ],
+                [
+                  274.6114792979395,
+                  -5.7525034
+                ],
+                [
+                  274.6601290979394,
+                  -5.7101195
+                ],
+                [
+                  274.7113611979394,
+                  -5.6708964
+                ],
+                [
+                  274.7649708979395,
+                  -5.6349909
+                ],
+                [
+                  274.8207432979394,
+                  -5.6025469
+                ],
+                [
+                  274.8784555979395,
+                  -5.573694
+                ],
+                [
+                  274.9378765979395,
+                  -5.5485477
+                ],
+                [
+                  274.9987685979394,
+                  -5.5272087
+                ],
+                [
+                  275.0608878979394,
+                  -5.5097624
+                ],
+                [
+                  275.1239860979395,
+                  -5.4962785
+                ],
+                [
+                  275.1878104979394,
+                  -5.486811
+                ],
+                [
+                  275.2521057979395,
+                  -5.4813979
+                ],
+                [
+                  275.3166147979395,
+                  -5.4800607
+                ],
+                [
+                  275.3810791979395,
+                  -5.4828048
+                ],
+                [
+                  275.4452410979395,
+                  -5.4896193
+                ],
+                [
+                  275.5088437979394,
+                  -5.5004768
+                ],
+                [
+                  275.5716327979395,
+                  -5.515334
+                ],
+                [
+                  275.6333567979394,
+                  -5.5341313
+                ],
+                [
+                  275.6937687979395,
+                  -5.5567935
+                ],
+                [
+                  275.7526270979395,
+                  -5.5832301
+                ],
+                [
+                  275.8096960979394,
+                  -5.6133351
+                ],
+                [
+                  275.8647475979395,
+                  -5.6469881
+                ],
+                [
+                  275.9175611979394,
+                  -5.6840545
+                ],
+                [
+                  275.9679254979395,
+                  -5.7243859
+                ],
+                [
+                  276.0156390979395,
+                  -5.767821
+                ],
+                [
+                  276.0605109979394,
+                  -5.8141859
+                ],
+                [
+                  276.1023615979395,
+                  -5.863295
+                ],
+                [
+                  276.1410235979395,
+                  -5.914952
+                ],
+                [
+                  276.6570893979394,
+                  -5.5535989
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "1E6",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  275.1954884979394,
+                  -5.86
+                ],
+                [
+                  274.7154884979395,
+                  -5.86
+                ],
+                [
+                  274.7154884979395,
+                  -6.34
+                ],
+                [
+                  275.1954884979394,
+                  -6.34
+                ],
+                [
+                  275.1954884979394,
+                  -5.86
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "1EC",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  275.1204884979394,
+                  -5.935
+                ],
+                [
+                  275.1204884979394,
+                  -6.265
+                ],
+                [
+                  274.7904884979395,
+                  -6.265
+                ],
+                [
+                  274.7904884979395,
+                  -5.935
+                ],
+                [
+                  275.1204884979394,
+                  -5.935
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "1F2",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  275.1954884979394,
+                  -6.71
+                ],
+                [
+                  274.7154884979395,
+                  -6.71
+                ],
+                [
+                  274.7154884979395,
+                  -7.19
+                ],
+                [
+                  275.1954884979394,
+                  -7.19
+                ],
+                [
+                  275.1954884979394,
+                  -6.71
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "1F8",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  275.1204884979394,
+                  -6.785
+                ],
+                [
+                  275.1204884979394,
+                  -7.115
+                ],
+                [
+                  274.7904884979395,
+                  -7.115
+                ],
+                [
+                  274.7904884979395,
+                  -6.785
+                ],
+                [
+                  275.1204884979394,
+                  -6.785
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "1FE",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  281.7054884979394,
+                  -7.75
+                ],
+                [
+                  281.7054884979394,
+                  -3.85
+                ],
+                [
+                  279.6054884979395,
+                  -3.85
+                ],
+                [
+                  279.6054884979395,
+                  -7.75
+                ],
+                [
+                  281.7054884979394,
+                  -7.75
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "204",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  279.4354884979394,
+                  -4.17
+                ],
+                [
+                  278.9754884979395,
+                  -4.17
+                ],
+                [
+                  278.9754884979395,
+                  -4.63
+                ],
+                [
+                  279.4354884979394,
+                  -4.63
+                ],
+                [
+                  279.4354884979394,
+                  -4.17
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "20A",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  279.4354884979394,
+                  -5.07
+                ],
+                [
+                  278.9754884979395,
+                  -5.07
+                ],
+                [
+                  278.9754884979395,
+                  -5.53
+                ],
+                [
+                  279.4354884979394,
+                  -5.53
+                ],
+                [
+                  279.4354884979394,
+                  -5.07
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "210",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  279.4354884979394,
+                  -5.97
+                ],
+                [
+                  278.9754884979395,
+                  -5.97
+                ],
+                [
+                  278.9754884979395,
+                  -6.43
+                ],
+                [
+                  279.4354884979394,
+                  -6.43
+                ],
+                [
+                  279.4354884979394,
+                  -5.97
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "216",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  279.4354884979394,
+                  -6.87
+                ],
+                [
+                  278.9754884979395,
+                  -6.87
+                ],
+                [
+                  278.9754884979395,
+                  -7.33
+                ],
+                [
+                  279.4354884979394,
+                  -7.33
+                ],
+                [
+                  279.4354884979394,
+                  -6.87
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "21C",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  282.8054884979395,
+                  -0.575
+                ],
+                [
+                  282.8054884979395,
+                  0.375
+                ],
+                [
+                  277.4054884979395,
+                  0.375
+                ],
+                [
+                  277.4054884979395,
+                  -0.575
+                ],
+                [
+                  282.8054884979395,
+                  -0.575
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "222",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  278.3554884979395,
+                  0.55
+                ],
+                [
+                  278.3554884979395,
+                  1.05
+                ],
+                [
+                  277.8554884979395,
+                  1.05
+                ],
+                [
+                  277.8554884979395,
+                  0.55
+                ],
+                [
+                  278.3554884979395,
+                  0.55
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "228",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  278.2804884979395,
+                  0.625
+                ],
+                [
+                  277.9304884979395,
+                  0.625
+                ],
+                [
+                  277.9304884979395,
+                  0.975
+                ],
+                [
+                  278.2804884979395,
+                  0.975
+                ],
+                [
+                  278.2804884979395,
+                  0.625
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "22E",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  280.3554884979395,
+                  0.55
+                ],
+                [
+                  280.3554884979395,
+                  1.05
+                ],
+                [
+                  279.8554884979395,
+                  1.05
+                ],
+                [
+                  279.8554884979395,
+                  0.55
+                ],
+                [
+                  280.3554884979395,
+                  0.55
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "234",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  280.2804884979395,
+                  0.625
+                ],
+                [
+                  279.9304884979395,
+                  0.625
+                ],
+                [
+                  279.9304884979395,
+                  0.975
+                ],
+                [
+                  280.2804884979395,
+                  0.975
+                ],
+                [
+                  280.2804884979395,
+                  0.625
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "23A",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  282.3554884979395,
+                  0.55
+                ],
+                [
+                  282.3554884979395,
+                  1.05
+                ],
+                [
+                  281.8554884979395,
+                  1.05
+                ],
+                [
+                  281.8554884979395,
+                  0.55
+                ],
+                [
+                  282.3554884979395,
+                  0.55
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "240",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  282.2804884979395,
+                  0.625
+                ],
+                [
+                  281.9304884979395,
+                  0.625
+                ],
+                [
+                  281.9304884979395,
+                  0.975
+                ],
+                [
+                  282.2804884979395,
+                  0.975
+                ],
+                [
+                  282.2804884979395,
+                  0.625
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "246",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  277.8554884979395,
+                  -0.75
+                ],
+                [
+                  277.8554884979395,
+                  -1.25
+                ],
+                [
+                  278.3554884979395,
+                  -1.25
+                ],
+                [
+                  278.3554884979395,
+                  -0.75
+                ],
+                [
+                  277.8554884979395,
+                  -0.75
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "24C",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  277.9304884979395,
+                  -0.825
+                ],
+                [
+                  278.2804884979395,
+                  -0.825
+                ],
+                [
+                  278.2804884979395,
+                  -1.175
+                ],
+                [
+                  277.9304884979395,
+                  -1.175
+                ],
+                [
+                  277.9304884979395,
+                  -0.825
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "252",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  279.8554884979395,
+                  -0.75
+                ],
+                [
+                  279.8554884979395,
+                  -1.25
+                ],
+                [
+                  280.3554884979395,
+                  -1.25
+                ],
+                [
+                  280.3554884979395,
+                  -0.75
+                ],
+                [
+                  279.8554884979395,
+                  -0.75
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "258",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  279.9304884979395,
+                  -0.825
+                ],
+                [
+                  280.2804884979395,
+                  -0.825
+                ],
+                [
+                  280.2804884979395,
+                  -1.175
+                ],
+                [
+                  279.9304884979395,
+                  -1.175
+                ],
+                [
+                  279.9304884979395,
+                  -0.825
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "25E",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  281.8554884979395,
+                  -0.75
+                ],
+                [
+                  281.8554884979395,
+                  -1.25
+                ],
+                [
+                  282.3554884979395,
+                  -1.25
+                ],
+                [
+                  282.3554884979395,
+                  -0.75
+                ],
+                [
+                  281.8554884979395,
+                  -0.75
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "264",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  281.9304884979395,
+                  -0.825
+                ],
+                [
+                  282.2804884979395,
+                  -0.825
+                ],
+                [
+                  282.2804884979395,
+                  -1.175
+                ],
+                [
+                  281.9304884979395,
+                  -1.175
+                ],
+                [
+                  281.9304884979395,
+                  -0.825
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "26B",
+      "layer": "绿植",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "绿植",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  282.7554884979394,
+                  4.26
+                ],
+                [
+                  282.7554884979394,
+                  4.54
+                ],
+                [
+                  277.2554884979394,
+                  4.54
+                ],
+                [
+                  277.2554884979394,
+                  4.26
+                ],
+                [
+                  282.7554884979394,
+                  4.26
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "271",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  278.3804884979394,
+                  3.425
+                ],
+                [
+                  278.3804884979394,
+                  3.975
+                ],
+                [
+                  277.8304884979394,
+                  3.975
+                ],
+                [
+                  277.8304884979394,
+                  3.425
+                ],
+                [
+                  278.3804884979394,
+                  3.425
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "277",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  278.3054884979395,
+                  3.5
+                ],
+                [
+                  277.9054884979395,
+                  3.5
+                ],
+                [
+                  277.9054884979395,
+                  3.9
+                ],
+                [
+                  278.3054884979395,
+                  3.9
+                ],
+                [
+                  278.3054884979395,
+                  3.5
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "27D",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  280.2804884979395,
+                  3.425
+                ],
+                [
+                  280.2804884979395,
+                  3.975
+                ],
+                [
+                  279.7304884979395,
+                  3.975
+                ],
+                [
+                  279.7304884979395,
+                  3.425
+                ],
+                [
+                  280.2804884979395,
+                  3.425
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "283",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  280.2054884979394,
+                  3.5
+                ],
+                [
+                  279.8054884979395,
+                  3.5
+                ],
+                [
+                  279.8054884979395,
+                  3.9
+                ],
+                [
+                  280.2054884979394,
+                  3.9
+                ],
+                [
+                  280.2054884979394,
+                  3.5
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "289",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  282.1804884979395,
+                  3.425
+                ],
+                [
+                  282.1804884979395,
+                  3.975
+                ],
+                [
+                  281.6304884979394,
+                  3.975
+                ],
+                [
+                  281.6304884979394,
+                  3.425
+                ],
+                [
+                  282.1804884979395,
+                  3.425
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "28F",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  282.1054884979395,
+                  3.5
+                ],
+                [
+                  281.7054884979394,
+                  3.5
+                ],
+                [
+                  281.7054884979394,
+                  3.9
+                ],
+                [
+                  282.1054884979395,
+                  3.9
+                ],
+                [
+                  282.1054884979395,
+                  3.5
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "295",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.6054884979395,
+                  -8.425
+                ],
+                [
+                  270.6054884979395,
+                  -6.075
+                ],
+                [
+                  270.0054884979394,
+                  -6.075
+                ],
+                [
+                  270.0054884979394,
+                  -8.425
+                ],
+                [
+                  270.6054884979395,
+                  -8.425
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "29B",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.5254884979395,
+                  -8.345
+                ],
+                [
+                  270.0854884979394,
+                  -8.345
+                ],
+                [
+                  270.0854884979394,
+                  -6.155
+                ],
+                [
+                  270.5254884979395,
+                  -6.155
+                ],
+                [
+                  270.5254884979395,
+                  -8.345
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "2A1",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  280.5054884979394,
+                  -11.75
+                ],
+                [
+                  280.5054884979394,
+                  -12.45
+                ],
+                [
+                  278.3554884979395,
+                  -12.45
+                ],
+                [
+                  277.7054884979394,
+                  -12.45
+                ],
+                [
+                  277.6554884979395,
+                  -12.45
+                ],
+                [
+                  277.6554884979395,
+                  -10.45
+                ],
+                [
+                  278.3554884979395,
+                  -10.45
+                ],
+                [
+                  278.3554884979395,
+                  -11.75
+                ],
+                [
+                  280.5054884979394,
+                  -11.75
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "2AB",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  277.7354884979395,
+                  -12.37
+                ],
+                [
+                  277.7354884979395,
+                  -10.53
+                ],
+                [
+                  278.2754884979395,
+                  -10.53
+                ],
+                [
+                  278.2754884979395,
+                  -11.83
+                ],
+                [
+                  280.4254884979395,
+                  -11.83
+                ],
+                [
+                  280.4254884979395,
+                  -12.37
+                ],
+                [
+                  277.7354884979395,
+                  -12.37
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "2B3",
+      "layer": "椅子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "椅子",
+          "role": "seating",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  284.0554884979395,
+                  -12.45
+                ],
+                [
+                  281.6554884979395,
+                  -12.45
+                ],
+                [
+                  281.6554884979395,
+                  -11.75
+                ],
+                [
+                  283.4304884979395,
+                  -11.75
+                ],
+                [
+                  283.4304884979395,
+                  -10.25
+                ],
+                [
+                  284.0804884979394,
+                  -10.25
+                ],
+                [
+                  284.0804884979394,
+                  -12.35
+                ],
+                [
+                  284.0554884979395,
+                  -12.35
+                ],
+                [
+                  284.0554884979395,
+                  -12.45
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "2BD",
+      "layer": "图形细节",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "图形细节",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  283.9754884979395,
+                  -12.37
+                ],
+                [
+                  281.7354884979395,
+                  -12.37
+                ],
+                [
+                  281.7354884979395,
+                  -11.83
+                ],
+                [
+                  283.5104884979394,
+                  -11.83
+                ],
+                [
+                  283.5104884979394,
+                  -10.33
+                ],
+                [
+                  284.0004884979394,
+                  -10.33
+                ],
+                [
+                  284.0004884979394,
+                  -12.27
+                ],
+                [
+                  283.9754884979395,
+                  -12.27
+                ],
+                [
+                  283.9754884979395,
+                  -12.37
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "2C7",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  279.6054884979395,
+                  -11.425
+                ],
+                [
+                  279.6054884979395,
+                  -10.575
+                ],
+                [
+                  278.6054884979395,
+                  -10.575
+                ],
+                [
+                  278.6054884979395,
+                  -11.425
+                ],
+                [
+                  279.6054884979395,
+                  -11.425
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "2CD",
+      "layer": "桌子",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "桌子",
+          "role": "table",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  282.8054884979395,
+                  -11.425
+                ],
+                [
+                  282.8054884979395,
+                  -10.575
+                ],
+                [
+                  281.8054884979395,
+                  -10.575
+                ],
+                [
+                  281.8054884979395,
+                  -11.425
+                ],
+                [
+                  282.8054884979395,
+                  -11.425
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "2D3",
+      "layer": "绿植",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "绿植",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.5554884979395,
+                  -12.9
+                ],
+                [
+                  270.5549531979394,
+                  -12.9163508
+                ],
+                [
+                  270.5533496979394,
+                  -12.9326315
+                ],
+                [
+                  270.5506847979394,
+                  -12.9487726
+                ],
+                [
+                  270.5469699979395,
+                  -12.9647048
+                ],
+                [
+                  270.5422209979395,
+                  -12.9803599
+                ],
+                [
+                  270.5364583979394,
+                  -12.9956709
+                ],
+                [
+                  270.5297066979394,
+                  -13.0105722
+                ],
+                [
+                  270.5219948979395,
+                  -13.025
+                ],
+                [
+                  270.5133558979394,
+                  -13.0388926
+                ],
+                [
+                  270.5038267979394,
+                  -13.0521904
+                ],
+                [
+                  270.4934484979394,
+                  -13.0648365
+                ],
+                [
+                  270.4822651979395,
+                  -13.0767767
+                ],
+                [
+                  270.4703249979394,
+                  -13.08796
+                ],
+                [
+                  270.4576788979394,
+                  -13.0983383
+                ],
+                [
+                  270.4443810979395,
+                  -13.1078674
+                ],
+                [
+                  270.4304884979395,
+                  -13.1165064
+                ],
+                [
+                  270.4160606979394,
+                  -13.1242182
+                ],
+                [
+                  270.4011593979395,
+                  -13.1309699
+                ],
+                [
+                  270.3858483979395,
+                  -13.1367325
+                ],
+                [
+                  270.3701932979395,
+                  -13.1414815
+                ],
+                [
+                  270.3542610979395,
+                  -13.1451963
+                ],
+                [
+                  270.3381199979394,
+                  -13.1478612
+                ],
+                [
+                  270.3218392979394,
+                  -13.1494647
+                ],
+                [
+                  270.3054884979395,
+                  -13.15
+                ],
+                [
+                  270.2891376979395,
+                  -13.1494647
+                ],
+                [
+                  270.2728569979395,
+                  -13.1478612
+                ],
+                [
+                  270.2567158979394,
+                  -13.1451963
+                ],
+                [
+                  270.2407836979394,
+                  -13.1414815
+                ],
+                [
+                  270.2251285979394,
+                  -13.1367325
+                ],
+                [
+                  270.2098175979394,
+                  -13.1309699
+                ],
+                [
+                  270.1949162979395,
+                  -13.1242182
+                ],
+                [
+                  270.1804884979395,
+                  -13.1165064
+                ],
+                [
+                  270.1665958979394,
+                  -13.1078674
+                ],
+                [
+                  270.1532980979395,
+                  -13.0983383
+                ],
+                [
+                  270.1406519979395,
+                  -13.08796
+                ],
+                [
+                  270.1287117979394,
+                  -13.0767767
+                ],
+                [
+                  270.1175284979395,
+                  -13.0648365
+                ],
+                [
+                  270.1071501979395,
+                  -13.0521904
+                ],
+                [
+                  270.0976210979395,
+                  -13.0388926
+                ],
+                [
+                  270.0889820979394,
+                  -13.025
+                ],
+                [
+                  270.0812702979395,
+                  -13.0105722
+                ],
+                [
+                  270.0745185979395,
+                  -12.9956709
+                ],
+                [
+                  270.0687559979394,
+                  -12.9803599
+                ],
+                [
+                  270.0640069979394,
+                  -12.9647048
+                ],
+                [
+                  270.0602921979395,
+                  -12.9487726
+                ],
+                [
+                  270.0576272979395,
+                  -12.9326315
+                ],
+                [
+                  270.0560237979395,
+                  -12.9163508
+                ],
+                [
+                  270.0554884979395,
+                  -12.9
+                ],
+                [
+                  270.0560237979395,
+                  -12.8836492
+                ],
+                [
+                  270.0576272979395,
+                  -12.8673685
+                ],
+                [
+                  270.0602921979395,
+                  -12.8512274
+                ],
+                [
+                  270.0640069979394,
+                  -12.8352952
+                ],
+                [
+                  270.0687559979394,
+                  -12.8196401
+                ],
+                [
+                  270.0745185979395,
+                  -12.8043291
+                ],
+                [
+                  270.0812702979395,
+                  -12.7894278
+                ],
+                [
+                  270.0889820979394,
+                  -12.775
+                ],
+                [
+                  270.0976210979395,
+                  -12.7611074
+                ],
+                [
+                  270.1071501979395,
+                  -12.7478096
+                ],
+                [
+                  270.1175284979395,
+                  -12.7351635
+                ],
+                [
+                  270.1287117979394,
+                  -12.7232233
+                ],
+                [
+                  270.1406519979395,
+                  -12.71204
+                ],
+                [
+                  270.1532980979395,
+                  -12.7016617
+                ],
+                [
+                  270.1665958979394,
+                  -12.6921326
+                ],
+                [
+                  270.1804884979395,
+                  -12.6834936
+                ],
+                [
+                  270.1949162979395,
+                  -12.6757818
+                ],
+                [
+                  270.2098175979394,
+                  -12.6690301
+                ],
+                [
+                  270.2251285979394,
+                  -12.6632675
+                ],
+                [
+                  270.2407836979394,
+                  -12.6585185
+                ],
+                [
+                  270.2567158979394,
+                  -12.6548037
+                ],
+                [
+                  270.2728569979395,
+                  -12.6521388
+                ],
+                [
+                  270.2891376979395,
+                  -12.6505353
+                ],
+                [
+                  270.3054884979395,
+                  -12.65
+                ],
+                [
+                  270.3218392979394,
+                  -12.6505353
+                ],
+                [
+                  270.3381199979394,
+                  -12.6521388
+                ],
+                [
+                  270.3542610979395,
+                  -12.6548037
+                ],
+                [
+                  270.3701932979395,
+                  -12.6585185
+                ],
+                [
+                  270.3858483979395,
+                  -12.6632675
+                ],
+                [
+                  270.4011593979395,
+                  -12.6690301
+                ],
+                [
+                  270.4160606979394,
+                  -12.6757818
+                ],
+                [
+                  270.4304884979395,
+                  -12.6834936
+                ],
+                [
+                  270.4443810979395,
+                  -12.6921326
+                ],
+                [
+                  270.4576788979394,
+                  -12.7016617
+                ],
+                [
+                  270.4703249979394,
+                  -12.71204
+                ],
+                [
+                  270.4822651979395,
+                  -12.7232233
+                ],
+                [
+                  270.4934484979394,
+                  -12.7351635
+                ],
+                [
+                  270.5038267979394,
+                  -12.7478096
+                ],
+                [
+                  270.5133558979394,
+                  -12.7611074
+                ],
+                [
+                  270.5219948979395,
+                  -12.775
+                ],
+                [
+                  270.5297066979394,
+                  -12.7894278
+                ],
+                [
+                  270.5364583979394,
+                  -12.8043291
+                ],
+                [
+                  270.5422209979395,
+                  -12.8196401
+                ],
+                [
+                  270.5469699979395,
+                  -12.8352952
+                ],
+                [
+                  270.5506847979394,
+                  -12.8512274
+                ],
+                [
+                  270.5533496979394,
+                  -12.8673685
+                ],
+                [
+                  270.5549531979394,
+                  -12.8836492
+                ],
+                [
+                  270.5554884979395,
+                  -12.9
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "335",
+      "layer": "绿植",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "绿植",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  270.4354884979394,
+                  -5.85
+                ],
+                [
+                  270.4351030979395,
+                  -5.8617726
+                ],
+                [
+                  270.4339485979394,
+                  -5.8734947
+                ],
+                [
+                  270.4320298979395,
+                  -5.8851163
+                ],
+                [
+                  270.4293550979394,
+                  -5.8965874
+                ],
+                [
+                  270.4259358979394,
+                  -5.9078591
+                ],
+                [
+                  270.4217867979394,
+                  -5.918883
+                ],
+                [
+                  270.4169255979394,
+                  -5.929612
+                ],
+                [
+                  270.4113730979395,
+                  -5.94
+                ],
+                [
+                  270.4051529979395,
+                  -5.9500026
+                ],
+                [
+                  270.3982920979395,
+                  -5.9595771
+                ],
+                [
+                  270.3908196979394,
+                  -5.9686822
+                ],
+                [
+                  270.3827676979395,
+                  -5.9772792
+                ],
+                [
+                  270.3741706979395,
+                  -5.9853312
+                ],
+                [
+                  270.3650655979395,
+                  -5.9928036
+                ],
+                [
+                  270.3554910979395,
+                  -5.9996645
+                ],
+                [
+                  270.3454884979395,
+                  -6.0058846
+                ],
+                [
+                  270.3351004979394,
+                  -6.0114371
+                ],
+                [
+                  270.3243714979395,
+                  -6.0162983
+                ],
+                [
+                  270.3133475979395,
+                  -6.0204474
+                ],
+                [
+                  270.3020758979395,
+                  -6.0238666
+                ],
+                [
+                  270.2906047979395,
+                  -6.0265414
+                ],
+                [
+                  270.2789831979395,
+                  -6.0284601
+                ],
+                [
+                  270.2672610979395,
+                  -6.0296146
+                ],
+                [
+                  270.2554884979394,
+                  -6.03
+                ],
+                [
+                  270.2437158979395,
+                  -6.0296146
+                ],
+                [
+                  270.2319937979394,
+                  -6.0284601
+                ],
+                [
+                  270.2203721979395,
+                  -6.0265414
+                ],
+                [
+                  270.2089010979395,
+                  -6.0238666
+                ],
+                [
+                  270.1976293979395,
+                  -6.0204474
+                ],
+                [
+                  270.1866054979395,
+                  -6.0162983
+                ],
+                [
+                  270.1758764979394,
+                  -6.0114371
+                ],
+                [
+                  270.1654884979395,
+                  -6.0058846
+                ],
+                [
+                  270.1554858979395,
+                  -5.9996645
+                ],
+                [
+                  270.1459113979395,
+                  -5.9928036
+                ],
+                [
+                  270.1368062979395,
+                  -5.9853312
+                ],
+                [
+                  270.1282092979395,
+                  -5.9772792
+                ],
+                [
+                  270.1201572979394,
+                  -5.9686822
+                ],
+                [
+                  270.1126848979395,
+                  -5.9595771
+                ],
+                [
+                  270.1058239979395,
+                  -5.9500026
+                ],
+                [
+                  270.0996038979395,
+                  -5.94
+                ],
+                [
+                  270.0940513979394,
+                  -5.929612
+                ],
+                [
+                  270.0891901979394,
+                  -5.918883
+                ],
+                [
+                  270.0850410979394,
+                  -5.9078591
+                ],
+                [
+                  270.0816218979394,
+                  -5.8965874
+                ],
+                [
+                  270.0789470979395,
+                  -5.8851163
+                ],
+                [
+                  270.0770283979394,
+                  -5.8734947
+                ],
+                [
+                  270.0758738979395,
+                  -5.8617726
+                ],
+                [
+                  270.0754884979394,
+                  -5.85
+                ],
+                [
+                  270.0758738979395,
+                  -5.8382274
+                ],
+                [
+                  270.0770283979394,
+                  -5.8265053
+                ],
+                [
+                  270.0789470979395,
+                  -5.8148837
+                ],
+                [
+                  270.0816218979394,
+                  -5.8034126
+                ],
+                [
+                  270.0850410979394,
+                  -5.7921409
+                ],
+                [
+                  270.0891901979394,
+                  -5.781117
+                ],
+                [
+                  270.0940513979394,
+                  -5.770388
+                ],
+                [
+                  270.0996038979395,
+                  -5.76
+                ],
+                [
+                  270.1058239979395,
+                  -5.7499974
+                ],
+                [
+                  270.1126848979395,
+                  -5.7404229
+                ],
+                [
+                  270.1201572979394,
+                  -5.7313178
+                ],
+                [
+                  270.1282092979395,
+                  -5.7227208
+                ],
+                [
+                  270.1368062979395,
+                  -5.7146688
+                ],
+                [
+                  270.1459113979395,
+                  -5.7071964
+                ],
+                [
+                  270.1554858979395,
+                  -5.7003355
+                ],
+                [
+                  270.1654884979395,
+                  -5.6941154
+                ],
+                [
+                  270.1758764979394,
+                  -5.6885629
+                ],
+                [
+                  270.1866054979395,
+                  -5.6837017
+                ],
+                [
+                  270.1976293979395,
+                  -5.6795526
+                ],
+                [
+                  270.2089010979395,
+                  -5.6761334
+                ],
+                [
+                  270.2203721979395,
+                  -5.6734586
+                ],
+                [
+                  270.2319937979394,
+                  -5.6715399
+                ],
+                [
+                  270.2437158979395,
+                  -5.6703854
+                ],
+                [
+                  270.2554884979394,
+                  -5.67
+                ],
+                [
+                  270.2672610979395,
+                  -5.6703854
+                ],
+                [
+                  270.2789831979395,
+                  -5.6715399
+                ],
+                [
+                  270.2906047979395,
+                  -5.6734586
+                ],
+                [
+                  270.3020758979395,
+                  -5.6761334
+                ],
+                [
+                  270.3133475979395,
+                  -5.6795526
+                ],
+                [
+                  270.3243714979395,
+                  -5.6837017
+                ],
+                [
+                  270.3351004979394,
+                  -5.6885629
+                ],
+                [
+                  270.3454884979395,
+                  -5.6941154
+                ],
+                [
+                  270.3554910979395,
+                  -5.7003355
+                ],
+                [
+                  270.3650655979395,
+                  -5.7071964
+                ],
+                [
+                  270.3741706979395,
+                  -5.7146688
+                ],
+                [
+                  270.3827676979395,
+                  -5.7227208
+                ],
+                [
+                  270.3908196979394,
+                  -5.7313178
+                ],
+                [
+                  270.3982920979395,
+                  -5.7404229
+                ],
+                [
+                  270.4051529979395,
+                  -5.7499974
+                ],
+                [
+                  270.4113730979395,
+                  -5.76
+                ],
+                [
+                  270.4169255979394,
+                  -5.770388
+                ],
+                [
+                  270.4217867979394,
+                  -5.781117
+                ],
+                [
+                  270.4259358979394,
+                  -5.7921409
+                ],
+                [
+                  270.4293550979394,
+                  -5.8034126
+                ],
+                [
+                  270.4320298979395,
+                  -5.8148837
+                ],
+                [
+                  270.4339485979394,
+                  -5.8265053
+                ],
+                [
+                  270.4351030979395,
+                  -5.8382274
+                ],
+                [
+                  270.4354884979394,
+                  -5.85
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "handle": "397",
+      "layer": "绿植",
+      "type": "POLYLINE",
+      "error": null,
+      "parts": [
+        {
+          "layer": "绿植",
+          "role": "ignore",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  276.1554884979395,
+                  -9.9
+                ],
+                [
+                  276.1549531979394,
+                  -9.9163508
+                ],
+                [
+                  276.1533496979395,
+                  -9.9326315
+                ],
+                [
+                  276.1506847979394,
+                  -9.9487726
+                ],
+                [
+                  276.1469699979394,
+                  -9.9647048
+                ],
+                [
+                  276.1422209979394,
+                  -9.9803599
+                ],
+                [
+                  276.1364583979395,
+                  -9.9956709
+                ],
+                [
+                  276.1297066979395,
+                  -10.0105722
+                ],
+                [
+                  276.1219948979394,
+                  -10.025
+                ],
+                [
+                  276.1133558979395,
+                  -10.0388926
+                ],
+                [
+                  276.1038267979395,
+                  -10.0521904
+                ],
+                [
+                  276.0934484979394,
+                  -10.0648365
+                ],
+                [
+                  276.0822651979395,
+                  -10.0767767
+                ],
+                [
+                  276.0703249979395,
+                  -10.08796
+                ],
+                [
+                  276.0576788979395,
+                  -10.0983383
+                ],
+                [
+                  276.0443810979394,
+                  -10.1078674
+                ],
+                [
+                  276.0304884979395,
+                  -10.1165064
+                ],
+                [
+                  276.0160606979395,
+                  -10.1242182
+                ],
+                [
+                  276.0011593979394,
+                  -10.1309699
+                ],
+                [
+                  275.9858483979394,
+                  -10.1367325
+                ],
+                [
+                  275.9701932979394,
+                  -10.1414815
+                ],
+                [
+                  275.9542610979394,
+                  -10.1451963
+                ],
+                [
+                  275.9381199979395,
+                  -10.1478612
+                ],
+                [
+                  275.9218392979395,
+                  -10.1494647
+                ],
+                [
+                  275.9054884979395,
+                  -10.15
+                ],
+                [
+                  275.8891376979395,
+                  -10.1494647
+                ],
+                [
+                  275.8728569979394,
+                  -10.1478612
+                ],
+                [
+                  275.8567158979395,
+                  -10.1451963
+                ],
+                [
+                  275.8407836979395,
+                  -10.1414815
+                ],
+                [
+                  275.8251285979395,
+                  -10.1367325
+                ],
+                [
+                  275.8098175979395,
+                  -10.1309699
+                ],
+                [
+                  275.7949162979394,
+                  -10.1242182
+                ],
+                [
+                  275.7804884979395,
+                  -10.1165064
+                ],
+                [
+                  275.7665958979395,
+                  -10.1078674
+                ],
+                [
+                  275.7532980979395,
+                  -10.0983383
+                ],
+                [
+                  275.7406519979394,
+                  -10.08796
+                ],
+                [
+                  275.7287117979395,
+                  -10.0767767
+                ],
+                [
+                  275.7175284979394,
+                  -10.0648365
+                ],
+                [
+                  275.7071501979394,
+                  -10.0521904
+                ],
+                [
+                  275.6976210979395,
+                  -10.0388926
+                ],
+                [
+                  275.6889820979395,
+                  -10.025
+                ],
+                [
+                  275.6812702979395,
+                  -10.0105722
+                ],
+                [
+                  275.6745185979394,
+                  -9.9956709
+                ],
+                [
+                  275.6687559979395,
+                  -9.9803599
+                ],
+                [
+                  275.6640069979395,
+                  -9.9647048
+                ],
+                [
+                  275.6602921979394,
+                  -9.9487726
+                ],
+                [
+                  275.6576272979394,
+                  -9.9326315
+                ],
+                [
+                  275.6560237979394,
+                  -9.9163508
+                ],
+                [
+                  275.6554884979395,
+                  -9.9
+                ],
+                [
+                  275.6560237979394,
+                  -9.8836492
+                ],
+                [
+                  275.6576272979394,
+                  -9.8673685
+                ],
+                [
+                  275.6602921979394,
+                  -9.8512274
+                ],
+                [
+                  275.6640069979395,
+                  -9.8352952
+                ],
+                [
+                  275.6687559979395,
+                  -9.8196401
+                ],
+                [
+                  275.6745185979394,
+                  -9.8043291
+                ],
+                [
+                  275.6812702979395,
+                  -9.7894278
+                ],
+                [
+                  275.6889820979395,
+                  -9.775
+                ],
+                [
+                  275.6976210979395,
+                  -9.7611074
+                ],
+                [
+                  275.7071501979394,
+                  -9.7478096
+                ],
+                [
+                  275.7175284979394,
+                  -9.7351635
+                ],
+                [
+                  275.7287117979395,
+                  -9.7232233
+                ],
+                [
+                  275.7406519979394,
+                  -9.71204
+                ],
+                [
+                  275.7532980979395,
+                  -9.7016617
+                ],
+                [
+                  275.7665958979395,
+                  -9.6921326
+                ],
+                [
+                  275.7804884979395,
+                  -9.6834936
+                ],
+                [
+                  275.7949162979394,
+                  -9.6757818
+                ],
+                [
+                  275.8098175979395,
+                  -9.6690301
+                ],
+                [
+                  275.8251285979395,
+                  -9.6632675
+                ],
+                [
+                  275.8407836979395,
+                  -9.6585185
+                ],
+                [
+                  275.8567158979395,
+                  -9.6548037
+                ],
+                [
+                  275.8728569979394,
+                  -9.6521388
+                ],
+                [
+                  275.8891376979395,
+                  -9.6505353
+                ],
+                [
+                  275.9054884979395,
+                  -9.65
+                ],
+                [
+                  275.9218392979395,
+                  -9.6505353
+                ],
+                [
+                  275.9381199979395,
+                  -9.6521388
+                ],
+                [
+                  275.9542610979394,
+                  -9.6548037
+                ],
+                [
+                  275.9701932979394,
+                  -9.6585185
+                ],
+                [
+                  275.9858483979394,
+                  -9.6632675
+                ],
+                [
+                  276.0011593979394,
+                  -9.6690301
+                ],
+                [
+                  276.0160606979395,
+                  -9.6757818
+                ],
+                [
+                  276.0304884979395,
+                  -9.6834936
+                ],
+                [
+                  276.0443810979394,
+                  -9.6921326
+                ],
+                [
+                  276.0576788979395,
+                  -9.7016617
+                ],
+                [
+                  276.0703249979395,
+                  -9.71204
+                ],
+                [
+                  276.0822651979395,
+                  -9.7232233
+                ],
+                [
+                  276.0934484979394,
+                  -9.7351635
+                ],
+                [
+                  276.1038267979395,
+                  -9.7478096
+                ],
+                [
+                  276.1133558979395,
+                  -9.7611074
+                ],
+                [
+                  276.1219948979394,
+                  -9.775
+                ],
+                [
+                  276.1297066979395,
+                  -9.7894278
+                ],
+                [
+                  276.1364583979395,
+                  -9.8043291
+                ],
+                [
+                  276.1422209979394,
+                  -9.8196401
+                ],
+                [
+                  276.1469699979394,
+                  -9.8352952
+                ],
+                [
+                  276.1506847979394,
+                  -9.8512274
+                ],
+                [
+                  276.1533496979395,
+                  -9.8673685
+                ],
+                [
+                  276.1549531979394,
+                  -9.8836492
+                ],
+                [
+                  276.1554884979395,
+                  -9.9
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "boundary_band_objects": [],
+  "boundary_candidates": [
+    {
+      "id": "9e89eea923b86f8b",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              284.4804884979395,
+              -10.25
+            ],
+            [
+              284.4804884979395,
+              -12.8
+            ],
+            [
+              281.6554884979395,
+              -12.8
+            ],
+            [
+              281.6554884979395,
+              -12.6
+            ],
+            [
+              284.2804884979394,
+              -12.6
+            ],
+            [
+              284.2804884979394,
+              -10.25
+            ],
+            [
+              284.4304884979394,
+              -10.25
+            ],
+            [
+              284.4804884979395,
+              -10.25
+            ]
+          ]
+        ]
+      },
+      "exterior_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            284.4304884979394,
+            -10.25
+          ],
+          [
+            284.4804884979395,
+            -10.25
+          ],
+          [
+            284.4804884979395,
+            -12.8
+          ],
+          [
+            281.6554884979395,
+            -12.8
+          ],
+          [
+            281.6554884979395,
+            -12.6
+          ],
+          [
+            284.2804884979394,
+            -12.6
+          ],
+          [
+            284.2804884979394,
+            -10.25
+          ],
+          [
+            284.4304884979394,
+            -10.25
+          ]
+        ]
+      },
+      "area_drawing_units_or_m2": 1.0350000000002526
+    },
+    {
+      "id": "e409006442e19a65",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              284.2804884979394,
+              -10.25
+            ],
+            [
+              284.2804884979394,
+              -12.6
+            ],
+            [
+              281.6554884979395,
+              -12.6
+            ],
+            [
+              280.5054884979394,
+              -12.6
+            ],
+            [
+              277.5054884979394,
+              -12.6
+            ],
+            [
+              277.5054884979394,
+              -10.5
+            ],
+            [
+              275.7054884979394,
+              -10.5
+            ],
+            [
+              275.7054884979394,
+              -13.4
+            ],
+            [
+              272.8131639502982,
+              -13.4
+            ],
+            [
+              269.9704884979395,
+              -13.4
+            ],
+            [
+              269.9704884979395,
+              -5.5
+            ],
+            [
+              269.9704884979395,
+              -3.5
+            ],
+            [
+              269.9704884979395,
+              -3.0
+            ],
+            [
+              275.9804884979395,
+              -3.0
+            ],
+            [
+              275.9804884979395,
+              -3.9
+            ],
+            [
+              277.1304884979394,
+              -3.9
+            ],
+            [
+              277.1304884979394,
+              -2.8
+            ],
+            [
+              276.1804884979395,
+              -2.799999999999997
+            ],
+            [
+              276.1804884979394,
+              0.8000000000000029
+            ],
+            [
+              276.8054884979395,
+              0.8
+            ],
+            [
+              277.0054884979394,
+              0.8
+            ],
+            [
+              277.0054884979394,
+              4.65
+            ],
+            [
+              283.1054884979395,
+              4.65
+            ],
+            [
+              283.1054884979395,
+              3.3
+            ],
+            [
+              283.3054884979395,
+              3.3
+            ],
+            [
+              284.2804884979395,
+              3.3
+            ],
+            [
+              284.2804884979394,
+              -3.175
+            ],
+            [
+              284.2804884979394,
+              -8.675
+            ],
+            [
+              284.2804884979394,
+              -10.25
+            ]
+          ]
+        ]
+      },
+      "exterior_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            284.2804884979394,
+            -8.675
+          ],
+          [
+            284.2804884979394,
+            -10.25
+          ],
+          [
+            284.2804884979394,
+            -12.6
+          ],
+          [
+            281.6554884979395,
+            -12.6
+          ],
+          [
+            280.5054884979394,
+            -12.6
+          ],
+          [
+            277.5054884979394,
+            -12.6
+          ],
+          [
+            277.5054884979394,
+            -10.5
+          ],
+          [
+            275.7054884979394,
+            -10.5
+          ],
+          [
+            275.7054884979394,
+            -13.4
+          ],
+          [
+            272.8131639502982,
+            -13.4
+          ],
+          [
+            269.9704884979395,
+            -13.4
+          ],
+          [
+            269.9704884979395,
+            -5.5
+          ],
+          [
+            269.9704884979395,
+            -3.5
+          ],
+          [
+            269.9704884979395,
+            -3.0
+          ],
+          [
+            275.9804884979395,
+            -3.0
+          ],
+          [
+            275.9804884979395,
+            -3.9
+          ],
+          [
+            277.1304884979394,
+            -3.9
+          ],
+          [
+            277.1304884979394,
+            -2.8
+          ],
+          [
+            276.1804884979395,
+            -2.799999999999997
+          ],
+          [
+            276.1804884979394,
+            0.8000000000000029
+          ],
+          [
+            276.8054884979395,
+            0.8
+          ],
+          [
+            277.0054884979394,
+            0.8
+          ],
+          [
+            277.0054884979394,
+            4.65
+          ],
+          [
+            283.1054884979395,
+            4.65
+          ],
+          [
+            283.1054884979395,
+            3.3
+          ],
+          [
+            283.3054884979395,
+            3.3
+          ],
+          [
+            284.2804884979395,
+            3.3
+          ],
+          [
+            284.2804884979394,
+            -3.175
+          ],
+          [
+            284.2804884979394,
+            -8.675
+          ]
+        ]
+      },
+      "area_drawing_units_or_m2": 194.16149999999945
+    }
+  ],
+  "net_polygon": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          284.2804884979394,
+          -10.25
+        ],
+        [
+          284.2804884979394,
+          -12.6
+        ],
+        [
+          281.6554884979395,
+          -12.6
+        ],
+        [
+          280.5054884979394,
+          -12.6
+        ],
+        [
+          277.5054884979394,
+          -12.6
+        ],
+        [
+          277.5054884979394,
+          -10.5
+        ],
+        [
+          275.7054884979394,
+          -10.5
+        ],
+        [
+          275.7054884979394,
+          -13.4
+        ],
+        [
+          272.8131639502982,
+          -13.4
+        ],
+        [
+          269.9704884979395,
+          -13.4
+        ],
+        [
+          269.9704884979395,
+          -5.5
+        ],
+        [
+          269.9704884979395,
+          -3.5
+        ],
+        [
+          269.9704884979395,
+          -3.0
+        ],
+        [
+          275.9804884979395,
+          -3.0
+        ],
+        [
+          275.9804884979395,
+          -3.9
+        ],
+        [
+          277.1304884979394,
+          -3.9
+        ],
+        [
+          277.1304884979394,
+          -2.8
+        ],
+        [
+          276.1804884979395,
+          -2.799999999999997
+        ],
+        [
+          276.1804884979394,
+          0.8000000000000029
+        ],
+        [
+          276.8054884979395,
+          0.8
+        ],
+        [
+          277.0054884979394,
+          0.8
+        ],
+        [
+          277.0054884979394,
+          4.65
+        ],
+        [
+          283.1054884979395,
+          4.65
+        ],
+        [
+          283.1054884979395,
+          3.3
+        ],
+        [
+          283.3054884979395,
+          3.3
+        ],
+        [
+          284.2804884979395,
+          3.3
+        ],
+        [
+          284.2804884979394,
+          -3.175
+        ],
+        [
+          284.2804884979394,
+          -8.675
+        ],
+        [
+          284.2804884979394,
+          -10.25
+        ]
+      ]
+    ]
+  },
+  "exterior_boundary": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        284.2804884979394,
+        -8.675
+      ],
+      [
+        284.2804884979394,
+        -10.25
+      ],
+      [
+        284.2804884979394,
+        -12.6
+      ],
+      [
+        281.6554884979395,
+        -12.6
+      ],
+      [
+        280.5054884979394,
+        -12.6
+      ],
+      [
+        277.5054884979394,
+        -12.6
+      ],
+      [
+        277.5054884979394,
+        -10.5
+      ],
+      [
+        275.7054884979394,
+        -10.5
+      ],
+      [
+        275.7054884979394,
+        -13.4
+      ],
+      [
+        272.8131639502982,
+        -13.4
+      ],
+      [
+        269.9704884979395,
+        -13.4
+      ],
+      [
+        269.9704884979395,
+        -5.5
+      ],
+      [
+        269.9704884979395,
+        -3.5
+      ],
+      [
+        269.9704884979395,
+        -3.0
+      ],
+      [
+        275.9804884979395,
+        -3.0
+      ],
+      [
+        275.9804884979395,
+        -3.9
+      ],
+      [
+        277.1304884979394,
+        -3.9
+      ],
+      [
+        277.1304884979394,
+        -2.8
+      ],
+      [
+        276.1804884979395,
+        -2.799999999999997
+      ],
+      [
+        276.1804884979394,
+        0.8000000000000029
+      ],
+      [
+        276.8054884979395,
+        0.8
+      ],
+      [
+        277.0054884979394,
+        0.8
+      ],
+      [
+        277.0054884979394,
+        4.65
+      ],
+      [
+        283.1054884979395,
+        4.65
+      ],
+      [
+        283.1054884979395,
+        3.3
+      ],
+      [
+        283.3054884979395,
+        3.3
+      ],
+      [
+        284.2804884979395,
+        3.3
+      ],
+      [
+        284.2804884979394,
+        -3.175
+      ],
+      [
+        284.2804884979394,
+        -8.675
+      ]
+    ]
+  },
+  "enclosure": {
+    "physical_length_m": 48.91767545235838,
+    "open_length_m": 23.702324547641318,
+    "unknown_boundary": {
+      "type": "LineString",
+      "coordinates": []
+    }
+  },
+  "furniture_objects": [
+    {
+      "id": "chair-C3",
+      "handles": [
+        "C3"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              272.1531639660774,
+              -10.68640513336499
+            ],
+            [
+              272.8131639502981,
+              -10.68640513336508
+            ],
+            [
+              272.813163950298,
+              -11.34640511758569
+            ],
+            [
+              272.1531639660774,
+              -11.34640511758559
+            ],
+            [
+              272.1531639660774,
+              -10.68640513336499
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-D0",
+      "handles": [
+        "D0"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              272.1531639660774,
+              -11.60554954643198
+            ],
+            [
+              272.8131639502981,
+              -11.60554954643189
+            ],
+            [
+              272.8131639502982,
+              -12.26554953065249
+            ],
+            [
+              272.1531639660776,
+              -12.26554953065259
+            ],
+            [
+              272.1531639660774,
+              -11.60554954643198
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-DC",
+      "handles": [
+        "DC"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              270.8578130298015,
+              -12.26554953065268
+            ],
+            [
+              270.1978130455809,
+              -12.26554953065268
+            ],
+            [
+              270.1978130455809,
+              -11.60554954643207
+            ],
+            [
+              270.8578130298015,
+              -11.60554954643207
+            ],
+            [
+              270.8578130298015,
+              -12.26554953065268
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-EE",
+      "handles": [
+        "EE"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.66, 0.66]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              270.8578130298015,
+              -11.3464051175855
+            ],
+            [
+              270.1978130455809,
+              -11.3464051175855
+            ],
+            [
+              270.1978130455809,
+              -10.6864051333649
+            ],
+            [
+              270.8578130298015,
+              -10.6864051333649
+            ],
+            [
+              270.8578130298015,
+              -11.3464051175855
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-FA",
+      "handles": [
+        "FA"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.3354884979395,
+              -4.17
+            ],
+            [
+              282.3354884979395,
+              -4.63
+            ],
+            [
+              281.8754884979395,
+              -4.63
+            ],
+            [
+              281.8754884979395,
+              -4.17
+            ],
+            [
+              282.3354884979395,
+              -4.17
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-100",
+      "handles": [
+        "100"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.3354884979395,
+              -5.07
+            ],
+            [
+              282.3354884979395,
+              -5.53
+            ],
+            [
+              281.8754884979395,
+              -5.53
+            ],
+            [
+              281.8754884979395,
+              -5.07
+            ],
+            [
+              282.3354884979395,
+              -5.07
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-106",
+      "handles": [
+        "106"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.3354884979395,
+              -5.97
+            ],
+            [
+              282.3354884979395,
+              -6.43
+            ],
+            [
+              281.8754884979395,
+              -6.43
+            ],
+            [
+              281.8754884979395,
+              -5.97
+            ],
+            [
+              282.3354884979395,
+              -5.97
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-10C",
+      "handles": [
+        "10C"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.3354884979395,
+              -6.87
+            ],
+            [
+              282.3354884979395,
+              -7.33
+            ],
+            [
+              281.8754884979395,
+              -7.33
+            ],
+            [
+              281.8754884979395,
+              -6.87
+            ],
+            [
+              282.3354884979395,
+              -6.87
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-1E6",
+      "handles": [
+        "1E6"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              275.1954884979394,
+              -5.86
+            ],
+            [
+              275.1954884979394,
+              -6.34
+            ],
+            [
+              274.7154884979395,
+              -6.34
+            ],
+            [
+              274.7154884979395,
+              -5.86
+            ],
+            [
+              275.1954884979394,
+              -5.86
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-1F2",
+      "handles": [
+        "1F2"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              275.1954884979394,
+              -6.71
+            ],
+            [
+              275.1954884979394,
+              -7.19
+            ],
+            [
+              274.7154884979395,
+              -7.19
+            ],
+            [
+              274.7154884979395,
+              -6.71
+            ],
+            [
+              275.1954884979394,
+              -6.71
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-204",
+      "handles": [
+        "204"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              279.4354884979394,
+              -4.17
+            ],
+            [
+              279.4354884979394,
+              -4.63
+            ],
+            [
+              278.9754884979395,
+              -4.63
+            ],
+            [
+              278.9754884979395,
+              -4.17
+            ],
+            [
+              279.4354884979394,
+              -4.17
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-20A",
+      "handles": [
+        "20A"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              279.4354884979394,
+              -5.07
+            ],
+            [
+              279.4354884979394,
+              -5.53
+            ],
+            [
+              278.9754884979395,
+              -5.53
+            ],
+            [
+              278.9754884979395,
+              -5.07
+            ],
+            [
+              279.4354884979394,
+              -5.07
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-210",
+      "handles": [
+        "210"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              279.4354884979394,
+              -5.97
+            ],
+            [
+              279.4354884979394,
+              -6.43
+            ],
+            [
+              278.9754884979395,
+              -6.43
+            ],
+            [
+              278.9754884979395,
+              -5.97
+            ],
+            [
+              279.4354884979394,
+              -5.97
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-216",
+      "handles": [
+        "216"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.46]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              279.4354884979394,
+              -6.87
+            ],
+            [
+              279.4354884979394,
+              -7.33
+            ],
+            [
+              278.9754884979395,
+              -7.33
+            ],
+            [
+              278.9754884979395,
+              -6.87
+            ],
+            [
+              279.4354884979394,
+              -6.87
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-222",
+      "handles": [
+        "222"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              278.3554884979395,
+              0.55
+            ],
+            [
+              277.8554884979395,
+              0.55
+            ],
+            [
+              277.8554884979395,
+              1.05
+            ],
+            [
+              278.3554884979395,
+              1.05
+            ],
+            [
+              278.3554884979395,
+              0.55
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-22E",
+      "handles": [
+        "22E"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              280.3554884979395,
+              0.55
+            ],
+            [
+              279.8554884979395,
+              0.55
+            ],
+            [
+              279.8554884979395,
+              1.05
+            ],
+            [
+              280.3554884979395,
+              1.05
+            ],
+            [
+              280.3554884979395,
+              0.55
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-23A",
+      "handles": [
+        "23A"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.3554884979395,
+              0.55
+            ],
+            [
+              281.8554884979395,
+              0.55
+            ],
+            [
+              281.8554884979395,
+              1.05
+            ],
+            [
+              282.3554884979395,
+              1.05
+            ],
+            [
+              282.3554884979395,
+              0.55
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-246",
+      "handles": [
+        "246"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              277.8554884979395,
+              -0.75
+            ],
+            [
+              278.3554884979395,
+              -0.75
+            ],
+            [
+              278.3554884979395,
+              -1.25
+            ],
+            [
+              277.8554884979395,
+              -1.25
+            ],
+            [
+              277.8554884979395,
+              -0.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-252",
+      "handles": [
+        "252"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              279.8554884979395,
+              -0.75
+            ],
+            [
+              280.3554884979395,
+              -0.75
+            ],
+            [
+              280.3554884979395,
+              -1.25
+            ],
+            [
+              279.8554884979395,
+              -1.25
+            ],
+            [
+              279.8554884979395,
+              -0.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-25E",
+      "handles": [
+        "25E"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.5]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              281.8554884979395,
+              -0.75
+            ],
+            [
+              282.3554884979395,
+              -0.75
+            ],
+            [
+              282.3554884979395,
+              -1.25
+            ],
+            [
+              281.8554884979395,
+              -1.25
+            ],
+            [
+              281.8554884979395,
+              -0.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-271",
+      "handles": [
+        "271"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.55, 0.55]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              278.3804884979394,
+              3.425
+            ],
+            [
+              277.8304884979394,
+              3.425
+            ],
+            [
+              277.8304884979394,
+              3.975
+            ],
+            [
+              278.3804884979394,
+              3.975
+            ],
+            [
+              278.3804884979394,
+              3.425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-27D",
+      "handles": [
+        "27D"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.55, 0.55]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              280.2804884979395,
+              3.425
+            ],
+            [
+              279.7304884979395,
+              3.425
+            ],
+            [
+              279.7304884979395,
+              3.975
+            ],
+            [
+              280.2804884979395,
+              3.975
+            ],
+            [
+              280.2804884979395,
+              3.425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chair-289",
+      "handles": [
+        "289"
+      ],
+      "role": "chair",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "chair"
+      ],
+      "counted_as": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.55, 0.55]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.1804884979395,
+              3.425
+            ],
+            [
+              281.6304884979394,
+              3.425
+            ],
+            [
+              281.6304884979394,
+              3.975
+            ],
+            [
+              282.1804884979395,
+              3.975
+            ],
+            [
+              282.1804884979395,
+              3.425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sofa-295",
+      "handles": [
+        "295"
+      ],
+      "role": "sofa",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "sofa"
+      ],
+      "counted_as": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.6, 2.35]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              270.6054884979395,
+              -8.425
+            ],
+            [
+              270.0054884979394,
+              -8.425
+            ],
+            [
+              270.0054884979394,
+              -6.075
+            ],
+            [
+              270.6054884979395,
+              -6.075
+            ],
+            [
+              270.6054884979395,
+              -8.425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sofa-2A1",
+      "handles": [
+        "2A1"
+      ],
+      "role": "sofa",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "sofa"
+      ],
+      "counted_as": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[2.0, 2.85]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              280.5054884979394,
+              -12.45
+            ],
+            [
+              278.3554884979395,
+              -12.45
+            ],
+            [
+              277.7054884979394,
+              -12.45
+            ],
+            [
+              277.6554884979395,
+              -12.45
+            ],
+            [
+              277.6554884979395,
+              -10.45
+            ],
+            [
+              278.3554884979395,
+              -10.45
+            ],
+            [
+              278.3554884979395,
+              -11.75
+            ],
+            [
+              280.5054884979394,
+              -11.75
+            ],
+            [
+              280.5054884979394,
+              -12.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sofa-2B3",
+      "handles": [
+        "2B3"
+      ],
+      "role": "sofa",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [
+        "sofa"
+      ],
+      "counted_as": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[2.2, 2.425]m；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              281.6554884979395,
+              -12.45
+            ],
+            [
+              281.6554884979395,
+              -11.75
+            ],
+            [
+              283.4304884979395,
+              -11.75
+            ],
+            [
+              283.4304884979395,
+              -10.25
+            ],
+            [
+              284.0804884979394,
+              -10.25
+            ],
+            [
+              284.0804884979394,
+              -12.35
+            ],
+            [
+              284.0554884979395,
+              -12.35
+            ],
+            [
+              284.0554884979395,
+              -12.45
+            ],
+            [
+              281.6554884979395,
+              -12.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "93",
+      "handles": [
+        "93"
+      ],
+      "role": "cabinet",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：柜子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              284.0804884979394,
+              -8.45
+            ],
+            [
+              283.4304884979394,
+              -8.45
+            ],
+            [
+              283.4304884979394,
+              -3.45
+            ],
+            [
+              284.0804884979394,
+              -3.45
+            ],
+            [
+              284.0804884979394,
+              -8.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "CA",
+      "handles": [
+        "CA"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              271.8804884979394,
+              -11.90541257629665
+            ],
+            [
+              271.1304884979394,
+              -11.90541257629665
+            ],
+            [
+              271.1304884979394,
+              -11.10541257629665
+            ],
+            [
+              271.8804884979394,
+              -11.10541257629665
+            ],
+            [
+              271.8804884979394,
+              -11.90541257629665
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "F4",
+      "handles": [
+        "F4"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              275.1978699491559,
+              -11.47842414185123
+            ],
+            [
+              274.4478699491559,
+              -11.47842414185123
+            ],
+            [
+              274.4478699491559,
+              -10.67842414185123
+            ],
+            [
+              275.1978699491559,
+              -10.67842414185123
+            ],
+            [
+              275.1978699491559,
+              -11.47842414185123
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "142",
+      "handles": [
+        "142"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              276.6570893979394,
+              -5.5535989
+            ],
+            [
+              276.1410235979395,
+              -5.914952
+            ],
+            [
+              276.1023615979395,
+              -5.863295
+            ],
+            [
+              276.0605109979394,
+              -5.8141859
+            ],
+            [
+              276.0156390979395,
+              -5.767821
+            ],
+            [
+              275.9679254979395,
+              -5.7243859
+            ],
+            [
+              275.9175611979394,
+              -5.6840545
+            ],
+            [
+              275.8647475979395,
+              -5.6469881
+            ],
+            [
+              275.8096960979394,
+              -5.6133351
+            ],
+            [
+              275.7526270979395,
+              -5.5832301
+            ],
+            [
+              275.6937687979395,
+              -5.5567935
+            ],
+            [
+              275.6333567979394,
+              -5.5341313
+            ],
+            [
+              275.5716327979395,
+              -5.515334
+            ],
+            [
+              275.5088437979394,
+              -5.5004768
+            ],
+            [
+              275.4452410979395,
+              -5.4896193
+            ],
+            [
+              275.3810791979395,
+              -5.4828048
+            ],
+            [
+              275.3166147979395,
+              -5.4800607
+            ],
+            [
+              275.2521057979395,
+              -5.4813979
+            ],
+            [
+              275.1878104979394,
+              -5.486811
+            ],
+            [
+              275.1239860979395,
+              -5.4962785
+            ],
+            [
+              275.0608878979394,
+              -5.5097624
+            ],
+            [
+              274.9987685979394,
+              -5.5272087
+            ],
+            [
+              274.9378765979395,
+              -5.5485477
+            ],
+            [
+              274.8784555979395,
+              -5.573694
+            ],
+            [
+              274.8207432979394,
+              -5.6025469
+            ],
+            [
+              274.7649708979395,
+              -5.6349909
+            ],
+            [
+              274.7113611979394,
+              -5.6708964
+            ],
+            [
+              274.6601290979394,
+              -5.7101195
+            ],
+            [
+              274.6114792979395,
+              -5.7525034
+            ],
+            [
+              274.5656065979394,
+              -5.7978783
+            ],
+            [
+              274.5226945979394,
+              -5.8460629
+            ],
+            [
+              274.4829149979395,
+              -5.8968642
+            ],
+            [
+              274.4464268979394,
+              -5.9500789
+            ],
+            [
+              274.4133763979394,
+              -6.0054942
+            ],
+            [
+              274.3838956979395,
+              -6.0628882
+            ],
+            [
+              274.3581027979395,
+              -6.1220314
+            ],
+            [
+              274.3361007979394,
+              -6.182687
+            ],
+            [
+              274.3179778979394,
+              -6.2446124
+            ],
+            [
+              274.3038064979394,
+              -6.3075597
+            ],
+            [
+              274.2936434979395,
+              -6.3712771
+            ],
+            [
+              274.2875292979394,
+              -6.4355095
+            ],
+            [
+              274.2854884979395,
+              -6.5
+            ],
+            [
+              274.2875292979394,
+              -6.5644905
+            ],
+            [
+              274.2936434979395,
+              -6.6287229
+            ],
+            [
+              274.3038064979394,
+              -6.6924403
+            ],
+            [
+              274.3179778979394,
+              -6.7553876
+            ],
+            [
+              274.3361007979394,
+              -6.817313
+            ],
+            [
+              274.3581027979395,
+              -6.8779686
+            ],
+            [
+              274.3838956979395,
+              -6.9371118
+            ],
+            [
+              274.4133763979394,
+              -6.9945058
+            ],
+            [
+              274.4464268979394,
+              -7.0499211
+            ],
+            [
+              274.4829149979395,
+              -7.1031358
+            ],
+            [
+              274.5226945979394,
+              -7.1539371
+            ],
+            [
+              274.5656065979394,
+              -7.2021217
+            ],
+            [
+              274.6114792979395,
+              -7.2474966
+            ],
+            [
+              274.6601290979394,
+              -7.2898805
+            ],
+            [
+              274.7113611979394,
+              -7.3291036
+            ],
+            [
+              274.7649708979395,
+              -7.3650091
+            ],
+            [
+              274.8207432979394,
+              -7.3974531
+            ],
+            [
+              274.8784555979395,
+              -7.426306
+            ],
+            [
+              274.9378765979395,
+              -7.4514523
+            ],
+            [
+              274.9987685979394,
+              -7.4727913
+            ],
+            [
+              275.0608878979394,
+              -7.4902376
+            ],
+            [
+              275.1239860979395,
+              -7.5037215
+            ],
+            [
+              275.1878104979394,
+              -7.513189
+            ],
+            [
+              275.2521057979395,
+              -7.5186021
+            ],
+            [
+              275.3166147979395,
+              -7.5199393
+            ],
+            [
+              275.3810791979395,
+              -7.5171952
+            ],
+            [
+              275.4452410979395,
+              -7.5103807
+            ],
+            [
+              275.5088437979394,
+              -7.4995232
+            ],
+            [
+              275.5716327979395,
+              -7.484666
+            ],
+            [
+              275.6333567979394,
+              -7.4658687
+            ],
+            [
+              275.6937687979395,
+              -7.4432065
+            ],
+            [
+              275.7526270979395,
+              -7.4167699
+            ],
+            [
+              275.8096960979394,
+              -7.3866649
+            ],
+            [
+              275.8647475979395,
+              -7.3530119
+            ],
+            [
+              275.9175611979394,
+              -7.3159455
+            ],
+            [
+              275.9679254979395,
+              -7.2756141
+            ],
+            [
+              276.0156390979395,
+              -7.232179
+            ],
+            [
+              276.0605109979394,
+              -7.1858141
+            ],
+            [
+              276.1023615979395,
+              -7.136705
+            ],
+            [
+              276.1410235979395,
+              -7.085048
+            ],
+            [
+              276.6570893979394,
+              -7.4464011
+            ],
+            [
+              276.5945479979395,
+              -7.5299639
+            ],
+            [
+              276.5268483979394,
+              -7.6094052
+            ],
+            [
+              276.4542614979395,
+              -7.6844073
+            ],
+            [
+              276.3770777979395,
+              -7.7546698
+            ],
+            [
+              276.2956059979394,
+              -7.8199118
+            ],
+            [
+              276.2101722979394,
+              -7.8798722
+            ],
+            [
+              276.1211184979394,
+              -7.9343109
+            ],
+            [
+              276.0288008979394,
+              -7.9830102
+            ],
+            [
+              275.9335888979394,
+              -8.0257752
+            ],
+            [
+              275.8358635979395,
+              -8.0624347
+            ],
+            [
+              275.7360159979394,
+              -8.0928421
+            ],
+            [
+              275.6344455979395,
+              -8.1168758
+            ],
+            [
+              275.5315588979395,
+              -8.1344394
+            ],
+            [
+              275.4277674979394,
+              -8.1454628
+            ],
+            [
+              275.3234868979395,
+              -8.1499018
+            ],
+            [
+              275.2191341979395,
+              -8.1477387
+            ],
+            [
+              275.1151269979395,
+              -8.1389822
+            ],
+            [
+              275.0118815979395,
+              -8.1236672
+            ],
+            [
+              274.9098110979394,
+              -8.101855
+            ],
+            [
+              274.8093238979395,
+              -8.073633
+            ],
+            [
+              274.7108220979395,
+              -8.039114
+            ],
+            [
+              274.6146998979394,
+              -7.9984362
+            ],
+            [
+              274.5213418979395,
+              -7.9517624
+            ],
+            [
+              274.4311216979394,
+              -7.8992794
+            ],
+            [
+              274.3444002979394,
+              -7.841197
+            ],
+            [
+              274.2615246979395,
+              -7.7777479
+            ],
+            [
+              274.1828265979394,
+              -7.7091858
+            ],
+            [
+              274.1086207979395,
+              -7.635785
+            ],
+            [
+              274.0392042979395,
+              -7.5578395
+            ],
+            [
+              273.9748548979395,
+              -7.4756609
+            ],
+            [
+              273.9158300979395,
+              -7.3895782
+            ],
+            [
+              273.8623659979394,
+              -7.2999359
+            ],
+            [
+              273.8146765979395,
+              -7.2070925
+            ],
+            [
+              273.7729526979394,
+              -7.1114198
+            ],
+            [
+              273.7373613979394,
+              -7.0133004
+            ],
+            [
+              273.7080448979394,
+              -6.913127
+            ],
+            [
+              273.6851205979394,
+              -6.8113005
+            ],
+            [
+              273.6686802979394,
+              -6.7082283
+            ],
+            [
+              273.6587897979394,
+              -6.6043229
+            ],
+            [
+              273.6554884979395,
+              -6.5
+            ],
+            [
+              273.6587897979394,
+              -6.3956771
+            ],
+            [
+              273.6686802979394,
+              -6.2917717
+            ],
+            [
+              273.6851205979394,
+              -6.1886995
+            ],
+            [
+              273.7080448979394,
+              -6.086873
+            ],
+            [
+              273.7373613979394,
+              -5.9866996
+            ],
+            [
+              273.7729526979394,
+              -5.8885802
+            ],
+            [
+              273.8146765979395,
+              -5.7929075
+            ],
+            [
+              273.8623659979394,
+              -5.7000641
+            ],
+            [
+              273.9158300979395,
+              -5.6104218
+            ],
+            [
+              273.9748548979395,
+              -5.5243391
+            ],
+            [
+              274.0392042979395,
+              -5.4421605
+            ],
+            [
+              274.1086207979395,
+              -5.364215
+            ],
+            [
+              274.1828265979394,
+              -5.2908142
+            ],
+            [
+              274.2615246979395,
+              -5.2222521
+            ],
+            [
+              274.3444002979394,
+              -5.158803
+            ],
+            [
+              274.4311216979394,
+              -5.1007206
+            ],
+            [
+              274.5213418979395,
+              -5.0482376
+            ],
+            [
+              274.6146998979394,
+              -5.0015638
+            ],
+            [
+              274.7108220979395,
+              -4.960886
+            ],
+            [
+              274.8093238979395,
+              -4.926367
+            ],
+            [
+              274.9098110979394,
+              -4.898145
+            ],
+            [
+              275.0118815979395,
+              -4.8763328
+            ],
+            [
+              275.1151269979395,
+              -4.8610178
+            ],
+            [
+              275.2191341979395,
+              -4.8522613
+            ],
+            [
+              275.3234868979395,
+              -4.8500982
+            ],
+            [
+              275.4277674979394,
+              -4.8545372
+            ],
+            [
+              275.5315588979395,
+              -4.8655606
+            ],
+            [
+              275.6344455979395,
+              -4.8831242
+            ],
+            [
+              275.7360159979394,
+              -4.9071579
+            ],
+            [
+              275.8358635979395,
+              -4.9375653
+            ],
+            [
+              275.9335888979394,
+              -4.9742248
+            ],
+            [
+              276.0288008979394,
+              -5.0169898
+            ],
+            [
+              276.1211184979394,
+              -5.0656891
+            ],
+            [
+              276.2101722979394,
+              -5.1201278
+            ],
+            [
+              276.2956059979394,
+              -5.1800882
+            ],
+            [
+              276.3770777979395,
+              -5.2453302
+            ],
+            [
+              276.4542614979395,
+              -5.3155927
+            ],
+            [
+              276.5268483979394,
+              -5.3905948
+            ],
+            [
+              276.5945479979395,
+              -5.4700361
+            ],
+            [
+              276.6570893979394,
+              -5.5535989
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "1FE",
+      "handles": [
+        "1FE"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              281.7054884979394,
+              -7.75
+            ],
+            [
+              279.6054884979395,
+              -7.75
+            ],
+            [
+              279.6054884979395,
+              -3.85
+            ],
+            [
+              281.7054884979394,
+              -3.85
+            ],
+            [
+              281.7054884979394,
+              -7.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "21C",
+      "handles": [
+        "21C"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.8054884979395,
+              -0.575
+            ],
+            [
+              277.4054884979395,
+              -0.575
+            ],
+            [
+              277.4054884979395,
+              0.375
+            ],
+            [
+              282.8054884979395,
+              0.375
+            ],
+            [
+              282.8054884979395,
+              -0.575
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2C7",
+      "handles": [
+        "2C7"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              279.6054884979395,
+              -11.425
+            ],
+            [
+              278.6054884979395,
+              -11.425
+            ],
+            [
+              278.6054884979395,
+              -10.575
+            ],
+            [
+              279.6054884979395,
+              -10.575
+            ],
+            [
+              279.6054884979395,
+              -11.425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2CD",
+      "handles": [
+        "2CD"
+      ],
+      "role": "table",
+      "object_confirmed": true,
+      "classification_confirmed": true,
+      "possible_types": [],
+      "counted_as": null,
+      "basis": "完整PNG对照DXF图层：桌子；不规则凹形单元，上段桌、中心长桌、左弧台、底部两L形软座及左侧长座，独立方椅保留。",
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              282.8054884979395,
+              -11.425
+            ],
+            [
+              281.8054884979395,
+              -11.425
+            ],
+            [
+              281.8054884979395,
+              -10.575
+            ],
+            [
+              282.8054884979395,
+              -10.575
+            ],
+            [
+              282.8054884979395,
+              -11.425
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "seating_summary": {
+    "count_unit": "complete_furniture_object",
+    "people_capacity_calculated": false,
+    "classification_policy": "chair_or_non_chair_seating_as_sofa",
+    "coverage_confirmed": true,
+    "categories": {
+      "chair": {
+        "confirmed_partial": 23,
+        "complete": true
+      },
+      "sofa": {
+        "confirmed_partial": 3,
+        "complete": true
+      }
+    },
+    "unclassified_objects": []
+  },
+  "furniture_union_area_m2": 37.012597117515156,
+  "review_required": []
+}

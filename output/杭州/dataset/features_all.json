@@ -1,0 +1,870 @@
+{
+  "_meta": {
+    "schema_version": "features-dataset-44-1",
+    "feature_version": "44-2026-11-30",
+    "rule_revision": "2026-11-30-seating-binary-counts",
+    "field_count": 44,
+    "unit_count": 6,
+    "path_base": "skill_repository_root",
+    "features_root": "output/杭州",
+    "aggregation": "one unit per record; no averaging across units; nulls preserved",
+    "measurement_accuracy_verified": false
+  },
+  "units": [
+    {
+      "case_name": "杭州-延安路292号-01",
+      "length_m": 26.999535662989093,
+      "width_m": 17.4,
+      "net_area_m2": 374.71328070917036,
+      "perimeter_m": 82.41666285571793,
+      "length_width_ratio": 1.551697451895925,
+      "cv_compactness": 0.6932324741800848,
+      "cv_rectangularity": 0.7976154214862622,
+      "cv_convexity": 0.9476322719465203,
+      "space_type": "休闲协作",
+      "enclosure_ratio": null,
+      "chair_count": 57,
+      "furniture_density": null,
+      "sofa_count": 7,
+      "ceiling_height_m": 3.2,
+      "volume_m3": 1199.0824982693453,
+      "height_width_ratio": 0.18390804597701152,
+      "floor_material": "木质或木纹+地毯",
+      "wall_material": "涂饰墙面+木质或木纹饰面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "冷暖混合",
+      "color_1_hex": "#8C8987",
+      "color_1_pct": 22.87109375,
+      "color_2_hex": "#826D5F",
+      "color_2_pct": 21.0546875,
+      "color_3_hex": "#BC9E6D",
+      "color_3_pct": 14.018554687500002,
+      "lighting_type": [
+        "吊灯",
+        "筒灯"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 350,
+      "openness_score": 0.65,
+      "privacy_score": 0.35,
+      "sem_shell_pct": 51.246232121663546,
+      "sem_floor_pct": 20.347906423571956,
+      "sem_window_door_pct": 3.643055343298765,
+      "sem_seating_pct": 6.99413938108853,
+      "sem_work_surface_pct": 6.614655351251732,
+      "sem_storage_pct": 0.6699275480117106,
+      "sem_plant_deco_pct": 2.2083967105219915,
+      "sem_lighting_pct": 2.5646862200535985,
+      "cv_brightness": 147.27791520660622,
+      "cv_contrast": 47.45628339513732,
+      "cv_saturation": 72.64868562561432,
+      "cv_warmth_index": 34.35310077322285
+    },
+    {
+      "case_name": "杭州-延安路292号-02",
+      "length_m": 8.299999999999999,
+      "width_m": 8.22,
+      "net_area_m2": 68.226,
+      "perimeter_m": 33.040000000000006,
+      "length_width_ratio": 1.0097323600973234,
+      "cv_compactness": 0.7853797450878279,
+      "cv_rectangularity": 1.0,
+      "cv_convexity": 1.0,
+      "space_type": "会议洽谈",
+      "enclosure_ratio": 0.960653753026634,
+      "chair_count": 18,
+      "furniture_density": null,
+      "sofa_count": 0,
+      "ceiling_height_m": 3.0,
+      "volume_m3": 204.678,
+      "height_width_ratio": 0.36496350364963503,
+      "floor_material": "地毯",
+      "wall_material": "木质或木纹饰面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "暖色主导",
+      "color_1_hex": "#9E9188",
+      "color_1_pct": 24.137369791666664,
+      "color_2_hex": "#81766F",
+      "color_2_pct": 23.665364583333336,
+      "color_3_hex": "#D5B37E",
+      "color_3_pct": 13.8671875,
+      "lighting_type": [
+        "吊灯",
+        "灯带"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 450,
+      "openness_score": 0.5,
+      "privacy_score": 0.5,
+      "sem_shell_pct": 49.300392930578326,
+      "sem_floor_pct": 11.952547404250433,
+      "sem_window_door_pct": 5.201233837909101,
+      "sem_seating_pct": 6.203768568809185,
+      "sem_work_surface_pct": 18.255805363181832,
+      "sem_storage_pct": 0.03263912098930481,
+      "sem_plant_deco_pct": 0.0,
+      "sem_lighting_pct": 6.453579983534379,
+      "cv_brightness": 158.89888132282988,
+      "cv_contrast": 48.47682358720393,
+      "cv_saturation": 57.91900987751294,
+      "cv_warmth_index": 48.04726079616529
+    },
+    {
+      "case_name": "杭州-延安路292号-03",
+      "length_m": 18.062173775977683,
+      "width_m": 10.499999999999996,
+      "net_area_m2": 177.49032464776556,
+      "perimeter_m": 62.02434755195534,
+      "length_width_ratio": 1.7202070262835896,
+      "cv_compactness": 0.5797758733135175,
+      "cv_rectangularity": 0.9358696606676491,
+      "cv_convexity": 0.9603268697252393,
+      "space_type": "休闲协作",
+      "enclosure_ratio": 0.8645693129949708,
+      "chair_count": 35,
+      "furniture_density": 0.21250339930570097,
+      "sofa_count": 8,
+      "ceiling_height_m": 3.1,
+      "volume_m3": 550.2200064080732,
+      "height_width_ratio": 0.29523809523809535,
+      "floor_material": "木质或木纹+地毯",
+      "wall_material": "涂饰墙面+木质或木纹饰面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "冷暖混合",
+      "color_1_hex": "#8B7762",
+      "color_1_pct": 25.640869140625,
+      "color_2_hex": "#8E9496",
+      "color_2_pct": 14.2822265625,
+      "color_3_hex": "#685342",
+      "color_3_pct": 14.117431640625,
+      "lighting_type": [
+        "吊灯",
+        "筒灯"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 350.0,
+      "openness_score": 0.6875,
+      "privacy_score": 0.3125,
+      "sem_shell_pct": 53.91984135946753,
+      "sem_floor_pct": 18.755274636140435,
+      "sem_window_door_pct": 2.933328346074004,
+      "sem_seating_pct": 8.760098737224327,
+      "sem_work_surface_pct": 4.620846599654099,
+      "sem_storage_pct": 1.1126096711203055,
+      "sem_plant_deco_pct": 1.868002385532185,
+      "sem_lighting_pct": 2.744783589731249,
+      "cv_brightness": 147.1496163021937,
+      "cv_contrast": 46.28649111571271,
+      "cv_saturation": 74.84104498136668,
+      "cv_warmth_index": 47.19816283998843
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-01",
+      "length_m": 15.000000000000014,
+      "width_m": 10.799999999999999,
+      "net_area_m2": 147.9650000000001,
+      "perimeter_m": 55.20000000000002,
+      "length_width_ratio": 1.3888888888888904,
+      "cv_compactness": 0.6102259989871006,
+      "cv_rectangularity": 0.913364197530864,
+      "cv_convexity": 0.9499245658524061,
+      "space_type": "休闲协作",
+      "enclosure_ratio": 0.8532608695652172,
+      "chair_count": 25,
+      "furniture_density": 0.20646217403363307,
+      "sofa_count": 6,
+      "ceiling_height_m": 3.5,
+      "volume_m3": 517.8775000000003,
+      "height_width_ratio": 0.3240740740740741,
+      "floor_material": "木质或木纹+地毯+瓷砖",
+      "wall_material": "涂饰墙面+木质或木纹饰面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "冷暖混合",
+      "color_1_hex": "#948F8A",
+      "color_1_pct": 18.829345703125,
+      "color_2_hex": "#817263",
+      "color_2_pct": 16.339111328125,
+      "color_3_hex": "#A7B9C1",
+      "color_3_pct": 15.19775390625,
+      "lighting_type": [
+        "吊灯",
+        "筒灯"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 400.0,
+      "openness_score": 0.75,
+      "privacy_score": 0.25,
+      "sem_shell_pct": 52.33211705711475,
+      "sem_floor_pct": 21.031943320412978,
+      "sem_window_door_pct": 6.200094826553731,
+      "sem_seating_pct": 8.59264862463324,
+      "sem_work_surface_pct": 3.2614870343546793,
+      "sem_storage_pct": 0.4432351477855446,
+      "sem_plant_deco_pct": 2.1354785242480667,
+      "sem_lighting_pct": 0.8837572911194933,
+      "cv_brightness": 159.4217816992766,
+      "cv_contrast": 48.692283203135126,
+      "cv_saturation": 63.45379208344617,
+      "cv_warmth_index": 30.637607888142306
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-02",
+      "length_m": 15.999999999999998,
+      "width_m": 15.399999999999997,
+      "net_area_m2": 232.75749999999982,
+      "perimeter_m": 66.82499999999997,
+      "length_width_ratio": 1.038961038961039,
+      "cv_compactness": 0.6549914230406947,
+      "cv_rectangularity": 0.9446327110389606,
+      "cv_convexity": 0.9686121514773198,
+      "space_type": "休闲协作",
+      "enclosure_ratio": 0.8713056490834272,
+      "chair_count": 38,
+      "furniture_density": null,
+      "sofa_count": null,
+      "ceiling_height_m": 3.5,
+      "volume_m3": 814.6512499999994,
+      "height_width_ratio": 0.22727272727272732,
+      "floor_material": "木质或木纹+地毯+瓷砖",
+      "wall_material": "涂饰墙面+木质或木纹饰面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "冷暖混合",
+      "color_1_hex": "#A0A0AB",
+      "color_1_pct": 19.403076171875,
+      "color_2_hex": "#928B8B",
+      "color_2_pct": 18.68896484375,
+      "color_3_hex": "#BEBDB6",
+      "color_3_pct": 16.71142578125,
+      "lighting_type": [
+        "吊灯",
+        "筒灯"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 375.0,
+      "openness_score": 0.75,
+      "privacy_score": 0.25,
+      "sem_shell_pct": 49.54635806977117,
+      "sem_floor_pct": 17.796555400673363,
+      "sem_window_door_pct": 2.8566471006232184,
+      "sem_seating_pct": 6.50062580248237,
+      "sem_work_surface_pct": 8.232482280583458,
+      "sem_storage_pct": 0.7965312628734054,
+      "sem_plant_deco_pct": 3.263372076662381,
+      "sem_lighting_pct": 0.5083388594136431,
+      "cv_brightness": 165.12447050403807,
+      "cv_contrast": 50.160643644538,
+      "cv_saturation": 57.83943742805468,
+      "cv_warmth_index": 15.420591563632453
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-03",
+      "length_m": 7.600000000000004,
+      "width_m": 6.925000000000008,
+      "net_area_m2": 52.07750000000006,
+      "perimeter_m": 30.350000000000012,
+      "length_width_ratio": 1.097472924187725,
+      "cv_compactness": 0.7104648574638986,
+      "cv_rectangularity": 0.9895021850655514,
+      "cv_convexity": 0.9895021850655518,
+      "space_type": "会议洽谈",
+      "enclosure_ratio": 0.9769357495881384,
+      "chair_count": 24,
+      "furniture_density": 0.34112620613508765,
+      "sofa_count": 0,
+      "ceiling_height_m": 2.8,
+      "volume_m3": 145.81700000000015,
+      "height_width_ratio": 0.40433212996389845,
+      "floor_material": "地毯",
+      "wall_material": "玻璃+织物或软包",
+      "ceiling_material": "木质或木纹",
+      "color_scheme": "暖色主导",
+      "color_1_hex": "#816246",
+      "color_1_pct": 21.27685546875,
+      "color_2_hex": "#D7C2A2",
+      "color_2_pct": 14.19677734375,
+      "color_3_hex": "#A5B4B5",
+      "color_3_pct": 13.8427734375,
+      "lighting_type": [
+        "灯带"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 400.0,
+      "openness_score": 0.5,
+      "privacy_score": 0.5,
+      "sem_shell_pct": 41.599005765107286,
+      "sem_floor_pct": 9.01690579108278,
+      "sem_window_door_pct": 0.2631274417917887,
+      "sem_seating_pct": 8.836021025205426,
+      "sem_work_surface_pct": 21.39436047738831,
+      "sem_storage_pct": 0.765497414731739,
+      "sem_plant_deco_pct": 1.1086997535131968,
+      "sem_lighting_pct": 5.4116413800950545,
+      "cv_brightness": 145.64367147417994,
+      "cv_contrast": 57.66400508311693,
+      "cv_saturation": 75.13168710116372,
+      "cv_warmth_index": 44.87184872588855
+    }
+  ],
+  "sources": [
+    {
+      "case_name": "杭州-延安路292号-01",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-01",
+      "features": {
+        "path": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-01/features.json",
+        "sha256": "ccc30f73bb7cb286758ce277216c33139304e6229a87cfbc84e4e9c98ebf5306"
+      },
+      "provenance": {
+        "path": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-01/features_provenance.json",
+        "sha256": "c460d66fbfaee4d953fc1059631bb07a0ce32556e770320144cfaa30b2985819"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "needs_review",
+        "chair_count": "computed",
+        "furniture_density": "needs_review",
+        "sofa_count": "computed",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 3.2,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png",
+          "photo_05.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "enclosure_ratio",
+        "furniture_density",
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "enclosure_unconfirmed",
+          "fields": [
+            "enclosure_ratio"
+          ],
+          "message": "Boundary contains unknown or contradictory enclosure; wall/glass count, confirmed virtual boundaries do not.",
+          "references": []
+        },
+        {
+          "code": "footprints_incomplete",
+          "fields": [
+            "furniture_density"
+          ],
+          "message": "Need complete object footprints and reviewed net area; do not sum bounding boxes.",
+          "references": []
+        },
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    },
+    {
+      "case_name": "杭州-延安路292号-02",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-02",
+      "features": {
+        "path": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-02/features.json",
+        "sha256": "f1a7d315b0cd55a2498ca88484eb098fa609b211479700b05505cdd9f1de5899"
+      },
+      "provenance": {
+        "path": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-02/features_provenance.json",
+        "sha256": "13a8a6ce444849b931fbad0145e07f8b5a756b4a07feea6b76cd01efcdeab53f"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "computed",
+        "chair_count": "computed",
+        "furniture_density": "needs_review",
+        "sofa_count": "computed",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 3.0,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "furniture_density",
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "footprints_incomplete",
+          "fields": [
+            "furniture_density"
+          ],
+          "message": "Need complete object footprints and reviewed net area; do not sum bounding boxes.",
+          "references": []
+        },
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    },
+    {
+      "case_name": "杭州-延安路292号-03",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-03",
+      "features": {
+        "path": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-03/features.json",
+        "sha256": "97048786bedbbd2ad283648b4eae820f46c89f4ab39c0f18b12937b8dc9941af"
+      },
+      "provenance": {
+        "path": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-03/features_provenance.json",
+        "sha256": "66b15d23452402ce1ac781c47978027f0d406d680a4238631a2d55a591935210"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "computed",
+        "chair_count": "computed",
+        "furniture_density": "computed",
+        "sofa_count": "computed",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 3.1,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-01",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01",
+      "features": {
+        "path": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01/features.json",
+        "sha256": "c068719cf7bea0219478b31fa6af3e8c01874f5b8ab2564d13f10224b01f8da8"
+      },
+      "provenance": {
+        "path": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01/features_provenance.json",
+        "sha256": "2886f71194a4b30f3e7678b7ef32a33ad29062685210b0e34e61ffb2da5346b4"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "computed",
+        "chair_count": "computed",
+        "furniture_density": "computed",
+        "sofa_count": "computed",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 3.5,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-02",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02",
+      "features": {
+        "path": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02/features.json",
+        "sha256": "aeaac6d3fb5579c055739de9e1c179aa28110bafb87bd77ac3ccab80a67944ef"
+      },
+      "provenance": {
+        "path": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02/features_provenance.json",
+        "sha256": "23e11362a5d7d56d28302af56e0f8f8e643825014a6d8859b7eed749f87b0fda"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "computed",
+        "chair_count": "computed",
+        "furniture_density": "needs_review",
+        "sofa_count": "needs_review",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 3.5,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "furniture_density",
+        "sofa_count",
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "seating_outside_unit",
+          "fields": [
+            "sofa_count"
+          ],
+          "message": "A seating footprint lies outside/crosses the selected net unit; review its scope.",
+          "references": [
+            "504",
+            "50A"
+          ]
+        },
+        {
+          "code": "seating_class_incomplete",
+          "fields": [
+            "sofa_count"
+          ],
+          "message": "Confirm complete seating coverage and classify all objects that could belong to this category; no length-to-people conversion.",
+          "references": [
+            "group-504"
+          ]
+        },
+        {
+          "code": "footprints_incomplete",
+          "fields": [
+            "furniture_density"
+          ],
+          "message": "Need complete object footprints and reviewed net area; do not sum bounding boxes.",
+          "references": []
+        },
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-03",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03",
+      "features": {
+        "path": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03/features.json",
+        "sha256": "38b52e250a194e54c9af522fa8ab6c6eadaa3501368e1a67e2cbe8e20c05bc11"
+      },
+      "provenance": {
+        "path": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03/features_provenance.json",
+        "sha256": "d9a2338e09e00d12c78c091f5e0e70a587b74f0bac03e25d0ef951e7725e3e4d"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "computed",
+        "chair_count": "computed",
+        "furniture_density": "computed",
+        "sofa_count": "computed",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 2.8,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "c887388a61af9d8f3244d47ee073253ef64b356fe82463cec49a877cb697d4ad",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "7937efa461a6dd05",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+  },
+  "objects": [
+    {
+      "id": "chair-113",
+      "handles": [
+        "113"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.48]m；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    },
+    {
+      "id": "chair-119",
+      "handles": [
+        "119"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.48]m；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    },
+    {
+      "id": "chair-11F",
+      "handles": [
+        "11F"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.48]m；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    },
+    {
+      "id": "chair-125",
+      "handles": [
+        "125"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.46, 0.48]m；小矩形会议室，圆桌四椅，三侧实墙和一侧玻璃与门口虚线。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [
+    {
+      "id": "band-81",
+      "handles": [
+        "81",
+        "82",
+        "84",
+        "83"
+      ],
+      "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。"
+    },
+    {
+      "id": "band-85",
+      "handles": [
+        "85",
+        "86",
+        "88",
+        "87"
+      ],
+      "basis": "完整PNG与DXF逐图复核的窄边界条带，不是房间面域；连接成闭合带，按实际图层物理属性计算。"
+    }
+  ],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "f65afc4a10a6f4500032c5cdb76c80db4aef8e978cc764e56653056011ae452a",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "图形细节": {
+      "role": "ignore",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：图形细节；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    "柜子": {
+      "role": "cabinet",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：柜子；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    "绿植": {
+      "role": "ignore",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：绿植；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "218548440db23ae5",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+  },
+  "objects": [
+    {
+      "id": "sofa-85",
+      "handles": [
+        "85"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.35, 1.6]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-10E",
+      "handles": [
+        "10E"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-11B",
+      "handles": [
+        "11B"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-127",
+      "handles": [
+        "127"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-133",
+      "handles": [
+        "133"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-13F",
+      "handles": [
+        "13F"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-14B",
+      "handles": [
+        "14B"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-157",
+      "handles": [
+        "157"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-163",
+      "handles": [
+        "163"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.44, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-16F",
+      "handles": [
+        "16F"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-17B",
+      "handles": [
+        "17B"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-187",
+      "handles": [
+        "187"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.6, 0.6]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "chair-193",
+      "handles": [
+        "193"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.6, 0.6]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    },
+    {
+      "id": "sofa-31B",
+      "handles": [
+        "31B"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.8, 2.1]m；不规则多开口单元，左长桌8椅、中条桌2椅、右软座组2椅与长沙发，1长凳归沙发。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [
+    {
+      "id": "band-60",
+      "handles": [
+        "60",
+        "61",
+        "63",
+        "62"
+      ],
+      "basis": "逐图核对的四段独立线构成窄边界带，与PNG外缘双线对应；非整个房间投影。虚线不计围护。"
+    }
+  ],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

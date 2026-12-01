@@ -1,0 +1,160 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "7aa2d952a20023a46d71ad193a97e68ce899995ca11541d6a103016ddab16e71",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    "柜子": {
+      "role": "cabinet",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：柜子；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "81d4cd7ad6dd961c",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+  },
+  "objects": [
+    {
+      "id": "chair-67",
+      "handles": [
+        "67"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-6D",
+      "handles": [
+        "6D"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-73",
+      "handles": [
+        "73"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-79",
+      "handles": [
+        "79"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-7F",
+      "handles": [
+        "7F"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-85",
+      "handles": [
+        "85"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-8B",
+      "handles": [
+        "8B"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-91",
+      "handles": [
+        "91"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-97",
+      "handles": [
+        "97"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-9D",
+      "handles": [
+        "9D"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-A3",
+      "handles": [
+        "A3"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    },
+    {
+      "id": "chair-A9",
+      "handles": [
+        "A9"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.4, 0.4]m；长矩形拼桌12小方椅，下侧玻璃及开口，右侧窄柜。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

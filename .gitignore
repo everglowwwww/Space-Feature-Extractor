@@ -21,13 +21,7 @@ __pycache__/
 .venv/
 env/
 
-# Input files (案例原始素材，不需要版本控制)
-input/*
-!input/.gitkeep
-
-# Output files (每次运行重新生成，不需要版本控制)
-output/*
-!output/.gitkeep
+# 案例input及正式output随仓库同步；缓存、环境、权重与密钥仍排除。
 
 # 大型模型文件
 *.pt

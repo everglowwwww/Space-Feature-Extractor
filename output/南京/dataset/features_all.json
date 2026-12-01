@@ -1,0 +1,282 @@
+{
+  "_meta": {
+    "schema_version": "features-dataset-44-1",
+    "feature_version": "44-2026-11-30",
+    "rule_revision": "2026-11-30-seating-binary-counts",
+    "field_count": 44,
+    "unit_count": 2,
+    "path_base": "skill_repository_root",
+    "features_root": "output/南京",
+    "aggregation": "one unit per record; no averaging across units; nulls preserved",
+    "measurement_accuracy_verified": false
+  },
+  "units": [
+    {
+      "case_name": "南京-金鹰河西-01",
+      "length_m": 19.188,
+      "width_m": 11.556000000000001,
+      "net_area_m2": 203.99225199999998,
+      "perimeter_m": 67.85600000000001,
+      "length_width_ratio": 1.660436137071651,
+      "cv_compactness": 0.5567330789990792,
+      "cv_rectangularity": 0.9199758553087833,
+      "cv_convexity": 0.9496348521127865,
+      "space_type": "休闲协作",
+      "enclosure_ratio": 0.9096616364065079,
+      "chair_count": 27,
+      "furniture_density": 0.22551640833888148,
+      "sofa_count": 6,
+      "ceiling_height_m": 3.5,
+      "volume_m3": 713.9728819999999,
+      "height_width_ratio": 0.3028729664243683,
+      "floor_material": "木质或木纹+地毯",
+      "wall_material": "涂饰墙面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "暖色主导",
+      "color_1_hex": "#C8A57D",
+      "color_1_pct": 24.267578125,
+      "color_2_hex": "#B68D66",
+      "color_2_pct": 19.183349609375,
+      "color_3_hex": "#A3704B",
+      "color_3_pct": 13.623046875,
+      "lighting_type": [
+        "吊灯",
+        "筒灯",
+        "壁灯"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 375.0,
+      "openness_score": 0.6875,
+      "privacy_score": 0.25,
+      "sem_shell_pct": 45.78702921102038,
+      "sem_floor_pct": 9.77036366514686,
+      "sem_window_door_pct": 4.380559830859629,
+      "sem_seating_pct": 10.154863673709112,
+      "sem_work_surface_pct": 16.72905040387782,
+      "sem_storage_pct": 0.7930707000795612,
+      "sem_plant_deco_pct": 3.8587213543573795,
+      "sem_lighting_pct": 1.667632918248309,
+      "cv_brightness": 162.72704696910213,
+      "cv_contrast": 55.83311607790853,
+      "cv_saturation": 110.4518782440253,
+      "cv_warmth_index": 87.29624103411695
+    },
+    {
+      "case_name": "南京-金鹰国际中心-01",
+      "length_m": 9.136000000000003,
+      "width_m": 7.17,
+      "net_area_m2": 64.89012000000004,
+      "perimeter_m": 33.61200000000001,
+      "length_width_ratio": 1.2741980474198051,
+      "cv_compactness": 0.7217715035560839,
+      "cv_rectangularity": 0.9906114209087781,
+      "cv_convexity": 0.9906114209087781,
+      "space_type": "休闲协作",
+      "enclosure_ratio": 0.8519576341782693,
+      "chair_count": 16,
+      "furniture_density": 0.21818286599333525,
+      "sofa_count": 1,
+      "ceiling_height_m": 3.2,
+      "volume_m3": 207.64838400000014,
+      "height_width_ratio": 0.4463040446304045,
+      "floor_material": "木质或木纹+地毯+瓷砖",
+      "wall_material": "涂饰墙面+木质或木纹饰面+玻璃",
+      "ceiling_material": "涂饰表面",
+      "color_scheme": "暖色主导",
+      "color_1_hex": "#C7A787",
+      "color_1_pct": 21.110026041666664,
+      "color_2_hex": "#BA8F69",
+      "color_2_pct": 20.662434895833336,
+      "color_3_hex": "#A17A5D",
+      "color_3_pct": 15.763346354166666,
+      "lighting_type": [
+        "筒灯"
+      ],
+      "num_visible_lights": null,
+      "estimated_illuminance_lux": 350,
+      "openness_score": 0.5833333333333334,
+      "privacy_score": 0.25,
+      "sem_shell_pct": 47.40635173909692,
+      "sem_floor_pct": 18.00203786515114,
+      "sem_window_door_pct": 1.4036927963323704,
+      "sem_seating_pct": 7.784257831531056,
+      "sem_work_surface_pct": 8.149851563676183,
+      "sem_storage_pct": 7.690297342604928,
+      "sem_plant_deco_pct": 4.787026259053145,
+      "sem_lighting_pct": 1.2287000018257648,
+      "cv_brightness": 165.6603344416477,
+      "cv_contrast": 49.927494164848895,
+      "cv_saturation": 104.43293024607799,
+      "cv_warmth_index": 93.5652193632752
+    }
+  ],
+  "sources": [
+    {
+      "case_name": "南京-金鹰河西-01",
+      "source_unit": "input/南京/NJ01-南京金鹰河西/南京金鹰河西-01",
+      "features": {
+        "path": "output/南京/NJ01-南京金鹰河西/南京金鹰河西-01/features.json",
+        "sha256": "65f9b273fd76d54f2d431178bcbba491690b29b0b1d46af69972ab369154182e"
+      },
+      "provenance": {
+        "path": "output/南京/NJ01-南京金鹰河西/南京金鹰河西-01/features_provenance.json",
+        "sha256": "6b61399d22e51d42a300d94750d1a6ccbd64e80be38f9fb9e67c7c6cc186da31"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "computed",
+        "chair_count": "computed",
+        "furniture_density": "computed",
+        "sofa_count": "computed",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 3.5,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    },
+    {
+      "case_name": "南京-金鹰国际中心-01",
+      "source_unit": "input/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01",
+      "features": {
+        "path": "output/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01/features.json",
+        "sha256": "4e3f16bca35c82e71efa239dc690ad87d577bfeac8b368b042044020be5429d6"
+      },
+      "provenance": {
+        "path": "output/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01/features_provenance.json",
+        "sha256": "9a6d761d02910b47f441ef96e5477b36e4bd685dcffe778d2463b1812895a3bd"
+      },
+      "field_status": {
+        "case_name": "confirmed_identifier",
+        "length_m": "computed",
+        "width_m": "computed",
+        "net_area_m2": "computed",
+        "perimeter_m": "computed",
+        "length_width_ratio": "computed",
+        "cv_compactness": "computed",
+        "cv_rectangularity": "computed",
+        "cv_convexity": "computed",
+        "space_type": "usable",
+        "enclosure_ratio": "computed",
+        "chair_count": "computed",
+        "furniture_density": "computed",
+        "sofa_count": "computed",
+        "ceiling_height_m": "aggregated",
+        "volume_m3": "derived",
+        "height_width_ratio": "derived",
+        "floor_material": "aggregated",
+        "wall_material": "aggregated",
+        "ceiling_material": "aggregated",
+        "color_scheme": "aggregated",
+        "color_1_hex": "computed",
+        "color_1_pct": "computed",
+        "color_2_hex": "computed",
+        "color_2_pct": "computed",
+        "color_3_hex": "computed",
+        "color_3_pct": "computed",
+        "lighting_type": "aggregated",
+        "num_visible_lights": "needs_review",
+        "estimated_illuminance_lux": "subjective_estimate",
+        "openness_score": "aggregated",
+        "privacy_score": "aggregated",
+        "sem_shell_pct": "computed",
+        "sem_floor_pct": "computed",
+        "sem_window_door_pct": "computed",
+        "sem_seating_pct": "computed",
+        "sem_work_surface_pct": "computed",
+        "sem_storage_pct": "computed",
+        "sem_plant_deco_pct": "computed",
+        "sem_lighting_pct": "computed",
+        "cv_brightness": "computed",
+        "cv_contrast": "computed",
+        "cv_saturation": "computed",
+        "cv_warmth_index": "computed"
+      },
+      "height_resolution": {
+        "value_m": 3.2,
+        "source_type": "photo_estimate",
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png"
+        ],
+        "height_region": "main",
+        "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+        "fallback_reason": null,
+        "derived_fields_note": null
+      },
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "review_required": [
+        {
+          "code": "no_usable_observation",
+          "fields": [
+            "num_visible_lights"
+          ],
+          "reason": "无有效照片观察，不以0或空列表替代未知。"
+        }
+      ]
+    }
+  ]
+}

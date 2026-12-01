@@ -1,0 +1,124 @@
+{
+  "schema_version": "batch-44-1",
+  "manifest": "output/武汉/batch_inputs.json",
+  "manifest_sha256": "7cddf43611d6b6aecdc1a5ac669d01913ac523eae7ed7f820748776ab9e5c86a",
+  "device": "cpu",
+  "requested_units": 7,
+  "output_layout": "city",
+  "units": [
+    {
+      "case_name": "武汉-光谷新发展国际中心-01",
+      "source_unit": "input/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.3173236250004265
+    },
+    {
+      "case_name": "武汉-光谷新发展国际中心-02",
+      "source_unit": "input/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.899968957994133
+    },
+    {
+      "case_name": "武汉-光谷新发展国际中心-03",
+      "source_unit": "input/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/武汉/WH01-武汉光谷新发展国际中心/武汉光谷新发展国际中心-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.904524916986702
+    },
+    {
+      "case_name": "武汉-企业天地A1-01",
+      "source_unit": "input/武汉/WH02-武汉企业天地A1/武汉企业天地A1-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/武汉/WH02-武汉企业天地A1/武汉企业天地A1-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.9180523749964777
+    },
+    {
+      "case_name": "武汉-企业天地A1-02",
+      "source_unit": "input/武汉/WH02-武汉企业天地A1/武汉企业天地A1-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/武汉/WH02-武汉企业天地A1/武汉企业天地A1-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.274947875004727
+    },
+    {
+      "case_name": "武汉-企业天地A1 励帷-01",
+      "source_unit": "input/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/武汉/WH03-武汉企业天地A1 励帷/武汉企业天地A1 励帷-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.821648500015726
+    },
+    {
+      "case_name": "武汉-企业天地A1 41F 励帷-01",
+      "source_unit": "input/武汉/WH04-武汉企业天地A1 41F 励帷/武汉企业天地A1 41F 励帷-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/武汉/WH04-武汉企业天地A1 41F 励帷/武汉企业天地A1 41F 励帷-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 44,
+      "missing_fields": [],
+      "pixel_execution_ok": true,
+      "status": "completed",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.286765791999642
+    }
+  ],
+  "completed_units": 7,
+  "status": "completed",
+  "dataset": "output/武汉/dataset/features_all.json",
+  "elapsed_seconds": 33.89212345800479
+}

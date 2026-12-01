@@ -1,0 +1,1242 @@
+{
+  "schema_version": "batch-44-1",
+  "manifest": "output/北京/batch_inputs.json",
+  "manifest_sha256": "198e9f5639ae8a85bb245531710da674bbdf0656e61cab605e85d132793fa2b2",
+  "device": "cpu",
+  "requested_units": 70,
+  "output_layout": "city",
+  "units": [
+    {
+      "case_name": "北京-盈科中心-01",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.9895732089935336
+    },
+    {
+      "case_name": "北京-盈科中心-02",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1632814579934347
+    },
+    {
+      "case_name": "北京-盈科中心-03",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 44,
+      "missing_fields": [],
+      "pixel_execution_ok": true,
+      "status": "completed",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.6795548330119345
+    },
+    {
+      "case_name": "北京-盈科中心-04",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1551489580015186
+    },
+    {
+      "case_name": "北京-盈科中心-05",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-05",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-05/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1833845420042053
+    },
+    {
+      "case_name": "北京-盈科中心-06",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-06",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-06/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 31,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1659420839860104
+    },
+    {
+      "case_name": "北京-盈科中心-07",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-07",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-07/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.5231140420073643
+    },
+    {
+      "case_name": "北京-盈科中心-08",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-08",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-08/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.2962987500068266
+    },
+    {
+      "case_name": "北京-盈科中心-09",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-09",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ01-北京盈科中心/北京盈科中心-09/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 44,
+      "missing_fields": [],
+      "pixel_execution_ok": true,
+      "status": "completed",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 1.8797560830134898
+    },
+    {
+      "case_name": "北京-国航世纪-01",
+      "source_unit": "input/北京/BJ02-北京国航世纪/北京国航世纪-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ02-北京国航世纪/北京国航世纪-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.112806457997067
+    },
+    {
+      "case_name": "北京-国航世纪-02",
+      "source_unit": "input/北京/BJ02-北京国航世纪/北京国航世纪-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ02-北京国航世纪/北京国航世纪-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1299753329949453
+    },
+    {
+      "case_name": "北京-国航世纪-03",
+      "source_unit": "input/北京/BJ02-北京国航世纪/北京国航世纪-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ02-北京国航世纪/北京国航世纪-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 42,
+      "missing_fields": [
+        "furniture_density",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.619139749993337
+    },
+    {
+      "case_name": "北京-望京国际中心-01",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ03-北京望京国际中心/北京望京国际中心-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.0038110830064397
+    },
+    {
+      "case_name": "北京-望京国际中心-02",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ03-北京望京国际中心/北京望京国际中心-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 1.936777124996297
+    },
+    {
+      "case_name": "北京-望京国际中心-03",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ03-北京望京国际中心/北京望京国际中心-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 40,
+      "missing_fields": [
+        "chair_count",
+        "furniture_density",
+        "sofa_count",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.7150545830081683
+    },
+    {
+      "case_name": "北京-望京国际中心-04",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ03-北京望京国际中心/北京望京国际中心-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 40,
+      "missing_fields": [
+        "chair_count",
+        "furniture_density",
+        "sofa_count",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.378991625009803
+    },
+    {
+      "case_name": "北京-望京国际中心-05",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-05",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ03-北京望京国际中心/北京望京国际中心-05/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 31,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.4741685410263017
+    },
+    {
+      "case_name": "北京-慈云寺-01",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ04-北京慈云寺/北京慈云寺-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 1.9872939580236562
+    },
+    {
+      "case_name": "北京-慈云寺-02",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ04-北京慈云寺/北京慈云寺-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.059225458011497
+    },
+    {
+      "case_name": "北京-慈云寺-03",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ04-北京慈云寺/北京慈云寺-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 1.9129489159968216
+    },
+    {
+      "case_name": "北京-慈云寺-04",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ04-北京慈云寺/北京慈云寺-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.6612755830283277
+    },
+    {
+      "case_name": "北京-互联网金融中心-01",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.2219534580071922
+    },
+    {
+      "case_name": "北京-互联网金融中心-02",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.505975000007311
+    },
+    {
+      "case_name": "北京-互联网金融中心-03",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 30,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "sofa_count",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.084745833009947
+    },
+    {
+      "case_name": "北京-互联网金融中心-04",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 1.880917624977883
+    },
+    {
+      "case_name": "北京-互联网金融中心-05",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-05",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-05/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 31,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.3525025409762748
+    },
+    {
+      "case_name": "北京-三里屯11号-01",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ06-北京三里屯11号/北京三里屯11号-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1777844589960296
+    },
+    {
+      "case_name": "北京-三里屯11号-02",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ06-北京三里屯11号/北京三里屯11号-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.082799291005358
+    },
+    {
+      "case_name": "北京-三里屯11号-03",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ06-北京三里屯11号/北京三里屯11号-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 31,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.2061364160035737
+    },
+    {
+      "case_name": "北京-三里屯11号-04",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ06-北京三里屯11号/北京三里屯11号-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 1.992492207995383
+    },
+    {
+      "case_name": "北京-朝阳大悦城-01",
+      "source_unit": "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 31,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 5.101217207993614
+    },
+    {
+      "case_name": "北京-朝阳大悦城-02",
+      "source_unit": "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 36,
+      "missing_fields": [
+        "net_area_m2",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.429338290996384
+    },
+    {
+      "case_name": "北京-王府国际中心-01",
+      "source_unit": "input/北京/BJ08-北京王府国际中心/北京王府国际中心-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ08-北京王府国际中心/北京王府国际中心-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.292220625007758
+    },
+    {
+      "case_name": "北京-王府国际中心-02",
+      "source_unit": "input/北京/BJ08-北京王府国际中心/北京王府国际中心-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ08-北京王府国际中心/北京王府国际中心-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.818327290995512
+    },
+    {
+      "case_name": "北京-中航产融大厦-01",
+      "source_unit": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 31,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.3749442910193466
+    },
+    {
+      "case_name": "北京-中航产融大厦-02",
+      "source_unit": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.5239345419977326
+    },
+    {
+      "case_name": "北京-中航产融大厦-03",
+      "source_unit": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.2955559169931803
+    },
+    {
+      "case_name": "北京-好世界商业广场-01",
+      "source_unit": "input/北京/BJ10-北京好世界商业广场/北京好世界商业广场-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.648177750001196
+    },
+    {
+      "case_name": "北京-好世界商业广场-02",
+      "source_unit": "input/北京/BJ10-北京好世界商业广场/北京好世界商业广场-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.421603333001258
+    },
+    {
+      "case_name": "北京-好世界商业广场-03",
+      "source_unit": "input/北京/BJ10-北京好世界商业广场/北京好世界商业广场-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.5173341250047088
+    },
+    {
+      "case_name": "北京-隆福寺街95号-01",
+      "source_unit": "input/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.0755507920111995
+    },
+    {
+      "case_name": "北京-隆福寺街95号-02",
+      "source_unit": "input/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.434917584003415
+    },
+    {
+      "case_name": "北京-隆福寺街95号-03",
+      "source_unit": "input/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.3198070830258075
+    },
+    {
+      "case_name": "北京-远洋光华国际大厦-01",
+      "source_unit": "input/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 31,
+      "missing_fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density",
+        "volume_m3",
+        "height_width_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.327413457998773
+    },
+    {
+      "case_name": "北京-远洋光华国际大厦-02",
+      "source_unit": "input/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.4492917919997126
+    },
+    {
+      "case_name": "北京-辉煌时代大厦-01",
+      "source_unit": "input/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.0758527500147466
+    },
+    {
+      "case_name": "北京-辉煌时代大厦-02",
+      "source_unit": "input/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.25105358401197
+    },
+    {
+      "case_name": "北京-世茂大厦-01",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ14-北京世茂大厦/北京世茂大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.4451464580197353
+    },
+    {
+      "case_name": "北京-世茂大厦-02",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ14-北京世茂大厦/北京世茂大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.2829247920017224
+    },
+    {
+      "case_name": "北京-世茂大厦-03",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ14-北京世茂大厦/北京世茂大厦-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.3546560000104364
+    },
+    {
+      "case_name": "北京-世茂大厦-04",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ14-北京世茂大厦/北京世茂大厦-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 5.013798250001855
+    },
+    {
+      "case_name": "北京-世茂大厦-05",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-05",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ14-北京世茂大厦/北京世茂大厦-05/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.168587666004896
+    },
+    {
+      "case_name": "北京-宫霄大厦-01",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.140727499994682
+    },
+    {
+      "case_name": "北京-宫霄大厦-02",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1460488330048975
+    },
+    {
+      "case_name": "北京-宫霄大厦-03",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 44,
+      "missing_fields": [],
+      "pixel_execution_ok": true,
+      "status": "completed",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.301506208983483
+    },
+    {
+      "case_name": "北京-宫霄大厦-04",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1806895000045188
+    },
+    {
+      "case_name": "北京-宫霄大厦-05",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-05",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-05/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1254613749915734
+    },
+    {
+      "case_name": "北京-宫霄大厦-06",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-06",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-06/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.1357603750075214
+    },
+    {
+      "case_name": "北京-宫霄大厦-07",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-07",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-07/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.281517416005954
+    },
+    {
+      "case_name": "北京-酒仙桥路6号-01",
+      "source_unit": "input/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.2427102910005488
+    },
+    {
+      "case_name": "北京-酒仙桥路6号-02",
+      "source_unit": "input/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.210350457986351
+    },
+    {
+      "case_name": "北京-酒仙桥路6号-03",
+      "source_unit": "input/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.1352993749897
+    },
+    {
+      "case_name": "北京-东煌大厦-01",
+      "source_unit": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ17-北京东煌大厦/北京东煌大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 42,
+      "missing_fields": [
+        "enclosure_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.2393742089916486
+    },
+    {
+      "case_name": "北京-东煌大厦-02",
+      "source_unit": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ17-北京东煌大厦/北京东煌大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.450176000013016
+    },
+    {
+      "case_name": "北京-东煌大厦-03",
+      "source_unit": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ17-北京东煌大厦/北京东煌大厦-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 41,
+      "missing_fields": [
+        "furniture_density",
+        "sofa_count",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.925567583006341
+    },
+    {
+      "case_name": "北京-酒仙桥14号-01",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.5368661250104196
+    },
+    {
+      "case_name": "北京-酒仙桥14号-02",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.4394398750155233
+    },
+    {
+      "case_name": "北京-酒仙桥14号-03",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.631352624972351
+    },
+    {
+      "case_name": "北京-酒仙桥14号-04",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-04",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-04/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.5148631669871975
+    },
+    {
+      "case_name": "北京-酒仙桥14号-05",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-05",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-05/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.849136249977164
+    }
+  ],
+  "completed_units": 70,
+  "status": "completed",
+  "dataset": "output/北京/dataset/features_all.json",
+  "elapsed_seconds": 206.01283116699778
+}

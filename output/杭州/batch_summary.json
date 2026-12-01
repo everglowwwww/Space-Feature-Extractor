@@ -1,0 +1,115 @@
+{
+  "schema_version": "batch-44-1",
+  "manifest": "output/杭州/batch_inputs.json",
+  "manifest_sha256": "8a966816d69c1b7f706235b4bbc7e69de61ed3ed204559051e8f73b42f80193b",
+  "device": "cpu",
+  "requested_units": 6,
+  "output_layout": "city",
+  "units": [
+    {
+      "case_name": "杭州-延安路292号-01",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/杭州/HZ01-杭州延安路292号/杭州延安路292号-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 41,
+      "missing_fields": [
+        "enclosure_ratio",
+        "furniture_density",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 5.9353559170267545
+    },
+    {
+      "case_name": "杭州-延安路292号-02",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/杭州/HZ01-杭州延安路292号/杭州延安路292号-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 42,
+      "missing_fields": [
+        "furniture_density",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.2563355830207
+    },
+    {
+      "case_name": "杭州-延安路292号-03",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/杭州/HZ01-杭州延安路292号/杭州延安路292号-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.309251291997498
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-01",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.23548687499715
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-02",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 41,
+      "missing_fields": [
+        "furniture_density",
+        "sofa_count",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.71820858301362
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-03",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.444870041013928
+    }
+  ],
+  "completed_units": 6,
+  "status": "completed",
+  "dataset": "output/杭州/dataset/features_all.json",
+  "elapsed_seconds": 29.108474875014508
+}

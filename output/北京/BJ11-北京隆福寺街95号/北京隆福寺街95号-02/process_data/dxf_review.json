@@ -1,0 +1,131 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "b298ce5e2ff74663630198e96b3094779f25baaf96a9012cd0d90f9f4494f826",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "图形细节": {
+      "role": "ignore",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：图形细节；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    "柜子": {
+      "role": "cabinet",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：柜子；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "13030b40cca91fb0",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+  },
+  "objects": [
+    {
+      "id": "chair-C4",
+      "handles": [
+        "C4"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.38, 0.38]m；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    {
+      "id": "chair-146",
+      "handles": [
+        "146"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.38, 0.38]m；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    {
+      "id": "chair-1C8",
+      "handles": [
+        "1C8"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.38, 0.38]m；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    {
+      "id": "sofa-251",
+      "handles": [
+        "251"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.35, 1.15]m；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    {
+      "id": "sofa-25D",
+      "handles": [
+        "25D"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.35, 1.15]m；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    {
+      "id": "sofa-269",
+      "handles": [
+        "269"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.35, 1.15]m；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    },
+    {
+      "id": "sofa-275",
+      "handles": [
+        "275"
+      ],
+      "role": "sofa",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.35, 1.15]m；中央长台3圆凳、左2组卡座4件长座，右柜；上下突出通道虚线。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [
+    {
+      "id": "band-60",
+      "handles": [
+        "60",
+        "61",
+        "63",
+        "62"
+      ],
+      "basis": "逐图核对的四段独立线构成窄边界带，与PNG外缘双线对应；非整个房间投影。虚线不计围护。"
+    }
+  ],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

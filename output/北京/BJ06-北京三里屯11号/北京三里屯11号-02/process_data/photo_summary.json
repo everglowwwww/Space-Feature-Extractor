@@ -1,0 +1,281 @@
+{
+  "_meta": {
+    "schema_version": "photo-44-2",
+    "feature_version": "44-2026-11-30",
+    "rule_revision": "2026-11-30-seating-binary-counts",
+    "case_name": "北京-三里屯11号-02",
+    "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02",
+    "is_example": false,
+    "scope": "photo_observations_and_height_derivatives_only",
+    "inputs": {
+      "understanding": {
+        "path": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-02/process_data/llm_understanding.json",
+        "sha256": "59908c8fbd73d34993c24602a3b30f6012fb88907fa14616b08ac27440d5554a"
+      },
+      "images": {
+        "plan.png": {
+          "path": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02/plan.png",
+          "sha256": "61436a2d923c1175b10cbc99ffc463f86248738068d3291d0555dd614cdb2775"
+        },
+        "photo_01.jpg": {
+          "path": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02/photo_01.jpg",
+          "sha256": "693f6f46a133f6fca3f109f921aee5e56a7628cdb202045b3fca07a46a890dda"
+        },
+        "photo_02.jpg": {
+          "path": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02/photo_02.jpg",
+          "sha256": "6882613604514afc134b074e22fdfd24ed4d62a15c6746197daee5fe93b085e6"
+        },
+        "photo_03.jpg": {
+          "path": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02/photo_03.jpg",
+          "sha256": "26077e1cadf86c4bdfe6d720a4c62cf17d7d54ae1257dd8a0c559cc478274a1f"
+        }
+      },
+      "geometry": {
+        "record": {
+          "path": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-02/process_data/dxf_geometry.json",
+          "sha256": "2495bc37b91df66268b46cdc741d320dbde9181ccc582cb41065c9802bb695b3"
+        },
+        "source_dxf": {
+          "path": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02/unit.dxf",
+          "sha256": "6472924cafe076ac5a0ce948b353c7f4408bc8aa87830c7505a8dc66fe30730e"
+        },
+        "schema_version": "dxf-44-5"
+      },
+      "binding_note": "当前文件哈希快照；阶段A记录未含生成时图像哈希，不据此证明历史观察与当前图像版本一致。"
+    }
+  },
+  "features": {
+    "ceiling_height_m": 4.3,
+    "volume_m3": 271.1579999999999,
+    "height_width_ratio": 0.5512820512820534,
+    "floor_material": "木质或木纹",
+    "wall_material": "涂饰墙面+玻璃+织物或软包",
+    "ceiling_material": "金属质感+其他",
+    "color_scheme": "冷暖混合",
+    "lighting_type": [
+      "吊灯",
+      "筒灯"
+    ],
+    "num_visible_lights": null,
+    "estimated_illuminance_lux": 500,
+    "openness_score": 0.75,
+    "privacy_score": 0.25
+  },
+  "field_status": {
+    "ceiling_height_m": "aggregated",
+    "volume_m3": "derived",
+    "height_width_ratio": "derived",
+    "floor_material": "aggregated",
+    "wall_material": "aggregated",
+    "ceiling_material": "aggregated",
+    "color_scheme": "aggregated",
+    "lighting_type": "aggregated",
+    "num_visible_lights": "needs_review",
+    "estimated_illuminance_lux": "subjective_estimate",
+    "openness_score": "aggregated",
+    "privacy_score": "aggregated"
+  },
+  "field_provenance": {
+    "floor_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": []
+    },
+    "wall_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": []
+    },
+    "ceiling_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": []
+    },
+    "lighting_type": {
+      "method": "ordered_union",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": []
+    },
+    "num_visible_lights": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 0,
+      "image_inputs": [],
+      "excluded": [
+        {
+          "image": "photo_01.jpg",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；透光斜屋顶和钢索、白墙深蓝卡座、木地板，悬球灯与顶透光共同照桌。"
+        },
+        {
+          "image": "photo_02.jpg",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；斜采光顶白钢构、蓝软包卡座、木地板，球灯低悬，桌区明亮。"
+        },
+        {
+          "image": "photo_03.jpg",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；反向文字墙与蓝卡座、木地板，高透光屋面和悬球灯；远端开敞。"
+        }
+      ]
+    },
+    "openness_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": []
+    },
+    "privacy_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": []
+    },
+    "estimated_illuminance_lux": {
+      "method": "per_photo_median",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": [],
+      "source_type": "llm_subjective_estimate",
+      "measurement_verified": false,
+      "scope": "visible_activity_surfaces_only",
+      "observations": [
+        {
+          "image": "photo_01.jpg",
+          "observation": {
+            "value": 500,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；透光斜屋顶和钢索、白墙深蓝卡座、木地板，悬球灯与顶透光共同照桌。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_02.jpg",
+          "observation": {
+            "value": 500,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估500lux；斜采光顶白钢构、蓝软包卡座、木地板，球灯低悬，桌区明亮。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_03.jpg",
+          "observation": {
+            "value": 450,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估450lux；反向文字墙与蓝卡座、木地板，高透光屋面和悬球灯；远端开敞。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        }
+      ],
+      "note": "主观照度粗估的照片中位数，非实测、未经光度校准，不代表全空间平均照度。"
+    },
+    "color_scheme": {
+      "method": "collection_assessment",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "status": "usable",
+      "computed_colors_ref": null
+    },
+    "ceiling_height_m": {
+      "method": "median_then_conditional_fallback",
+      "valid_photo_count": 3,
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "excluded": []
+    },
+    "volume_m3": {
+      "method": "net_area_m2 * ceiling_height_m",
+      "geometry_input": {
+        "net_area_m2": 63.059999999999974
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    },
+    "height_width_ratio": {
+      "method": "ceiling_height_m / width_m",
+      "geometry_input": {
+        "width_m": 7.799999999999969
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    }
+  },
+  "height_resolution": {
+    "value_m": 4.3,
+    "source_type": "photo_estimate",
+    "image_inputs": [
+      "photo_01.jpg",
+      "photo_02.jpg",
+      "photo_03.jpg"
+    ],
+    "height_region": "main",
+    "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+    "fallback_reason": null,
+    "derived_fields_note": null
+  },
+  "height_regions": {
+    "main": {
+      "image_inputs": [
+        "photo_01.jpg",
+        "photo_02.jpg",
+        "photo_03.jpg"
+      ],
+      "values_m": [
+        4.3,
+        4.3,
+        4.3
+      ],
+      "median_m": 4.3
+    }
+  },
+  "review_required": [
+    {
+      "code": "no_usable_observation",
+      "fields": [
+        "num_visible_lights"
+      ],
+      "reason": "无有效照片观察，不以0或空列表替代未知。"
+    }
+  ]
+}

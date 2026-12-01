@@ -1,0 +1,41 @@
+{
+  "schema_version": "batch-input-44-1",
+  "units": [
+    {
+      "case_name": "杭州-延安路292号-01",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-01",
+      "understanding": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "杭州-延安路292号-02",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-02",
+      "understanding": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "杭州-延安路292号-03",
+      "source_unit": "input/杭州/HZ01-杭州延安路292号/杭州延安路292号-03",
+      "understanding": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/杭州/HZ01-杭州延安路292号/杭州延安路292号-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-01",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01",
+      "understanding": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-02",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02",
+      "understanding": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "杭州-黄龙万科中心-03",
+      "source_unit": "input/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03",
+      "understanding": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/杭州/HZ02-杭州黄龙万科中心/杭州黄龙万科中心-03/process_data/dxf_geometry.json"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "batch-input-44-1",
+  "units": [
+    {
+      "case_name": "成都-睿东中心-01",
+      "source_unit": "input/成都/CD01-成都睿东中心/成都睿东中心-01",
+      "understanding": "output/成都/CD01-成都睿东中心/成都睿东中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD01-成都睿东中心/成都睿东中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-睿东中心-02",
+      "source_unit": "input/成都/CD01-成都睿东中心/成都睿东中心-02",
+      "understanding": "output/成都/CD01-成都睿东中心/成都睿东中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD01-成都睿东中心/成都睿东中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-睿东中心-03",
+      "source_unit": "input/成都/CD01-成都睿东中心/成都睿东中心-03",
+      "understanding": "output/成都/CD01-成都睿东中心/成都睿东中心-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD01-成都睿东中心/成都睿东中心-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-睿东中心-04",
+      "source_unit": "input/成都/CD01-成都睿东中心/成都睿东中心-04",
+      "understanding": "output/成都/CD01-成都睿东中心/成都睿东中心-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD01-成都睿东中心/成都睿东中心-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-佳辰国际中心-01",
+      "source_unit": "input/成都/CD02-成都佳辰国际中心/成都佳辰国际中心-01",
+      "understanding": "output/成都/CD02-成都佳辰国际中心/成都佳辰国际中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD02-成都佳辰国际中心/成都佳辰国际中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-佳辰国际中心-02",
+      "source_unit": "input/成都/CD02-成都佳辰国际中心/成都佳辰国际中心-02",
+      "understanding": "output/成都/CD02-成都佳辰国际中心/成都佳辰国际中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD02-成都佳辰国际中心/成都佳辰国际中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-领地中心-01",
+      "source_unit": "input/成都/CD03-成都领地中心/成都领地中心-01",
+      "understanding": "output/成都/CD03-成都领地中心/成都领地中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD03-成都领地中心/成都领地中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-领地中心-02",
+      "source_unit": "input/成都/CD03-成都领地中心/成都领地中心-02",
+      "understanding": "output/成都/CD03-成都领地中心/成都领地中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD03-成都领地中心/成都领地中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-领地中心-03",
+      "source_unit": "input/成都/CD03-成都领地中心/成都领地中心-03",
+      "understanding": "output/成都/CD03-成都领地中心/成都领地中心-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD03-成都领地中心/成都领地中心-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "成都-领地中心-04",
+      "source_unit": "input/成都/CD03-成都领地中心/成都领地中心-04",
+      "understanding": "output/成都/CD03-成都领地中心/成都领地中心-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/成都/CD03-成都领地中心/成都领地中心-04/process_data/dxf_geometry.json"
+    }
+  ]
+}

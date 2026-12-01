@@ -1,0 +1,17 @@
+{
+  "schema_version": "batch-input-44-1",
+  "units": [
+    {
+      "case_name": "南京-金鹰河西-01",
+      "source_unit": "input/南京/NJ01-南京金鹰河西/南京金鹰河西-01",
+      "understanding": "output/南京/NJ01-南京金鹰河西/南京金鹰河西-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/南京/NJ01-南京金鹰河西/南京金鹰河西-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "南京-金鹰国际中心-01",
+      "source_unit": "input/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01",
+      "understanding": "output/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/南京/NJ02-南京金鹰国际中心/南京金鹰国际中心-01/process_data/dxf_geometry.json"
+    }
+  ]
+}

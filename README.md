@@ -4,7 +4,7 @@
 
 **阅读入口**：人工了解工具读本页；让Agent执行任务读[SKILL.md](SKILL.md)；从零安装、换电脑或排错读[DEPLOYMENT.md](DEPLOYMENT.md)。
 
-**最近更新**：[2026-11-30更新记录](CHANGELOG.md)汇总座具字段调整、城市目录、新版复核图及108个单元的本地处理情况。仓库同步代码和规范；input/output实际素材与结果按`.gitignore`保留在本地，换电脑须另行同步。
+**最近更新**：[2026-12-01更新记录](CHANGELOG.md)将现有input素材、108个单元结果、跨城市总表及复核图片一并纳入Git同步；此前2026-11-30提交仅包含代码和规范。换电脑克隆或拉取已提交数据后，仍须另行准备环境、模型及本机连接配置。
 
 **历史输出已归档（2026-11-27）**：此前全部output及13轮验证已移入[正式处理前输出归档](../历史归档/space-feature-extractor/2026-11-27_正式处理前输出归档/归档说明.md)，原文件内容不变。当时output仅留`.gitkeep`，正式输出现按城市组织；下文历史样例按链接查阅，历史路径文字不作为当前执行位置。归档位于本仓库之外，单独克隆Skill不会包含这些本机样例；新素材处理不依赖它们。
 
@@ -203,7 +203,7 @@ python scripts/export_prototypes.py --shape rectangle --cluster-dir output/北�
 
 ## 6. 维护与验证
 
-仓库：[everglowwwww/Space-Feature-Extractor](https://github.com/everglowwwww/Space-Feature-Extractor)。分析流程不自动暂存、提交或推送。查看差异使用`git status --short`和`git diff`；同步时按实际范围显式选择文件，检查暂存内容后再提交／推送，不默认强制加入全部input/output。
+仓库：[everglowwwww/Space-Feature-Extractor](https://github.com/everglowwwww/Space-Feature-Extractor)。分析流程不自动暂存、提交或推送。input素材与正式output现已纳入版本管理；同步时显式检查并提交代码、素材和结果的实际改动，不仅提交脚本。新增数据先核对文件大小及敏感信息，不强制加入被忽略的缓存、环境、权重或真实配置；仓库外的论文文档、素材库及历史归档仍不在本仓库同步范围内。
 
 ```bash
 python scripts/validate_contract.py --check --check-views

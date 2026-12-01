@@ -1,0 +1,1552 @@
+{
+  "_meta": {
+    "schema_version": "pixels-44-1",
+    "feature_version": "44-2026-11-30",
+    "case_name": "深圳-威新软件科技园-01",
+    "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-01",
+    "packages": {
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0",
+      "opencv-python-headless": "5.1.0.95",
+      "scikit-learn": "1.9.1"
+    },
+    "assets_path_base": "unit_output_directory"
+  },
+  "parameters": {
+    "orientation": "EXIF transpose",
+    "color_profile": "ICC to sRGB; untagged assumed sRGB",
+    "resize": "long edge <=1024, no upscale, RGBA Lanczos, full frame",
+    "valid_pixels": "fully opaque alpha=255; no artificial padding",
+    "max_edge": 1024,
+    "samples_per_photo_max": 4096,
+    "sampling": "without replacement; equal min(4096, smallest valid image)",
+    "seed": 42,
+    "color_space": "sRGB8 Euclidean",
+    "clusters_max": 8,
+    "kmeans": {
+      "n_init": 10,
+      "algorithm": "lloyd",
+      "max_iter": 300,
+      "tol": 0.0001
+    },
+    "representative": "rounded RGB centroid; merge equal HEX, count descending then HEX ascending",
+    "hsv": "OpenCV RGB2HSV uint8; H=0..179, S/V=0..255",
+    "warm": "(H<30 or H>150) and S>30",
+    "cool": "75<H<135 and S>30",
+    "contrast": "population std of V within each image, ddof=0",
+    "aggregation": "equal valid photo means, except pooled equal-sample colors"
+  },
+  "features": {
+    "color_1_hex": "#C0AC94",
+    "color_1_pct": 21.435546875,
+    "color_2_hex": "#B2B5B7",
+    "color_2_pct": 20.5078125,
+    "color_3_hex": "#A79580",
+    "color_3_pct": 15.863037109375,
+    "sem_shell_pct": 49.72684746489059,
+    "sem_floor_pct": 15.84477215774061,
+    "sem_window_door_pct": 8.959755493662218,
+    "sem_seating_pct": 4.191286838178668,
+    "sem_work_surface_pct": 4.323546744941314,
+    "sem_storage_pct": 1.1806015401835956,
+    "sem_plant_deco_pct": 2.8691962837448646,
+    "sem_lighting_pct": 1.0034084770643423,
+    "cv_brightness": 172.01056036547848,
+    "cv_contrast": 46.89172928379213,
+    "cv_saturation": 56.93299387334116,
+    "cv_warmth_index": 21.8697427677969
+  },
+  "field_provenance": {
+    "color_1_hex": {
+      "method": "pooled_equal_sample_cluster",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "samples_per_photo": 4096,
+      "sample_count": 16384,
+      "clusters": [
+        {
+          "hex": "#C0AC94",
+          "samples": 3512,
+          "pct": 21.435546875
+        },
+        {
+          "hex": "#B2B5B7",
+          "samples": 3360,
+          "pct": 20.5078125
+        },
+        {
+          "hex": "#A79580",
+          "samples": 2599,
+          "pct": 15.863037109375
+        },
+        {
+          "hex": "#C5D8DC",
+          "samples": 2475,
+          "pct": 15.106201171875
+        },
+        {
+          "hex": "#7E7566",
+          "samples": 1642,
+          "pct": 10.02197265625
+        },
+        {
+          "hex": "#71B0B4",
+          "samples": 1070,
+          "pct": 6.53076171875
+        },
+        {
+          "hex": "#4B4B48",
+          "samples": 931,
+          "pct": 5.682373046875
+        },
+        {
+          "hex": "#141012",
+          "samples": 795,
+          "pct": 4.852294921875
+        }
+      ],
+      "denominator": "all pooled samples, including clusters outside top three"
+    },
+    "color_1_pct": {
+      "method": "pooled_equal_sample_cluster",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "samples_per_photo": 4096,
+      "sample_count": 16384,
+      "clusters": [
+        {
+          "hex": "#C0AC94",
+          "samples": 3512,
+          "pct": 21.435546875
+        },
+        {
+          "hex": "#B2B5B7",
+          "samples": 3360,
+          "pct": 20.5078125
+        },
+        {
+          "hex": "#A79580",
+          "samples": 2599,
+          "pct": 15.863037109375
+        },
+        {
+          "hex": "#C5D8DC",
+          "samples": 2475,
+          "pct": 15.106201171875
+        },
+        {
+          "hex": "#7E7566",
+          "samples": 1642,
+          "pct": 10.02197265625
+        },
+        {
+          "hex": "#71B0B4",
+          "samples": 1070,
+          "pct": 6.53076171875
+        },
+        {
+          "hex": "#4B4B48",
+          "samples": 931,
+          "pct": 5.682373046875
+        },
+        {
+          "hex": "#141012",
+          "samples": 795,
+          "pct": 4.852294921875
+        }
+      ],
+      "denominator": "all pooled samples, including clusters outside top three"
+    },
+    "color_2_hex": {
+      "method": "pooled_equal_sample_cluster",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "samples_per_photo": 4096,
+      "sample_count": 16384,
+      "clusters": [
+        {
+          "hex": "#C0AC94",
+          "samples": 3512,
+          "pct": 21.435546875
+        },
+        {
+          "hex": "#B2B5B7",
+          "samples": 3360,
+          "pct": 20.5078125
+        },
+        {
+          "hex": "#A79580",
+          "samples": 2599,
+          "pct": 15.863037109375
+        },
+        {
+          "hex": "#C5D8DC",
+          "samples": 2475,
+          "pct": 15.106201171875
+        },
+        {
+          "hex": "#7E7566",
+          "samples": 1642,
+          "pct": 10.02197265625
+        },
+        {
+          "hex": "#71B0B4",
+          "samples": 1070,
+          "pct": 6.53076171875
+        },
+        {
+          "hex": "#4B4B48",
+          "samples": 931,
+          "pct": 5.682373046875
+        },
+        {
+          "hex": "#141012",
+          "samples": 795,
+          "pct": 4.852294921875
+        }
+      ],
+      "denominator": "all pooled samples, including clusters outside top three"
+    },
+    "color_2_pct": {
+      "method": "pooled_equal_sample_cluster",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "samples_per_photo": 4096,
+      "sample_count": 16384,
+      "clusters": [
+        {
+          "hex": "#C0AC94",
+          "samples": 3512,
+          "pct": 21.435546875
+        },
+        {
+          "hex": "#B2B5B7",
+          "samples": 3360,
+          "pct": 20.5078125
+        },
+        {
+          "hex": "#A79580",
+          "samples": 2599,
+          "pct": 15.863037109375
+        },
+        {
+          "hex": "#C5D8DC",
+          "samples": 2475,
+          "pct": 15.106201171875
+        },
+        {
+          "hex": "#7E7566",
+          "samples": 1642,
+          "pct": 10.02197265625
+        },
+        {
+          "hex": "#71B0B4",
+          "samples": 1070,
+          "pct": 6.53076171875
+        },
+        {
+          "hex": "#4B4B48",
+          "samples": 931,
+          "pct": 5.682373046875
+        },
+        {
+          "hex": "#141012",
+          "samples": 795,
+          "pct": 4.852294921875
+        }
+      ],
+      "denominator": "all pooled samples, including clusters outside top three"
+    },
+    "color_3_hex": {
+      "method": "pooled_equal_sample_cluster",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "samples_per_photo": 4096,
+      "sample_count": 16384,
+      "clusters": [
+        {
+          "hex": "#C0AC94",
+          "samples": 3512,
+          "pct": 21.435546875
+        },
+        {
+          "hex": "#B2B5B7",
+          "samples": 3360,
+          "pct": 20.5078125
+        },
+        {
+          "hex": "#A79580",
+          "samples": 2599,
+          "pct": 15.863037109375
+        },
+        {
+          "hex": "#C5D8DC",
+          "samples": 2475,
+          "pct": 15.106201171875
+        },
+        {
+          "hex": "#7E7566",
+          "samples": 1642,
+          "pct": 10.02197265625
+        },
+        {
+          "hex": "#71B0B4",
+          "samples": 1070,
+          "pct": 6.53076171875
+        },
+        {
+          "hex": "#4B4B48",
+          "samples": 931,
+          "pct": 5.682373046875
+        },
+        {
+          "hex": "#141012",
+          "samples": 795,
+          "pct": 4.852294921875
+        }
+      ],
+      "denominator": "all pooled samples, including clusters outside top three"
+    },
+    "color_3_pct": {
+      "method": "pooled_equal_sample_cluster",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ],
+      "samples_per_photo": 4096,
+      "sample_count": 16384,
+      "clusters": [
+        {
+          "hex": "#C0AC94",
+          "samples": 3512,
+          "pct": 21.435546875
+        },
+        {
+          "hex": "#B2B5B7",
+          "samples": 3360,
+          "pct": 20.5078125
+        },
+        {
+          "hex": "#A79580",
+          "samples": 2599,
+          "pct": 15.863037109375
+        },
+        {
+          "hex": "#C5D8DC",
+          "samples": 2475,
+          "pct": 15.106201171875
+        },
+        {
+          "hex": "#7E7566",
+          "samples": 1642,
+          "pct": 10.02197265625
+        },
+        {
+          "hex": "#71B0B4",
+          "samples": 1070,
+          "pct": 6.53076171875
+        },
+        {
+          "hex": "#4B4B48",
+          "samples": 931,
+          "pct": 5.682373046875
+        },
+        {
+          "hex": "#141012",
+          "samples": 795,
+          "pct": 4.852294921875
+        }
+      ],
+      "denominator": "all pooled samples, including clusters outside top three"
+    },
+    "cv_brightness": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "cv_contrast": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "cv_saturation": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "cv_warmth_index": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_shell_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_floor_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_window_door_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_seating_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_work_surface_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_storage_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_plant_deco_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    },
+    "sem_lighting_pct": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 4,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png",
+        "photo_03.png",
+        "photo_04.png"
+      ]
+    }
+  },
+  "field_status": {
+    "color_1_hex": "computed",
+    "color_1_pct": "computed",
+    "color_2_hex": "computed",
+    "color_2_pct": "computed",
+    "color_3_hex": "computed",
+    "color_3_pct": "computed",
+    "sem_shell_pct": "computed",
+    "sem_floor_pct": "computed",
+    "sem_window_door_pct": "computed",
+    "sem_seating_pct": "computed",
+    "sem_work_surface_pct": "computed",
+    "sem_storage_pct": "computed",
+    "sem_plant_deco_pct": "computed",
+    "sem_lighting_pct": "computed",
+    "cv_brightness": "computed",
+    "cv_contrast": "computed",
+    "cv_saturation": "computed",
+    "cv_warmth_index": "computed"
+  },
+  "photos": [
+    {
+      "image": "photo_01.png",
+      "included": true,
+      "status": "processed",
+      "reason": null,
+      "metrics": {
+        "cv_brightness": 171.09197932417675,
+        "cv_contrast": 45.951035180194374,
+        "cv_saturation": 57.345356602822584,
+        "cv_warmth_index": 41.162240633400536
+      },
+      "semantics": {
+        "sem_shell_pct": 52.215773059475815,
+        "sem_floor_pct": 21.131027385752688,
+        "sem_window_door_pct": 4.371561029905914,
+        "sem_seating_pct": 3.8297263524865595,
+        "sem_work_surface_pct": 4.428264658938172,
+        "sem_storage_pct": 3.405236685147849,
+        "sem_plant_deco_pct": 4.74184097782258,
+        "sem_lighting_pct": 0.2010878696236559
+      },
+      "assets": {
+        "analysis_rgb": "processed_images/photo_01_analysis.png",
+        "overlay": "processed_images/photo_01_overlay.png"
+      },
+      "sha256": "86720daa7f079dda5e7e022bae5339319135eb3764a21307f423deb76853f690",
+      "preprocessing": {
+        "original_size": [
+          1435,
+          1042
+        ],
+        "oriented_size": [
+          1435,
+          1042
+        ],
+        "analysis_size": [
+          1024,
+          744
+        ],
+        "valid_pixel_count": 761856,
+        "excluded_pixel_count": 0,
+        "icc_profile": "untagged_assumed_sRGB"
+      },
+      "legend": {
+        "layout_version": "photo-overlay-2-inset",
+        "source": "per_photo_valid_pixels",
+        "denominator": "fully opaque alpha=255; no artificial padding",
+        "valid_pixel_count": 761856,
+        "excluded_pixel_count": 0,
+        "entries": [
+          {
+            "group_id": 1,
+            "field": "sem_shell_pct",
+            "label": "围护结构可见像素占比",
+            "rgb": [
+              210,
+              110,
+              80
+            ],
+            "pixel_count": 397809,
+            "pct": 52.215773059475815,
+            "display_text": "围护结构 52.22%"
+          },
+          {
+            "group_id": 2,
+            "field": "sem_floor_pct",
+            "label": "地面可见像素占比",
+            "rgb": [
+              220,
+              192,
+              90
+            ],
+            "pixel_count": 160988,
+            "pct": 21.131027385752688,
+            "display_text": "地面 21.13%"
+          },
+          {
+            "group_id": 7,
+            "field": "sem_plant_deco_pct",
+            "label": "植物与装饰可见像素占比",
+            "rgb": [
+              75,
+              165,
+              85
+            ],
+            "pixel_count": 36126,
+            "pct": 4.74184097782258,
+            "display_text": "植物与装饰 4.74%"
+          },
+          {
+            "group_id": 5,
+            "field": "sem_work_surface_pct",
+            "label": "桌台类可见像素占比",
+            "rgb": [
+              70,
+              175,
+              165
+            ],
+            "pixel_count": 33737,
+            "pct": 4.428264658938172,
+            "display_text": "桌台类 4.43%"
+          },
+          {
+            "group_id": 3,
+            "field": "sem_window_door_pct",
+            "label": "门窗可见像素占比",
+            "rgb": [
+              70,
+              165,
+              220
+            ],
+            "pixel_count": 33305,
+            "pct": 4.371561029905914,
+            "display_text": "门窗 4.37%"
+          },
+          {
+            "group_id": 4,
+            "field": "sem_seating_pct",
+            "label": "座椅可见像素占比",
+            "rgb": [
+              140,
+              95,
+              190
+            ],
+            "pixel_count": 29177,
+            "pct": 3.8297263524865595,
+            "display_text": "座椅 3.83%"
+          },
+          {
+            "group_id": 6,
+            "field": "sem_storage_pct",
+            "label": "储物可见像素占比",
+            "rgb": [
+              180,
+              145,
+              90
+            ],
+            "pixel_count": 25943,
+            "pct": 3.405236685147849,
+            "display_text": "储物 3.41%"
+          },
+          {
+            "group_id": 8,
+            "field": "sem_lighting_pct",
+            "label": "灯具可见像素占比",
+            "rgb": [
+              235,
+              210,
+              60
+            ],
+            "pixel_count": 1532,
+            "pct": 0.2010878696236559,
+            "display_text": "灯具 0.20%"
+          },
+          {
+            "group_id": 0,
+            "field": "unmapped",
+            "label": "未映射/其他",
+            "rgb": [
+              110,
+              110,
+              110
+            ],
+            "pixel_count": 43239,
+            "pct": 5.675481980846774,
+            "display_text": "未映射/其他 5.68%"
+          }
+        ],
+        "header_lines": [
+          "本张照片语义分割",
+          "分母：本图有效像素 761856",
+          "alpha=255；排除 0 像素"
+        ]
+      }
+    },
+    {
+      "image": "photo_02.png",
+      "included": true,
+      "status": "processed",
+      "reason": null,
+      "metrics": {
+        "cv_brightness": 167.9977829040446,
+        "cv_contrast": 48.18774773999794,
+        "cv_saturation": 69.66651625957057,
+        "cv_warmth_index": 28.146325732356857
+      },
+      "semantics": {
+        "sem_shell_pct": 54.37255534287616,
+        "sem_floor_pct": 21.646788656790946,
+        "sem_window_door_pct": 2.7948412533288947,
+        "sem_seating_pct": 6.56078353861518,
+        "sem_work_surface_pct": 3.177534121171771,
+        "sem_storage_pct": 0.0,
+        "sem_plant_deco_pct": 0.36500811418109186,
+        "sem_lighting_pct": 0.8293629327563249
+      },
+      "assets": {
+        "analysis_rgb": "processed_images/photo_02_analysis.png",
+        "overlay": "processed_images/photo_02_overlay.png"
+      },
+      "sha256": "d8387e659a2ee7d10df46aaaa6dc6dff52fec2bed59e8dcb9917f5cd3e3d7cdc",
+      "preprocessing": {
+        "original_size": [
+          1435,
+          1053
+        ],
+        "oriented_size": [
+          1435,
+          1053
+        ],
+        "analysis_size": [
+          1024,
+          751
+        ],
+        "valid_pixel_count": 769024,
+        "excluded_pixel_count": 0,
+        "icc_profile": "untagged_assumed_sRGB"
+      },
+      "legend": {
+        "layout_version": "photo-overlay-2-inset",
+        "source": "per_photo_valid_pixels",
+        "denominator": "fully opaque alpha=255; no artificial padding",
+        "valid_pixel_count": 769024,
+        "excluded_pixel_count": 0,
+        "entries": [
+          {
+            "group_id": 1,
+            "field": "sem_shell_pct",
+            "label": "围护结构可见像素占比",
+            "rgb": [
+              210,
+              110,
+              80
+            ],
+            "pixel_count": 418138,
+            "pct": 54.37255534287616,
+            "display_text": "围护结构 54.37%"
+          },
+          {
+            "group_id": 2,
+            "field": "sem_floor_pct",
+            "label": "地面可见像素占比",
+            "rgb": [
+              220,
+              192,
+              90
+            ],
+            "pixel_count": 166469,
+            "pct": 21.646788656790946,
+            "display_text": "地面 21.65%"
+          },
+          {
+            "group_id": 4,
+            "field": "sem_seating_pct",
+            "label": "座椅可见像素占比",
+            "rgb": [
+              140,
+              95,
+              190
+            ],
+            "pixel_count": 50454,
+            "pct": 6.56078353861518,
+            "display_text": "座椅 6.56%"
+          },
+          {
+            "group_id": 5,
+            "field": "sem_work_surface_pct",
+            "label": "桌台类可见像素占比",
+            "rgb": [
+              70,
+              175,
+              165
+            ],
+            "pixel_count": 24436,
+            "pct": 3.177534121171771,
+            "display_text": "桌台类 3.18%"
+          },
+          {
+            "group_id": 3,
+            "field": "sem_window_door_pct",
+            "label": "门窗可见像素占比",
+            "rgb": [
+              70,
+              165,
+              220
+            ],
+            "pixel_count": 21493,
+            "pct": 2.7948412533288947,
+            "display_text": "门窗 2.79%"
+          },
+          {
+            "group_id": 8,
+            "field": "sem_lighting_pct",
+            "label": "灯具可见像素占比",
+            "rgb": [
+              235,
+              210,
+              60
+            ],
+            "pixel_count": 6378,
+            "pct": 0.8293629327563249,
+            "display_text": "灯具 0.83%"
+          },
+          {
+            "group_id": 7,
+            "field": "sem_plant_deco_pct",
+            "label": "植物与装饰可见像素占比",
+            "rgb": [
+              75,
+              165,
+              85
+            ],
+            "pixel_count": 2807,
+            "pct": 0.36500811418109186,
+            "display_text": "植物与装饰 0.37%"
+          },
+          {
+            "group_id": 0,
+            "field": "unmapped",
+            "label": "未映射/其他",
+            "rgb": [
+              110,
+              110,
+              110
+            ],
+            "pixel_count": 78849,
+            "pct": 10.253126040279627,
+            "display_text": "未映射/其他 10.25%"
+          }
+        ],
+        "header_lines": [
+          "本张照片语义分割",
+          "分母：本图有效像素 769024",
+          "alpha=255；排除 0 像素"
+        ]
+      }
+    },
+    {
+      "image": "photo_03.png",
+      "included": true,
+      "status": "processed",
+      "reason": null,
+      "metrics": {
+        "cv_brightness": 176.81386823195186,
+        "cv_contrast": 44.141018356436895,
+        "cv_saturation": 44.36041031291778,
+        "cv_warmth_index": 7.421352774064172
+      },
+      "semantics": {
+        "sem_shell_pct": 48.80828041443851,
+        "sem_floor_pct": 11.63088548629679,
+        "sem_window_door_pct": 11.949051637700535,
+        "sem_seating_pct": 1.1282691343582887,
+        "sem_work_surface_pct": 2.745080631684492,
+        "sem_storage_pct": 1.0060682653743316,
+        "sem_plant_deco_pct": 3.939150233957219,
+        "sem_lighting_pct": 0.7655832219251337
+      },
+      "assets": {
+        "analysis_rgb": "processed_images/photo_03_analysis.png",
+        "overlay": "processed_images/photo_03_overlay.png"
+      },
+      "sha256": "f370b1be5baccd24d2b006c7604b4b7e1c34a27cc651d879b12f771045f6efad",
+      "preprocessing": {
+        "original_size": [
+          1434,
+          1047
+        ],
+        "oriented_size": [
+          1434,
+          1047
+        ],
+        "analysis_size": [
+          1024,
+          748
+        ],
+        "valid_pixel_count": 765952,
+        "excluded_pixel_count": 0,
+        "icc_profile": "untagged_assumed_sRGB"
+      },
+      "legend": {
+        "layout_version": "photo-overlay-2-inset",
+        "source": "per_photo_valid_pixels",
+        "denominator": "fully opaque alpha=255; no artificial padding",
+        "valid_pixel_count": 765952,
+        "excluded_pixel_count": 0,
+        "entries": [
+          {
+            "group_id": 1,
+            "field": "sem_shell_pct",
+            "label": "围护结构可见像素占比",
+            "rgb": [
+              210,
+              110,
+              80
+            ],
+            "pixel_count": 373848,
+            "pct": 48.80828041443851,
+            "display_text": "围护结构 48.81%"
+          },
+          {
+            "group_id": 3,
+            "field": "sem_window_door_pct",
+            "label": "门窗可见像素占比",
+            "rgb": [
+              70,
+              165,
+              220
+            ],
+            "pixel_count": 91524,
+            "pct": 11.949051637700535,
+            "display_text": "门窗 11.95%"
+          },
+          {
+            "group_id": 2,
+            "field": "sem_floor_pct",
+            "label": "地面可见像素占比",
+            "rgb": [
+              220,
+              192,
+              90
+            ],
+            "pixel_count": 89087,
+            "pct": 11.63088548629679,
+            "display_text": "地面 11.63%"
+          },
+          {
+            "group_id": 7,
+            "field": "sem_plant_deco_pct",
+            "label": "植物与装饰可见像素占比",
+            "rgb": [
+              75,
+              165,
+              85
+            ],
+            "pixel_count": 30172,
+            "pct": 3.939150233957219,
+            "display_text": "植物与装饰 3.94%"
+          },
+          {
+            "group_id": 5,
+            "field": "sem_work_surface_pct",
+            "label": "桌台类可见像素占比",
+            "rgb": [
+              70,
+              175,
+              165
+            ],
+            "pixel_count": 21026,
+            "pct": 2.745080631684492,
+            "display_text": "桌台类 2.75%"
+          },
+          {
+            "group_id": 4,
+            "field": "sem_seating_pct",
+            "label": "座椅可见像素占比",
+            "rgb": [
+              140,
+              95,
+              190
+            ],
+            "pixel_count": 8642,
+            "pct": 1.1282691343582887,
+            "display_text": "座椅 1.13%"
+          },
+          {
+            "group_id": 6,
+            "field": "sem_storage_pct",
+            "label": "储物可见像素占比",
+            "rgb": [
+              180,
+              145,
+              90
+            ],
+            "pixel_count": 7706,
+            "pct": 1.0060682653743316,
+            "display_text": "储物 1.01%"
+          },
+          {
+            "group_id": 8,
+            "field": "sem_lighting_pct",
+            "label": "灯具可见像素占比",
+            "rgb": [
+              235,
+              210,
+              60
+            ],
+            "pixel_count": 5864,
+            "pct": 0.7655832219251337,
+            "display_text": "灯具 0.77%"
+          },
+          {
+            "group_id": 0,
+            "field": "unmapped",
+            "label": "未映射/其他",
+            "rgb": [
+              110,
+              110,
+              110
+            ],
+            "pixel_count": 138083,
+            "pct": 18.027630974264707,
+            "display_text": "未映射/其他 18.03%"
+          }
+        ],
+        "header_lines": [
+          "本张照片语义分割",
+          "分母：本图有效像素 765952",
+          "alpha=255；排除 0 像素"
+        ]
+      }
+    },
+    {
+      "image": "photo_04.png",
+      "included": true,
+      "status": "processed",
+      "reason": null,
+      "metrics": {
+        "cv_brightness": 172.1386110017407,
+        "cv_contrast": 49.287115858539316,
+        "cv_saturation": 56.35969231805371,
+        "cv_warmth_index": 10.749051931366044
+      },
+      "semantics": {
+        "sem_shell_pct": 43.51078104277188,
+        "sem_floor_pct": 8.970387102122016,
+        "sem_window_door_pct": 16.723568053713528,
+        "sem_seating_pct": 5.246368327254642,
+        "sem_work_surface_pct": 6.943307567970821,
+        "sem_storage_pct": 0.3111012102122016,
+        "sem_plant_deco_pct": 2.4307858090185674,
+        "sem_lighting_pct": 2.217599883952255
+      },
+      "assets": {
+        "analysis_rgb": "processed_images/photo_04_analysis.png",
+        "overlay": "processed_images/photo_04_overlay.png"
+      },
+      "sha256": "ecff7144254365939ed2becdaf148713a38e4ebb803f3163586415e2cd679dbe",
+      "preprocessing": {
+        "original_size": [
+          1428,
+          1051
+        ],
+        "oriented_size": [
+          1428,
+          1051
+        ],
+        "analysis_size": [
+          1024,
+          754
+        ],
+        "valid_pixel_count": 772096,
+        "excluded_pixel_count": 0,
+        "icc_profile": "untagged_assumed_sRGB"
+      },
+      "legend": {
+        "layout_version": "photo-overlay-2-inset",
+        "source": "per_photo_valid_pixels",
+        "denominator": "fully opaque alpha=255; no artificial padding",
+        "valid_pixel_count": 772096,
+        "excluded_pixel_count": 0,
+        "entries": [
+          {
+            "group_id": 1,
+            "field": "sem_shell_pct",
+            "label": "围护结构可见像素占比",
+            "rgb": [
+              210,
+              110,
+              80
+            ],
+            "pixel_count": 335945,
+            "pct": 43.51078104277188,
+            "display_text": "围护结构 43.51%"
+          },
+          {
+            "group_id": 3,
+            "field": "sem_window_door_pct",
+            "label": "门窗可见像素占比",
+            "rgb": [
+              70,
+              165,
+              220
+            ],
+            "pixel_count": 129122,
+            "pct": 16.723568053713528,
+            "display_text": "门窗 16.72%"
+          },
+          {
+            "group_id": 2,
+            "field": "sem_floor_pct",
+            "label": "地面可见像素占比",
+            "rgb": [
+              220,
+              192,
+              90
+            ],
+            "pixel_count": 69260,
+            "pct": 8.970387102122016,
+            "display_text": "地面 8.97%"
+          },
+          {
+            "group_id": 5,
+            "field": "sem_work_surface_pct",
+            "label": "桌台类可见像素占比",
+            "rgb": [
+              70,
+              175,
+              165
+            ],
+            "pixel_count": 53609,
+            "pct": 6.943307567970821,
+            "display_text": "桌台类 6.94%"
+          },
+          {
+            "group_id": 4,
+            "field": "sem_seating_pct",
+            "label": "座椅可见像素占比",
+            "rgb": [
+              140,
+              95,
+              190
+            ],
+            "pixel_count": 40507,
+            "pct": 5.246368327254642,
+            "display_text": "座椅 5.25%"
+          },
+          {
+            "group_id": 7,
+            "field": "sem_plant_deco_pct",
+            "label": "植物与装饰可见像素占比",
+            "rgb": [
+              75,
+              165,
+              85
+            ],
+            "pixel_count": 18768,
+            "pct": 2.4307858090185674,
+            "display_text": "植物与装饰 2.43%"
+          },
+          {
+            "group_id": 8,
+            "field": "sem_lighting_pct",
+            "label": "灯具可见像素占比",
+            "rgb": [
+              235,
+              210,
+              60
+            ],
+            "pixel_count": 17122,
+            "pct": 2.217599883952255,
+            "display_text": "灯具 2.22%"
+          },
+          {
+            "group_id": 6,
+            "field": "sem_storage_pct",
+            "label": "储物可见像素占比",
+            "rgb": [
+              180,
+              145,
+              90
+            ],
+            "pixel_count": 2402,
+            "pct": 0.3111012102122016,
+            "display_text": "储物 0.31%"
+          },
+          {
+            "group_id": 0,
+            "field": "unmapped",
+            "label": "未映射/其他",
+            "rgb": [
+              110,
+              110,
+              110
+            ],
+            "pixel_count": 105361,
+            "pct": 13.646101002984084,
+            "display_text": "未映射/其他 13.65%"
+          }
+        ],
+        "header_lines": [
+          "本张照片语义分割",
+          "分母：本图有效像素 772096",
+          "alpha=255；排除 0 像素"
+        ]
+      }
+    }
+  ],
+  "model": {
+    "model_directory_name": "mask2former-swin-tiny-ade-semantic",
+    "device": "cpu",
+    "torch_threads": 4,
+    "loading_info": {
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "mismatched_keys": [],
+      "error_msgs": []
+    },
+    "files_sha256": {
+      "config.json": "7929dfd52f551f8dc0d6302dc9329abc7741277c8e853c5abcd479776745e65e",
+      "preprocessor_config.json": "2cc071ffa594ec111c765acfcf18e279ef61f0ac09f493fb331704d4b6220e3c",
+      "pytorch_model.bin": "97bb47771b1f679d0d8b2de75f2d48ce8ad53a60ab56d489c792d48ccb044500"
+    },
+    "id2label": {
+      "0": "wall",
+      "1": "building",
+      "2": "sky",
+      "3": "floor",
+      "4": "tree",
+      "5": "ceiling",
+      "6": "road",
+      "7": "bed ",
+      "8": "windowpane",
+      "9": "grass",
+      "10": "cabinet",
+      "11": "sidewalk",
+      "12": "person",
+      "13": "earth",
+      "14": "door",
+      "15": "table",
+      "16": "mountain",
+      "17": "plant",
+      "18": "curtain",
+      "19": "chair",
+      "20": "car",
+      "21": "water",
+      "22": "painting",
+      "23": "sofa",
+      "24": "shelf",
+      "25": "house",
+      "26": "sea",
+      "27": "mirror",
+      "28": "rug",
+      "29": "field",
+      "30": "armchair",
+      "31": "seat",
+      "32": "fence",
+      "33": "desk",
+      "34": "rock",
+      "35": "wardrobe",
+      "36": "lamp",
+      "37": "bathtub",
+      "38": "railing",
+      "39": "cushion",
+      "40": "base",
+      "41": "box",
+      "42": "column",
+      "43": "signboard",
+      "44": "chest of drawers",
+      "45": "counter",
+      "46": "sand",
+      "47": "sink",
+      "48": "skyscraper",
+      "49": "fireplace",
+      "50": "refrigerator",
+      "51": "grandstand",
+      "52": "path",
+      "53": "stairs",
+      "54": "runway",
+      "55": "case",
+      "56": "pool table",
+      "57": "pillow",
+      "58": "screen door",
+      "59": "stairway",
+      "60": "river",
+      "61": "bridge",
+      "62": "bookcase",
+      "63": "blind",
+      "64": "coffee table",
+      "65": "toilet",
+      "66": "flower",
+      "67": "book",
+      "68": "hill",
+      "69": "bench",
+      "70": "countertop",
+      "71": "stove",
+      "72": "palm",
+      "73": "kitchen island",
+      "74": "computer",
+      "75": "swivel chair",
+      "76": "boat",
+      "77": "bar",
+      "78": "arcade machine",
+      "79": "hovel",
+      "80": "bus",
+      "81": "towel",
+      "82": "light",
+      "83": "truck",
+      "84": "tower",
+      "85": "chandelier",
+      "86": "awning",
+      "87": "streetlight",
+      "88": "booth",
+      "89": "television receiver",
+      "90": "airplane",
+      "91": "dirt track",
+      "92": "apparel",
+      "93": "pole",
+      "94": "land",
+      "95": "bannister",
+      "96": "escalator",
+      "97": "ottoman",
+      "98": "bottle",
+      "99": "buffet",
+      "100": "poster",
+      "101": "stage",
+      "102": "van",
+      "103": "ship",
+      "104": "fountain",
+      "105": "conveyer belt",
+      "106": "canopy",
+      "107": "washer",
+      "108": "plaything",
+      "109": "swimming pool",
+      "110": "stool",
+      "111": "barrel",
+      "112": "basket",
+      "113": "waterfall",
+      "114": "tent",
+      "115": "bag",
+      "116": "minibike",
+      "117": "cradle",
+      "118": "oven",
+      "119": "ball",
+      "120": "food",
+      "121": "step",
+      "122": "tank",
+      "123": "trade name",
+      "124": "microwave",
+      "125": "pot",
+      "126": "animal",
+      "127": "bicycle",
+      "128": "lake",
+      "129": "dishwasher",
+      "130": "screen",
+      "131": "blanket",
+      "132": "sculpture",
+      "133": "hood",
+      "134": "sconce",
+      "135": "vase",
+      "136": "traffic light",
+      "137": "tray",
+      "138": "ashcan",
+      "139": "fan",
+      "140": "pier",
+      "141": "crt screen",
+      "142": "plate",
+      "143": "monitor",
+      "144": "bulletin board",
+      "145": "shower",
+      "146": "radiator",
+      "147": "glass",
+      "148": "clock",
+      "149": "flag"
+    },
+    "group_ids": {
+      "sem_shell_pct": [
+        0,
+        5,
+        42
+      ],
+      "sem_floor_pct": [
+        3,
+        28
+      ],
+      "sem_window_door_pct": [
+        8,
+        14,
+        58
+      ],
+      "sem_seating_pct": [
+        19,
+        30,
+        75,
+        23,
+        31,
+        69,
+        110,
+        97
+      ],
+      "sem_work_surface_pct": [
+        15,
+        33,
+        64,
+        45,
+        70,
+        77,
+        73
+      ],
+      "sem_storage_pct": [
+        10,
+        35,
+        44,
+        62,
+        24,
+        99
+      ],
+      "sem_plant_deco_pct": [
+        17,
+        4,
+        72,
+        66,
+        135,
+        22,
+        100,
+        132
+      ],
+      "sem_lighting_pct": [
+        36,
+        82,
+        85,
+        134
+      ]
+    },
+    "processor": {
+      "_processor_class": null,
+      "image_processor_type": "Mask2FormerImageProcessor",
+      "do_resize": true,
+      "size": {
+        "height": 384,
+        "width": 384
+      },
+      "resample": 2,
+      "size_divisor": 32,
+      "do_rescale": true,
+      "rescale_factor": 0.00392156862745098,
+      "do_normalize": true,
+      "image_mean": [
+        0.48500001430511475,
+        0.4560000002384186,
+        0.4059999883174896
+      ],
+      "image_std": [
+        0.2290000021457672,
+        0.2239999920129776,
+        0.22499999403953552
+      ],
+      "ignore_index": 255,
+      "do_reduce_labels": false,
+      "num_labels": 150,
+      "pad_size": null
+    }
+  },
+  "group_legend": {
+    "0": {
+      "field": "unmapped",
+      "rgb": [
+        110,
+        110,
+        110
+      ]
+    },
+    "1": {
+      "field": "sem_shell_pct",
+      "rgb": [
+        210,
+        110,
+        80
+      ]
+    },
+    "2": {
+      "field": "sem_floor_pct",
+      "rgb": [
+        220,
+        192,
+        90
+      ]
+    },
+    "3": {
+      "field": "sem_window_door_pct",
+      "rgb": [
+        70,
+        165,
+        220
+      ]
+    },
+    "4": {
+      "field": "sem_seating_pct",
+      "rgb": [
+        140,
+        95,
+        190
+      ]
+    },
+    "5": {
+      "field": "sem_work_surface_pct",
+      "rgb": [
+        70,
+        175,
+        165
+      ]
+    },
+    "6": {
+      "field": "sem_storage_pct",
+      "rgb": [
+        180,
+        145,
+        90
+      ]
+    },
+    "7": {
+      "field": "sem_plant_deco_pct",
+      "rgb": [
+        75,
+        165,
+        85
+      ]
+    },
+    "8": {
+      "field": "sem_lighting_pct",
+      "rgb": [
+        235,
+        210,
+        60
+      ]
+    }
+  },
+  "invalid_pixel_id": 255,
+  "review_required": [],
+  "execution_ok": true
+}

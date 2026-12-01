@@ -1,0 +1,1122 @@
+{
+  "field_status": {
+    "case_name": "confirmed_identifier",
+    "length_m": "needs_review",
+    "width_m": "needs_review",
+    "net_area_m2": "needs_review",
+    "perimeter_m": "needs_review",
+    "length_width_ratio": "needs_review",
+    "cv_compactness": "needs_review",
+    "cv_rectangularity": "needs_review",
+    "cv_convexity": "needs_review",
+    "space_type": "usable",
+    "enclosure_ratio": "needs_review",
+    "chair_count": "computed",
+    "furniture_density": "needs_review",
+    "sofa_count": "computed",
+    "ceiling_height_m": "aggregated",
+    "volume_m3": "needs_review",
+    "height_width_ratio": "needs_review",
+    "floor_material": "aggregated",
+    "wall_material": "aggregated",
+    "ceiling_material": "aggregated",
+    "color_scheme": "aggregated",
+    "color_1_hex": "computed",
+    "color_1_pct": "computed",
+    "color_2_hex": "computed",
+    "color_2_pct": "computed",
+    "color_3_hex": "computed",
+    "color_3_pct": "computed",
+    "lighting_type": "aggregated",
+    "num_visible_lights": "needs_review",
+    "estimated_illuminance_lux": "subjective_estimate",
+    "openness_score": "aggregated",
+    "privacy_score": "aggregated",
+    "sem_shell_pct": "computed",
+    "sem_floor_pct": "computed",
+    "sem_window_door_pct": "computed",
+    "sem_seating_pct": "computed",
+    "sem_work_surface_pct": "computed",
+    "sem_storage_pct": "computed",
+    "sem_plant_deco_pct": "computed",
+    "sem_lighting_pct": "computed",
+    "cv_brightness": "computed",
+    "cv_contrast": "computed",
+    "cv_saturation": "computed",
+    "cv_warmth_index": "computed"
+  },
+  "field_provenance": {
+    "case_name": {
+      "source_unit": "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01",
+      "record": "process_data/llm_understanding.json"
+    },
+    "length_m": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "width_m": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "net_area_m2": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "perimeter_m": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "length_width_ratio": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "cv_compactness": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "cv_rectangularity": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "cv_convexity": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "space_type": {
+      "method": "plan_or_confirmed_purpose",
+      "image": "plan.png",
+      "purpose_source": "plan",
+      "observation": {
+        "value": "共享工位",
+        "status": "usable",
+        "evidence": "狭长单元两组长桌阵列，端部2长沙发、小方/圆凳；右侧有突出间，需检查内墙与主候选范围。",
+        "limitations": "依据完整平面的主要组织推断；混合配置的次要用途未单列，非运营用途认证。"
+      },
+      "record": "process_data/llm_understanding.json"
+    },
+    "enclosure_ratio": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "chair_count": {
+      "module": "dxf_geometry",
+      "details": {
+        "count_unit": "complete_furniture_object",
+        "people_capacity_calculated": false,
+        "classification_policy": "chair_or_non_chair_seating_as_sofa",
+        "coverage_confirmed": true,
+        "categories": {
+          "chair": {
+            "confirmed_partial": 54,
+            "complete": true
+          },
+          "sofa": {
+            "confirmed_partial": 2,
+            "complete": true
+          }
+        },
+        "unclassified_objects": [],
+        "category": "chair"
+      },
+      "record": "process_data/dxf_geometry.json",
+      "png_review": {
+        "chair_count": 54,
+        "sofa_count": 2,
+        "confirmed_partial": {
+          "chair_count": 54,
+          "sofa_count": 2
+        },
+        "unresolved_objects": [],
+        "evidence": "完整PNG与DXF逐对象联合复核，按整件椅子/非椅子座具分类；这不是独立栅格检测结果。狭长单元两组长桌阵列，端部2长沙发、小方/圆凳；右侧有突出间，需检查内墙与主候选范围。"
+      }
+    },
+    "furniture_density": {
+      "module": "dxf_geometry",
+      "details": null,
+      "record": "process_data/dxf_geometry.json"
+    },
+    "sofa_count": {
+      "module": "dxf_geometry",
+      "details": {
+        "count_unit": "complete_furniture_object",
+        "people_capacity_calculated": false,
+        "classification_policy": "chair_or_non_chair_seating_as_sofa",
+        "coverage_confirmed": true,
+        "categories": {
+          "chair": {
+            "confirmed_partial": 54,
+            "complete": true
+          },
+          "sofa": {
+            "confirmed_partial": 2,
+            "complete": true
+          }
+        },
+        "unclassified_objects": [],
+        "category": "sofa"
+      },
+      "record": "process_data/dxf_geometry.json",
+      "png_review": {
+        "chair_count": 54,
+        "sofa_count": 2,
+        "confirmed_partial": {
+          "chair_count": 54,
+          "sofa_count": 2
+        },
+        "unresolved_objects": [],
+        "evidence": "完整PNG与DXF逐对象联合复核，按整件椅子/非椅子座具分类；这不是独立栅格检测结果。狭长单元两组长桌阵列，端部2长沙发、小方/圆凳；右侧有突出间，需检查内墙与主候选范围。"
+      }
+    },
+    "ceiling_height_m": {
+      "module": "photo_summary",
+      "details": {
+        "method": "median_then_conditional_fallback",
+        "valid_photo_count": 2,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png"
+        ],
+        "excluded": [
+          {
+            "image": "photo_03.png",
+            "status": "usable",
+            "reason": "不同高度区域：lower；未与main混合。"
+          },
+          {
+            "image": "photo_04.png",
+            "status": "usable",
+            "reason": "不同高度区域：lower；未与main混合。"
+          }
+        ]
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "volume_m3": {
+      "module": "photo_summary",
+      "details": {
+        "method": "net_area_m2 * ceiling_height_m",
+        "geometry_input": {
+          "net_area_m2": null
+        },
+        "height_source": "photo_estimate",
+        "note": null,
+        "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "height_width_ratio": {
+      "module": "photo_summary",
+      "details": {
+        "method": "ceiling_height_m / width_m",
+        "geometry_input": {
+          "width_m": null
+        },
+        "height_source": "photo_estimate",
+        "note": null,
+        "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "floor_material": {
+      "module": "photo_summary",
+      "details": {
+        "method": "ordered_union_join_plus",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "excluded": []
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "wall_material": {
+      "module": "photo_summary",
+      "details": {
+        "method": "ordered_union_join_plus",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "excluded": []
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "ceiling_material": {
+      "module": "photo_summary",
+      "details": {
+        "method": "ordered_union_join_plus",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "excluded": []
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "color_scheme": {
+      "module": "photo_summary",
+      "details": {
+        "method": "collection_assessment",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "status": "usable",
+        "computed_colors_ref": null
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "color_1_hex": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "pooled_equal_sample_cluster",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "samples_per_photo": 4096,
+        "sample_count": 16384,
+        "clusters": [
+          {
+            "hex": "#7C6B5D",
+            "samples": 4064,
+            "pct": 24.8046875
+          },
+          {
+            "hex": "#CDBB9D",
+            "samples": 3456,
+            "pct": 21.09375
+          },
+          {
+            "hex": "#56453B",
+            "samples": 2708,
+            "pct": 16.5283203125
+          },
+          {
+            "hex": "#121016",
+            "samples": 1951,
+            "pct": 11.907958984375
+          },
+          {
+            "hex": "#8D9292",
+            "samples": 1486,
+            "pct": 9.06982421875
+          },
+          {
+            "hex": "#B48D5A",
+            "samples": 1337,
+            "pct": 8.160400390625
+          },
+          {
+            "hex": "#223F83",
+            "samples": 1141,
+            "pct": 6.964111328125
+          },
+          {
+            "hex": "#F0F2F3",
+            "samples": 241,
+            "pct": 1.470947265625
+          }
+        ],
+        "denominator": "all pooled samples, including clusters outside top three"
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "color_1_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "pooled_equal_sample_cluster",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "samples_per_photo": 4096,
+        "sample_count": 16384,
+        "clusters": [
+          {
+            "hex": "#7C6B5D",
+            "samples": 4064,
+            "pct": 24.8046875
+          },
+          {
+            "hex": "#CDBB9D",
+            "samples": 3456,
+            "pct": 21.09375
+          },
+          {
+            "hex": "#56453B",
+            "samples": 2708,
+            "pct": 16.5283203125
+          },
+          {
+            "hex": "#121016",
+            "samples": 1951,
+            "pct": 11.907958984375
+          },
+          {
+            "hex": "#8D9292",
+            "samples": 1486,
+            "pct": 9.06982421875
+          },
+          {
+            "hex": "#B48D5A",
+            "samples": 1337,
+            "pct": 8.160400390625
+          },
+          {
+            "hex": "#223F83",
+            "samples": 1141,
+            "pct": 6.964111328125
+          },
+          {
+            "hex": "#F0F2F3",
+            "samples": 241,
+            "pct": 1.470947265625
+          }
+        ],
+        "denominator": "all pooled samples, including clusters outside top three"
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "color_2_hex": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "pooled_equal_sample_cluster",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "samples_per_photo": 4096,
+        "sample_count": 16384,
+        "clusters": [
+          {
+            "hex": "#7C6B5D",
+            "samples": 4064,
+            "pct": 24.8046875
+          },
+          {
+            "hex": "#CDBB9D",
+            "samples": 3456,
+            "pct": 21.09375
+          },
+          {
+            "hex": "#56453B",
+            "samples": 2708,
+            "pct": 16.5283203125
+          },
+          {
+            "hex": "#121016",
+            "samples": 1951,
+            "pct": 11.907958984375
+          },
+          {
+            "hex": "#8D9292",
+            "samples": 1486,
+            "pct": 9.06982421875
+          },
+          {
+            "hex": "#B48D5A",
+            "samples": 1337,
+            "pct": 8.160400390625
+          },
+          {
+            "hex": "#223F83",
+            "samples": 1141,
+            "pct": 6.964111328125
+          },
+          {
+            "hex": "#F0F2F3",
+            "samples": 241,
+            "pct": 1.470947265625
+          }
+        ],
+        "denominator": "all pooled samples, including clusters outside top three"
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "color_2_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "pooled_equal_sample_cluster",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "samples_per_photo": 4096,
+        "sample_count": 16384,
+        "clusters": [
+          {
+            "hex": "#7C6B5D",
+            "samples": 4064,
+            "pct": 24.8046875
+          },
+          {
+            "hex": "#CDBB9D",
+            "samples": 3456,
+            "pct": 21.09375
+          },
+          {
+            "hex": "#56453B",
+            "samples": 2708,
+            "pct": 16.5283203125
+          },
+          {
+            "hex": "#121016",
+            "samples": 1951,
+            "pct": 11.907958984375
+          },
+          {
+            "hex": "#8D9292",
+            "samples": 1486,
+            "pct": 9.06982421875
+          },
+          {
+            "hex": "#B48D5A",
+            "samples": 1337,
+            "pct": 8.160400390625
+          },
+          {
+            "hex": "#223F83",
+            "samples": 1141,
+            "pct": 6.964111328125
+          },
+          {
+            "hex": "#F0F2F3",
+            "samples": 241,
+            "pct": 1.470947265625
+          }
+        ],
+        "denominator": "all pooled samples, including clusters outside top three"
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "color_3_hex": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "pooled_equal_sample_cluster",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "samples_per_photo": 4096,
+        "sample_count": 16384,
+        "clusters": [
+          {
+            "hex": "#7C6B5D",
+            "samples": 4064,
+            "pct": 24.8046875
+          },
+          {
+            "hex": "#CDBB9D",
+            "samples": 3456,
+            "pct": 21.09375
+          },
+          {
+            "hex": "#56453B",
+            "samples": 2708,
+            "pct": 16.5283203125
+          },
+          {
+            "hex": "#121016",
+            "samples": 1951,
+            "pct": 11.907958984375
+          },
+          {
+            "hex": "#8D9292",
+            "samples": 1486,
+            "pct": 9.06982421875
+          },
+          {
+            "hex": "#B48D5A",
+            "samples": 1337,
+            "pct": 8.160400390625
+          },
+          {
+            "hex": "#223F83",
+            "samples": 1141,
+            "pct": 6.964111328125
+          },
+          {
+            "hex": "#F0F2F3",
+            "samples": 241,
+            "pct": 1.470947265625
+          }
+        ],
+        "denominator": "all pooled samples, including clusters outside top three"
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "color_3_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "pooled_equal_sample_cluster",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "samples_per_photo": 4096,
+        "sample_count": 16384,
+        "clusters": [
+          {
+            "hex": "#7C6B5D",
+            "samples": 4064,
+            "pct": 24.8046875
+          },
+          {
+            "hex": "#CDBB9D",
+            "samples": 3456,
+            "pct": 21.09375
+          },
+          {
+            "hex": "#56453B",
+            "samples": 2708,
+            "pct": 16.5283203125
+          },
+          {
+            "hex": "#121016",
+            "samples": 1951,
+            "pct": 11.907958984375
+          },
+          {
+            "hex": "#8D9292",
+            "samples": 1486,
+            "pct": 9.06982421875
+          },
+          {
+            "hex": "#B48D5A",
+            "samples": 1337,
+            "pct": 8.160400390625
+          },
+          {
+            "hex": "#223F83",
+            "samples": 1141,
+            "pct": 6.964111328125
+          },
+          {
+            "hex": "#F0F2F3",
+            "samples": 241,
+            "pct": 1.470947265625
+          }
+        ],
+        "denominator": "all pooled samples, including clusters outside top three"
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "lighting_type": {
+      "module": "photo_summary",
+      "details": {
+        "method": "ordered_union",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "excluded": []
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "num_visible_lights": {
+      "module": "photo_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 0,
+        "image_inputs": [],
+        "excluded": [
+          {
+            "image": "photo_01.png",
+            "status": "unknown",
+            "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；白外露顶交叉线性悬灯、木地板、蓝壁画、玻璃砖和玻璃隔间，桌面中亮。"
+          },
+          {
+            "image": "photo_02.png",
+            "status": "unknown",
+            "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；多排木桌向蓝色壁画，白管线顶和交叉线灯，左侧玻璃；视线连续。"
+          },
+          {
+            "image": "photo_03.png",
+            "status": "unknown",
+            "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；后端蓝壁画、白色三角形吊顶及嵌入线光，木桌照度中等，低顶区可见。"
+          },
+          {
+            "image": "photo_04.png",
+            "status": "unknown",
+            "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；低吊顶交叉线光，向大厅看木桌，玻璃两侧，远处开放高顶。"
+          }
+        ]
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "estimated_illuminance_lux": {
+      "module": "photo_summary",
+      "details": {
+        "method": "per_photo_median",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "excluded": [],
+        "source_type": "llm_subjective_estimate",
+        "measurement_verified": false,
+        "scope": "visible_activity_surfaces_only",
+        "observations": [
+          {
+            "image": "photo_01.png",
+            "observation": {
+              "value": 350,
+              "status": "usable",
+              "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；白外露顶交叉线性悬灯、木地板、蓝壁画、玻璃砖和玻璃隔间，桌面中亮。",
+              "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+            }
+          },
+          {
+            "image": "photo_02.png",
+            "observation": {
+              "value": 350,
+              "status": "usable",
+              "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；多排木桌向蓝色壁画，白管线顶和交叉线灯，左侧玻璃；视线连续。",
+              "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+            }
+          },
+          {
+            "image": "photo_03.png",
+            "observation": {
+              "value": 350,
+              "status": "usable",
+              "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；后端蓝壁画、白色三角形吊顶及嵌入线光，木桌照度中等，低顶区可见。",
+              "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+            }
+          },
+          {
+            "image": "photo_04.png",
+            "observation": {
+              "value": 350,
+              "status": "usable",
+              "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估350lux；低吊顶交叉线光，向大厅看木桌，玻璃两侧，远处开放高顶。",
+              "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+            }
+          }
+        ],
+        "note": "主观照度粗估的照片中位数，非实测、未经光度校准，不代表全空间平均照度。"
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "openness_score": {
+      "module": "photo_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "excluded": []
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "privacy_score": {
+      "module": "photo_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ],
+        "excluded": []
+      },
+      "record": "process_data/photo_summary.json"
+    },
+    "sem_shell_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "sem_floor_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "sem_window_door_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "sem_seating_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "sem_work_surface_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "sem_storage_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "sem_plant_deco_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "sem_lighting_pct": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "cv_brightness": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "cv_contrast": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "cv_saturation": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    },
+    "cv_warmth_index": {
+      "module": "pixel_summary",
+      "details": {
+        "method": "per_photo_mean",
+        "valid_photo_count": 4,
+        "image_inputs": [
+          "photo_01.png",
+          "photo_02.png",
+          "photo_03.png",
+          "photo_04.png"
+        ]
+      },
+      "record": "process_data/pixel_summary.json"
+    }
+  },
+  "height_resolution": {
+    "value_m": 3.8,
+    "source_type": "photo_estimate",
+    "image_inputs": [
+      "photo_01.png",
+      "photo_02.png"
+    ],
+    "height_region": "main",
+    "reason": "照片存在明显高低顶分区；以主要开放活动区main为代表净高，低顶局部观察独立保留不跨区平均。此高度用于简化单元参数，不是全空间精确体积建模。",
+    "fallback_reason": null,
+    "derived_fields_note": null
+  },
+  "review_required": [
+    {
+      "code": "boundary_unconfirmed",
+      "fields": [
+        "length_m",
+        "width_m",
+        "net_area_m2",
+        "perimeter_m",
+        "length_width_ratio",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "enclosure_ratio",
+        "furniture_density"
+      ],
+      "message": "Select the actual unit boundary; do not auto-select the largest polygon.",
+      "references": [
+        "18bf3038cead6390",
+        "29d04010e13f880d",
+        "2e9acd52fcf99296",
+        "9779ed26e9e7b296",
+        "a954d3bfb8a0d17f",
+        "abd88d0206c295ae",
+        "baa2c57da06f9682",
+        "dd88f7c3b517425b",
+        "fd0afd1f201ab2d3"
+      ]
+    },
+    {
+      "code": "footprints_incomplete",
+      "fields": [
+        "furniture_density"
+      ],
+      "message": "Need complete object footprints and reviewed net area; do not sum bounding boxes.",
+      "references": []
+    },
+    {
+      "code": "no_usable_observation",
+      "fields": [
+        "num_visible_lights"
+      ],
+      "reason": "无有效照片观察，不以0或空列表替代未知。"
+    },
+    {
+      "code": "missing_prerequisite",
+      "fields": [
+        "volume_m3"
+      ],
+      "reason": "缺少已确认的net_area_m2或最终净高，仅暂停受影响派生项。"
+    },
+    {
+      "code": "missing_prerequisite",
+      "fields": [
+        "height_width_ratio"
+      ],
+      "reason": "缺少已确认的width_m或最终净高，仅暂停受影响派生项。"
+    }
+  ],
+  "_meta": {
+    "schema_version": "features-44-6",
+    "feature_version": "44-2026-11-30",
+    "rule_revision": "2026-11-30-seating-binary-counts",
+    "case_name": "北京-朝阳大悦城-01",
+    "source_unit": "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01",
+    "input_hashes": {
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/llm_understanding.json": "95107ab15580e7475c10bc8daef4c3e6cfb27cf68ff7720b94952579f9933819",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/dxf_geometry.json": "f34f4d3d9e78e3604238916a17cdb96a4e8fab3a7e81890aa851fc28e4e46bec",
+      "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/unit.dxf": "1bae7baabe5cf053be117fa5fefd16023b9865c9af5b876fcebbd3e7b841cdae",
+      "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/plan.png": "a6c2a970eb67001bbf7709d369521b86aa83d3ba2e964f9fc51274fea2f6e1c4",
+      "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/photo_01.png": "e46a13fc8d0b9d093ff8b202365ffe9d860bca9d20ce2de5b36057d4d9b03d83",
+      "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/photo_02.png": "ca8509c39c43071aee7474f8168a3f7d45e9d1c6bbb3ad8baf14ec973a45e529",
+      "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/photo_03.png": "470c4a895113c598f10e02b129e524f1021cbd5aaf68c0144fd44cda14a66993",
+      "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/photo_04.png": "b87f0453478cb750ecf0cf333bfedd10ac64af5e92a78570c9fa59dbd76b2cca",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/dxf_review.json": "0d2e8ff59f141d65f16827719b35dc8df90755f1e32c9eaf0220b1bd47d7b727"
+    },
+    "code_and_contract_hashes": {
+      "scripts/run_features.py": "d73801a41b575b69e323a05a790522375b0a9b84400a1f8823ac2bd99542e9a2",
+      "scripts/aggregate_features.py": "60eaaf874c09a21e974254c2421807a41e5e799df9db0a313c14d42a42a1ff19",
+      "scripts/photo_pixels.py": "9760474245999ec8a5c64a8279121f9ad7af99485e9fd629f6aba7e9e413c0a9",
+      "scripts/photo_summary.py": "5ede92baba4e649669fa46deca53ab7f6b089d898cf82a5120180b78c061a5a6",
+      "scripts/dxf_geometry.py": "3f43b5df8e314568a99a751b77f8dba73a89f954d70edced46b967667e30f4fc",
+      "scripts/llm_phase_a.py": "e095c6a16a4f722ce4c9ed21dac30b5557d8679057138ec5d4fe4fc709dbba97",
+      "scripts/validate_contract.py": "16dc0503a20e311dafdbf907d6909073b774cffeba73390dcb5bd8b6e2973d57",
+      "references/feature_dictionary.json": "534625ae925dafa3d9e352f0ccfdf40b84b37eac88b5c8f024d6ddb323914a70",
+      "references/llm_understanding.schema.json": "d753fe72bd8e9c21359b39dc7dac1cfb7b1b078c1c9b6a390a6f11cc74bccc71",
+      "references/llm_prompt_template.md": "424f20865eb874e109873543ba897de6333caf3847d5ef0a57829f3b8a5f91a2"
+    },
+    "output_layout": "unit-output-1",
+    "record_path_base": "unit_output_directory",
+    "process_hashes": {
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/dxf_geometry.json": "f34f4d3d9e78e3604238916a17cdb96a4e8fab3a7e81890aa851fc28e4e46bec",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/dxf_review.json": "0d2e8ff59f141d65f16827719b35dc8df90755f1e32c9eaf0220b1bd47d7b727",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/llm_understanding.json": "95107ab15580e7475c10bc8daef4c3e6cfb27cf68ff7720b94952579f9933819",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/photo_summary.json": "48fd1ef888c6a4e65faef3c1a8e97c0307774ba81930c58781a7bca1fd1033c0",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/pixel_summary.json": "2f0fd60dd6a05355e2057c277883a5f036260925ae5d16d85b87f4e59ca0681b"
+    },
+    "image_hashes": {
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/dxf_review.png": "ed69c88a478c237e0bf3e2194e967b7ddb5dbf59b742028bcc33b1da30b59fff",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_01_analysis.png": "86ffabdb09bdef1c6311c6263a3caa70377459bfcfa86f937b259dd99cffb143",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_01_overlay.png": "1fc8b7dfbe2133c213b505e43e9e8f8286a5b9384b2af94ad011715b77423327",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_02_analysis.png": "272979b6a37d2cadf59b4d0cfa55842442cee73a839c003ce40e408672c55c1c",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_02_overlay.png": "5655015d66d63e2e8019a7109cae8cbead2cc34c9321eb40b9714366b11a8604",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_03_analysis.png": "beed846130451c2f65c64528ed5f84b3fe376ef6233a5d0bd75fc1721a137582",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_03_overlay.png": "ef878fbdb42ef40d53b4aa565cb816567024012924b616ba6c11ee46b26da9d4",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_04_analysis.png": "6f6ef220798c703cea96b9bd270f2f4963a69926f0f8fe72b258a20a2cdde536",
+      "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/processed_images/photo_04_overlay.png": "47ef2f68b03077fb58695fc46d16d91d96bcbe2a3759ad7c692e68d90671d6ce"
+    },
+    "imported_sources": {},
+    "output_options": {
+      "export_cn_csv": false,
+      "debug_images": false
+    },
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0",
+      "opencv-python-headless": "5.1.0.95",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "ezdxf": "1.4.5",
+      "shapely": "2.2.0",
+      "jsonschema": "4.26.0"
+    },
+    "raw_understanding": "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/llm_understanding.json",
+    "review_image_updates": [
+      {
+        "renderer": "dxf-review-2",
+        "updated_at_utc": "2026-11-30T07:47:00.170218+00:00",
+        "scope": "dxf_review.png only",
+        "previous_sha256": "ce238039d97fad4a9f4fb611a46f7b594c24455efa778cb50f2a85eaea5c808e",
+        "sha256": "ed69c88a478c237e0bf3e2194e967b7ddb5dbf59b742028bcc33b1da30b59fff",
+        "geometry_sha256": "f34f4d3d9e78e3604238916a17cdb96a4e8fab3a7e81890aa851fc28e4e46bec",
+        "code_hashes": {
+          "scripts/dxf_review_plot.py": "4c0c0225de947024ae798d3539458e723d5893aad0f7a8848d54e2e77660b6d8",
+          "scripts/refresh_dxf_reviews.py": "092c780c17501121afcf3f8f2f9a12a0146a873cfca9c0577535c1d879a53d93"
+        }
+      }
+    ]
+  },
+  "validation": {
+    "contract_passed": true,
+    "field_count": 44,
+    "populated_count": 31,
+    "missing_fields": [
+      "length_m",
+      "width_m",
+      "net_area_m2",
+      "perimeter_m",
+      "length_width_ratio",
+      "cv_compactness",
+      "cv_rectangularity",
+      "cv_convexity",
+      "enclosure_ratio",
+      "furniture_density",
+      "volume_m3",
+      "height_width_ratio",
+      "num_visible_lights"
+    ],
+    "pixel_execution_ok": true,
+    "status": "completed_with_unknowns",
+    "measurement_accuracy_verified": false,
+    "note": "Schema/formula validation and model execution are not independent measurement validation."
+  }
+}

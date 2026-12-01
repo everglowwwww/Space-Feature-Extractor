@@ -1,0 +1,138 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "0df93b3299d8dc3190c04e17e69e7f5a988d06a35db5aa5272b085f834d1a96c",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "f6c35e8c16904d73",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+  },
+  "objects": [
+    {
+      "id": "chair-68",
+      "handles": [
+        "68"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-6E",
+      "handles": [
+        "6E"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-74",
+      "handles": [
+        "74"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-7A",
+      "handles": [
+        "7A"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-80",
+      "handles": [
+        "80"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-99",
+      "handles": [
+        "99"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-9F",
+      "handles": [
+        "9F"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-A5",
+      "handles": [
+        "A5"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-AB",
+      "handles": [
+        "AB"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    },
+    {
+      "id": "chair-B1",
+      "handles": [
+        "B1"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.5, 0.52]m；完整矩形会议室，中央长桌四周10个独立椅符号，外围两实墙两玻璃与门口虚线闭合。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

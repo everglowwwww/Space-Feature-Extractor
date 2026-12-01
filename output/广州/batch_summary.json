@@ -1,0 +1,61 @@
+{
+  "schema_version": "batch-44-1",
+  "manifest": "output/广州/batch_inputs.json",
+  "manifest_sha256": "b1486172bfe2d12e27ce547a1b067d794c276351d08caf611ef18a5ac2c5a1bd",
+  "device": "cpu",
+  "requested_units": 3,
+  "output_layout": "city",
+  "units": [
+    {
+      "case_name": "广州-越秀金融大厦-01",
+      "source_unit": "input/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.2213055840111338
+    },
+    {
+      "case_name": "广州-越秀金融大厦-02",
+      "source_unit": "input/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 42,
+      "missing_fields": [
+        "enclosure_ratio",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.88552520799567
+    },
+    {
+      "case_name": "广州-越秀金融大厦-03",
+      "source_unit": "input/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/广州/GZ02-广州越秀金融大厦/广州越秀金融大厦-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 44,
+      "missing_fields": [],
+      "pixel_execution_ok": true,
+      "status": "completed",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.1963577090064064
+    }
+  ],
+  "completed_units": 3,
+  "status": "completed",
+  "dataset": "output/广州/dataset/features_all.json",
+  "elapsed_seconds": 15.51789233298041
+}

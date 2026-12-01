@@ -1,0 +1,437 @@
+{
+  "schema_version": "batch-input-44-1",
+  "units": [
+    {
+      "case_name": "北京-盈科中心-01",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-01",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-02",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-02",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-03",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-03",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-04",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-04",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-05",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-05",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-05/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-05/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-06",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-06",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-06/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-06/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-07",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-07",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-07/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-07/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-08",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-08",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-08/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-08/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-盈科中心-09",
+      "source_unit": "input/北京/BJ01-北京盈科中心/北京盈科中心-09",
+      "understanding": "output/北京/BJ01-北京盈科中心/北京盈科中心-09/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ01-北京盈科中心/北京盈科中心-09/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-国航世纪-01",
+      "source_unit": "input/北京/BJ02-北京国航世纪/北京国航世纪-01",
+      "understanding": "output/北京/BJ02-北京国航世纪/北京国航世纪-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ02-北京国航世纪/北京国航世纪-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-国航世纪-02",
+      "source_unit": "input/北京/BJ02-北京国航世纪/北京国航世纪-02",
+      "understanding": "output/北京/BJ02-北京国航世纪/北京国航世纪-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ02-北京国航世纪/北京国航世纪-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-国航世纪-03",
+      "source_unit": "input/北京/BJ02-北京国航世纪/北京国航世纪-03",
+      "understanding": "output/北京/BJ02-北京国航世纪/北京国航世纪-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ02-北京国航世纪/北京国航世纪-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-望京国际中心-01",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-01",
+      "understanding": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-望京国际中心-02",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-02",
+      "understanding": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-望京国际中心-03",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-03",
+      "understanding": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-望京国际中心-04",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-04",
+      "understanding": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-望京国际中心-05",
+      "source_unit": "input/北京/BJ03-北京望京国际中心/北京望京国际中心-05",
+      "understanding": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-05/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ03-北京望京国际中心/北京望京国际中心-05/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-慈云寺-01",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-01",
+      "understanding": "output/北京/BJ04-北京慈云寺/北京慈云寺-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ04-北京慈云寺/北京慈云寺-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-慈云寺-02",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-02",
+      "understanding": "output/北京/BJ04-北京慈云寺/北京慈云寺-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ04-北京慈云寺/北京慈云寺-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-慈云寺-03",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-03",
+      "understanding": "output/北京/BJ04-北京慈云寺/北京慈云寺-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ04-北京慈云寺/北京慈云寺-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-慈云寺-04",
+      "source_unit": "input/北京/BJ04-北京慈云寺/北京慈云寺-04",
+      "understanding": "output/北京/BJ04-北京慈云寺/北京慈云寺-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ04-北京慈云寺/北京慈云寺-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-互联网金融中心-01",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-01",
+      "understanding": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-互联网金融中心-02",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-02",
+      "understanding": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-互联网金融中心-03",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-03",
+      "understanding": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-互联网金融中心-04",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-04",
+      "understanding": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-互联网金融中心-05",
+      "source_unit": "input/北京/BJ05-北京互联网金融中心/北京互联网金融中心-05",
+      "understanding": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-05/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ05-北京互联网金融中心/北京互联网金融中心-05/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-三里屯11号-01",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-01",
+      "understanding": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-三里屯11号-02",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-02",
+      "understanding": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-三里屯11号-03",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-03",
+      "understanding": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-三里屯11号-04",
+      "source_unit": "input/北京/BJ06-北京三里屯11号/北京三里屯11号-04",
+      "understanding": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ06-北京三里屯11号/北京三里屯11号-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-朝阳大悦城-01",
+      "source_unit": "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01",
+      "understanding": "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-01/process_data/dxf_geometry.json",
+      "height_selection": {
+        "region": "main",
+        "basis": "照片存在明显高低顶分区；以主要开放活动区main为代表净高，低顶局部观察独立保留不跨区平均。此高度用于简化单元参数，不是全空间精确体积建模。"
+      }
+    },
+    {
+      "case_name": "北京-朝阳大悦城-02",
+      "source_unit": "input/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-02",
+      "understanding": "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ07-北京朝阳大悦城/北京朝阳大悦城-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-王府国际中心-01",
+      "source_unit": "input/北京/BJ08-北京王府国际中心/北京王府国际中心-01",
+      "understanding": "output/北京/BJ08-北京王府国际中心/北京王府国际中心-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ08-北京王府国际中心/北京王府国际中心-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-王府国际中心-02",
+      "source_unit": "input/北京/BJ08-北京王府国际中心/北京王府国际中心-02",
+      "understanding": "output/北京/BJ08-北京王府国际中心/北京王府国际中心-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ08-北京王府国际中心/北京王府国际中心-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-中航产融大厦-01",
+      "source_unit": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01",
+      "understanding": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-中航产融大厦-02",
+      "source_unit": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-02",
+      "understanding": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-中航产融大厦-03",
+      "source_unit": "input/北京/BJ09-北京中航产融大厦/北京中航产融大厦-03",
+      "understanding": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ09-北京中航产融大厦/北京中航产融大厦-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-好世界商业广场-01",
+      "source_unit": "input/北京/BJ10-北京好世界商业广场/北京好世界商业广场-01",
+      "understanding": "output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-好世界商业广场-02",
+      "source_unit": "input/北京/BJ10-北京好世界商业广场/北京好世界商业广场-02",
+      "understanding": "output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-02/process_data/dxf_geometry.json",
+      "height_selection": {
+        "region": "main",
+        "basis": "照片存在明显高低顶分区；以主要开放活动区main为代表净高，低顶局部观察独立保留不跨区平均。此高度用于简化单元参数，不是全空间精确体积建模。"
+      }
+    },
+    {
+      "case_name": "北京-好世界商业广场-03",
+      "source_unit": "input/北京/BJ10-北京好世界商业广场/北京好世界商业广场-03",
+      "understanding": "output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ10-北京好世界商业广场/北京好世界商业广场-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-隆福寺街95号-01",
+      "source_unit": "input/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-01",
+      "understanding": "output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-隆福寺街95号-02",
+      "source_unit": "input/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-02",
+      "understanding": "output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-隆福寺街95号-03",
+      "source_unit": "input/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-03",
+      "understanding": "output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ11-北京隆福寺街95号/北京隆福寺街95号-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-远洋光华国际大厦-01",
+      "source_unit": "input/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-01",
+      "understanding": "output/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-远洋光华国际大厦-02",
+      "source_unit": "input/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-02",
+      "understanding": "output/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ12-北京远洋光华国际大厦/北京远洋光华国际大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-辉煌时代大厦-01",
+      "source_unit": "input/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-01",
+      "understanding": "output/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-辉煌时代大厦-02",
+      "source_unit": "input/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-02",
+      "understanding": "output/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ13-北京辉煌时代大厦/北京辉煌时代大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-世茂大厦-01",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-01",
+      "understanding": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-世茂大厦-02",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-02",
+      "understanding": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-世茂大厦-03",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-03",
+      "understanding": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-世茂大厦-04",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-04",
+      "understanding": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-世茂大厦-05",
+      "source_unit": "input/北京/BJ14-北京世茂大厦/北京世茂大厦-05",
+      "understanding": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-05/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ14-北京世茂大厦/北京世茂大厦-05/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-宫霄大厦-01",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-01",
+      "understanding": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-宫霄大厦-02",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-02",
+      "understanding": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-宫霄大厦-03",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-03",
+      "understanding": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-宫霄大厦-04",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-04",
+      "understanding": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-宫霄大厦-05",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-05",
+      "understanding": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-05/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-05/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-宫霄大厦-06",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-06",
+      "understanding": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-06/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-06/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-宫霄大厦-07",
+      "source_unit": "input/北京/BJ15-北京宫霄大厦/北京宫霄大厦-07",
+      "understanding": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-07/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ15-北京宫霄大厦/北京宫霄大厦-07/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-酒仙桥路6号-01",
+      "source_unit": "input/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-01",
+      "understanding": "output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-酒仙桥路6号-02",
+      "source_unit": "input/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-02",
+      "understanding": "output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-酒仙桥路6号-03",
+      "source_unit": "input/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-03",
+      "understanding": "output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ16-北京酒仙桥路6号/北京酒仙桥路6号-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-东煌大厦-01",
+      "source_unit": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-01",
+      "understanding": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-东煌大厦-02",
+      "source_unit": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-02",
+      "understanding": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-东煌大厦-03",
+      "source_unit": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-03",
+      "understanding": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-03/process_data/dxf_geometry.json",
+      "height_selection": {
+        "region": "main",
+        "basis": "照片存在明显高低顶分区；以主要开放活动区main为代表净高，低顶局部观察独立保留不跨区平均。此高度用于简化单元参数，不是全空间精确体积建模。"
+      }
+    },
+    {
+      "case_name": "北京-酒仙桥14号-01",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-01",
+      "understanding": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-01/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-01/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-酒仙桥14号-02",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-02",
+      "understanding": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-02/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-02/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-酒仙桥14号-03",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-03",
+      "understanding": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-03/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-03/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-酒仙桥14号-04",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-04",
+      "understanding": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-04/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-04/process_data/dxf_geometry.json"
+    },
+    {
+      "case_name": "北京-酒仙桥14号-05",
+      "source_unit": "input/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-05",
+      "understanding": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-05/process_data/llm_understanding.json",
+      "dxf_geometry": "output/北京/BJ18-北京酒仙桥14号/北京酒仙桥14号-05/process_data/dxf_geometry.json"
+    }
+  ]
+}

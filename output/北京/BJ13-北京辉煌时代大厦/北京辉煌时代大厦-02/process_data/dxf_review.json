@@ -1,0 +1,250 @@
+{
+  "schema_version": "dxf-44-5",
+  "dxf_sha256": "7dd550a230ccc0fa5c5cbc1f28e00f949a5231b3962fb110d3b3a3f1d4a14722",
+  "unit": {
+    "insunits": 6,
+    "basis": "已核对完整PNG与DXF：文件头米制，普通椅投影约0.4–0.65m、桌与边界量级相容；仅图纸尺度，非现场测量。"
+  },
+  "curve_tolerance_m": 0.001,
+  "layers": {
+    "墙体": {
+      "role": "wall",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：墙体；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    "桌子": {
+      "role": "table",
+      "confirmed": true,
+      "objects_confirmed": true,
+      "basis": "完整PNG对照DXF图层：桌子；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    "椅子": {
+      "role": "seating",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：椅子；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    "玻璃": {
+      "role": "glass",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "完整PNG对照DXF图层：玻璃；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    "虚线": {
+      "role": "virtual",
+      "confirmed": true,
+      "objects_confirmed": false,
+      "basis": "研究者已明确：虚线是非实体分隔；纳入完整周界，不计物理围合分子，不推算门窗数量。"
+    }
+  },
+  "boundary": {
+    "candidate_id": "41161276a9520e19",
+    "fixed_exclusions_complete": true,
+    "basis": "对照完整PNG选择净区，不选墙带小面域；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+  },
+  "objects": [
+    {
+      "id": "chair-6D",
+      "handles": [
+        "6D"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-73",
+      "handles": [
+        "73"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-79",
+      "handles": [
+        "79"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-7F",
+      "handles": [
+        "7F"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-85",
+      "handles": [
+        "85"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-8B",
+      "handles": [
+        "8B"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-91",
+      "handles": [
+        "91"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-97",
+      "handles": [
+        "97"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-9D",
+      "handles": [
+        "9D"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-A3",
+      "handles": [
+        "A3"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-A9",
+      "handles": [
+        "A9"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-AF",
+      "handles": [
+        "AF"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-B5",
+      "handles": [
+        "B5"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-BB",
+      "handles": [
+        "BB"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-C1",
+      "handles": [
+        "C1"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-C7",
+      "handles": [
+        "C7"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-CD",
+      "handles": [
+        "CD"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-D3",
+      "handles": [
+        "D3"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-D9",
+      "handles": [
+        "D9"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-DF",
+      "handles": [
+        "DF"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-E5",
+      "handles": [
+        "E5"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-EB",
+      "handles": [
+        "EB"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-F1",
+      "handles": [
+        "F1"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    },
+    {
+      "id": "chair-F7",
+      "handles": [
+        "F7"
+      ],
+      "role": "chair",
+      "basis": "完整PNG与DXF联合核对的座具投影，尺寸仅定位此对象：[0.48, 0.48]m；2平行长桌24椅，左侧凹口、顶/右虚线、底玻璃。"
+    }
+  ],
+  "role_overrides": {},
+  "boundary_bands": [],
+  "furniture_complete": {
+    "confirmed": true,
+    "basis": "对照完整平面，桌/柜/座具层均保留；未恢复投影由解析器阻断占地率，不用外包矩形补齐。"
+  },
+  "seating_complete": {
+    "confirmed": true,
+    "basis": "已查看完整平面，全部座具层对象进入逐件分类或待复核；不使用照片补数量。"
+  }
+}

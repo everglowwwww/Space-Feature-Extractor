@@ -1,0 +1,178 @@
+{
+  "schema_version": "batch-44-1",
+  "manifest": "output/深圳/batch_inputs.json",
+  "manifest_sha256": "32f4dd6aecb643e5a6735f27eddce778b63afd7af191ce400ade0d20314110ea",
+  "device": "cpu",
+  "requested_units": 10,
+  "output_layout": "city",
+  "units": [
+    {
+      "case_name": "深圳-TCL大厦-01",
+      "source_unit": "input/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 44,
+      "missing_fields": [],
+      "pixel_execution_ok": true,
+      "status": "completed",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.106060417019762
+    },
+    {
+      "case_name": "深圳-TCL大厦-02",
+      "source_unit": "input/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.6019271250115708
+    },
+    {
+      "case_name": "深圳-TCL大厦-03",
+      "source_unit": "input/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ01-深圳TCL大厦/深圳TCL大厦-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.406163292005658
+    },
+    {
+      "case_name": "深圳-华润置地大厦D座-01",
+      "source_unit": "input/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.008322040986968
+    },
+    {
+      "case_name": "深圳-华润置地大厦D座-02",
+      "source_unit": "input/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ02-深圳华润置地大厦D座/深圳华润置地大厦D座-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.771889625000767
+    },
+    {
+      "case_name": "深圳-深业上城Loft-01",
+      "source_unit": "input/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.348558416997548
+    },
+    {
+      "case_name": "深圳-深业上城Loft-02",
+      "source_unit": "input/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ03-深圳深业上城Loft/深圳深业上城Loft-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.874842916993657
+    },
+    {
+      "case_name": "深圳-威新软件科技园-01",
+      "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-01",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-01/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 37,
+      "missing_fields": [
+        "net_area_m2",
+        "cv_compactness",
+        "cv_rectangularity",
+        "cv_convexity",
+        "furniture_density",
+        "volume_m3",
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 4.883919124986278
+    },
+    {
+      "case_name": "深圳-威新软件科技园-02",
+      "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-02",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-02/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 2.25858925000648
+    },
+    {
+      "case_name": "深圳-威新软件科技园-03",
+      "source_unit": "input/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-03",
+      "output": "/Users/lipeilin/Desktop/毕业论文/毕业论文/代码与工具/space-feature-extractor/output/深圳/SZ05-深圳威新软件科技园/深圳威新软件科技园-03/features.json",
+      "contract_passed": true,
+      "field_count": 44,
+      "populated_count": 43,
+      "missing_fields": [
+        "num_visible_lights"
+      ],
+      "pixel_execution_ok": true,
+      "status": "completed_with_unknowns",
+      "measurement_accuracy_verified": false,
+      "note": "Schema/formula validation and model execution are not independent measurement validation.",
+      "elapsed_seconds": 3.160588166996604
+    }
+  ],
+  "completed_units": 10,
+  "status": "completed",
+  "dataset": "output/深圳/dataset/features_all.json",
+  "elapsed_seconds": 39.73487595899496
+}

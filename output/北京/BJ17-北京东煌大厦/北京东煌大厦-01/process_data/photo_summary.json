@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "schema_version": "photo-44-2",
+    "feature_version": "44-2026-11-30",
+    "rule_revision": "2026-11-30-seating-binary-counts",
+    "case_name": "北京-东煌大厦-01",
+    "source_unit": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-01",
+    "is_example": false,
+    "scope": "photo_observations_and_height_derivatives_only",
+    "inputs": {
+      "understanding": {
+        "path": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-01/process_data/llm_understanding.json",
+        "sha256": "c901ea4ece6fe96154934816b9c89af1e42276fc275e3673a80aba28e779199f"
+      },
+      "images": {
+        "plan.png": {
+          "path": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-01/plan.png",
+          "sha256": "0d1fea2793c4068850547b569a51ce5d87b1c98cc25fdcde73413fe8bada2592"
+        },
+        "photo_01.png": {
+          "path": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-01/photo_01.png",
+          "sha256": "f02b8e48c38ca308ff6b43b3f97b2a07a3c579b38d562c5cddf20588ccc9d872"
+        },
+        "photo_02.png": {
+          "path": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-01/photo_02.png",
+          "sha256": "aa87c86541dcf339627834678503597d4e1299a1701c616ef42d2bde7aedf709"
+        }
+      },
+      "geometry": {
+        "record": {
+          "path": "output/北京/BJ17-北京东煌大厦/北京东煌大厦-01/process_data/dxf_geometry.json",
+          "sha256": "b8b1ab878fa444c6af60a5c2796c5e863e0c763a3c7828f943fe2d34ce0f1e7a"
+        },
+        "source_dxf": {
+          "path": "input/北京/BJ17-北京东煌大厦/北京东煌大厦-01/unit.dxf",
+          "sha256": "b5099f75fd7dc1474be2a760886ae7e9e4961eacebfa56836e47e0e8d36840c6"
+        },
+        "schema_version": "dxf-44-5"
+      },
+      "binding_note": "当前文件哈希快照；阶段A记录未含生成时图像哈希，不据此证明历史观察与当前图像版本一致。"
+    }
+  },
+  "features": {
+    "ceiling_height_m": 3.1,
+    "volume_m3": 30.417045149524057,
+    "height_width_ratio": 1.14814814814815,
+    "floor_material": "地毯",
+    "wall_material": "木质或木纹饰面+玻璃",
+    "ceiling_material": "涂饰表面+吸声板质感",
+    "color_scheme": "暖色主导",
+    "lighting_type": [
+      "吊灯",
+      "落地灯"
+    ],
+    "num_visible_lights": null,
+    "estimated_illuminance_lux": 175.0,
+    "openness_score": 0.25,
+    "privacy_score": 0.5
+  },
+  "field_status": {
+    "ceiling_height_m": "aggregated",
+    "volume_m3": "derived",
+    "height_width_ratio": "derived",
+    "floor_material": "aggregated",
+    "wall_material": "aggregated",
+    "ceiling_material": "aggregated",
+    "color_scheme": "aggregated",
+    "lighting_type": "aggregated",
+    "num_visible_lights": "needs_review",
+    "estimated_illuminance_lux": "subjective_estimate",
+    "openness_score": "aggregated",
+    "privacy_score": "aggregated"
+  },
+  "field_provenance": {
+    "floor_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 2,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png"
+      ],
+      "excluded": []
+    },
+    "wall_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 2,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png"
+      ],
+      "excluded": []
+    },
+    "ceiling_material": {
+      "method": "ordered_union_join_plus",
+      "valid_photo_count": 1,
+      "image_inputs": [
+        "photo_02.png"
+      ],
+      "excluded": [
+        {
+          "image": "photo_01.png",
+          "status": "unknown",
+          "reason": "对应表面/灯具未清晰入镜，无法可靠判断；穿孔木墙、灰毯、青色沙发与灰扶手椅、落地灯，顶面不完整。"
+        }
+      ]
+    },
+    "lighting_type": {
+      "method": "ordered_union",
+      "valid_photo_count": 2,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png"
+      ],
+      "excluded": []
+    },
+    "num_visible_lights": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 0,
+      "image_inputs": [],
+      "excluded": [
+        {
+          "image": "photo_01.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；穿孔木墙、灰毯、青色沙发与灰扶手椅、落地灯，顶面不完整。"
+        },
+        {
+          "image": "photo_02.png",
+          "status": "unknown",
+          "reason": "画面裁切、远处小光点或连续灯组边界不足以可靠逐套计数；透玻璃见木墙、开放白顶吊吸声板和小球吊灯，灰毯，室内较暗。"
+        }
+      ]
+    },
+    "openness_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 2,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png"
+      ],
+      "excluded": []
+    },
+    "privacy_score": {
+      "method": "per_photo_mean",
+      "valid_photo_count": 2,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png"
+      ],
+      "excluded": []
+    },
+    "estimated_illuminance_lux": {
+      "method": "per_photo_median",
+      "valid_photo_count": 2,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png"
+      ],
+      "excluded": [],
+      "source_type": "llm_subjective_estimate",
+      "measurement_verified": false,
+      "scope": "visible_activity_surfaces_only",
+      "observations": [
+        {
+          "image": "photo_01.png",
+          "observation": {
+            "value": 150,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估150lux；穿孔木墙、灰毯、青色沙发与灰扶手椅、落地灯，顶面不完整。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        },
+        {
+          "image": "photo_02.png",
+          "observation": {
+            "value": 200,
+            "status": "usable",
+            "evidence": "以图中主要可见桌面/活动面为参照，假设照片没有极端曝光或后期变换，依可见光源与受光关系主观粗估200lux；透玻璃见木墙、开放白顶吊吸声板和小球吊灯，灰毯，室内较暗。",
+            "limitations": "主观粗估、非实测、未经校准；曝光、后期、反射率未知，低置信；不是整单元面积加权照度。"
+          }
+        }
+      ],
+      "note": "主观照度粗估的照片中位数，非实测、未经光度校准，不代表全空间平均照度。"
+    },
+    "color_scheme": {
+      "method": "collection_assessment",
+      "valid_photo_count": 2,
+      "image_inputs": [
+        "photo_01.png",
+        "photo_02.png"
+      ],
+      "status": "usable",
+      "computed_colors_ref": null
+    },
+    "ceiling_height_m": {
+      "method": "median_then_conditional_fallback",
+      "valid_photo_count": 1,
+      "image_inputs": [
+        "photo_02.png"
+      ],
+      "excluded": [
+        {
+          "image": "photo_01.png",
+          "status": "unknown",
+          "reason": "顶地关系或完整高度参照不足，不填写此图净高；穿孔木墙、灰毯、青色沙发与灰扶手椅、落地灯，顶面不完整。"
+        }
+      ]
+    },
+    "volume_m3": {
+      "method": "net_area_m2 * ceiling_height_m",
+      "geometry_input": {
+        "net_area_m2": 9.811950048233566
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    },
+    "height_width_ratio": {
+      "method": "ceiling_height_m / width_m",
+      "geometry_input": {
+        "width_m": 2.6999999999999957
+      },
+      "height_source": "photo_estimate",
+      "note": null,
+      "scope": "按选定区域代表净高估计，不是复杂多高度空间的实测体积或比例。"
+    }
+  },
+  "height_resolution": {
+    "value_m": 3.1,
+    "source_type": "photo_estimate",
+    "image_inputs": [
+      "photo_02.png"
+    ],
+    "height_region": "main",
+    "reason": "同一近似等高区域的全部有效照片估计取中位数。",
+    "fallback_reason": null,
+    "derived_fields_note": null
+  },
+  "height_regions": {
+    "main": {
+      "image_inputs": [
+        "photo_02.png"
+      ],
+      "values_m": [
+        3.1
+      ],
+      "median_m": 3.1
+    }
+  },
+  "review_required": [
+    {
+      "code": "no_usable_observation",
+      "fields": [
+        "num_visible_lights"
+      ],
+      "reason": "无有效照片观察，不以0或空列表替代未知。"
+    }
+  ]
+}
